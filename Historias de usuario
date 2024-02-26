@@ -1,0 +1,8 @@
+Historias de usuario
+
+- Como jugador, quiero poder iniciar una nueva partida de Mus para poder comenzar a jugar.
+- Como jugador, quiero poder recibir mis cartas al inicio de cada ronda para participar en la partida.
+- Como jugador, quiero poder ver las cartas de mi mano para tomar decisiones estratégicas durante la partida.
+- Como jugador, quiero poder realizar las diferentes jugadas permitidas en Mus, como envidar, pasar, querer u ordaguear.
+- Como jugador, quiero recibir notificaciones sobre el desarrollo de la partida, como cambios en las apuestas o turnos de juego.
+- Como jugador, quiero que el juego registre y muestre las puntuaciones para saber quién está ganando.
