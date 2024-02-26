@@ -6,3 +6,6 @@ Historias de usuario
 - Como jugador, quiero poder realizar las diferentes jugadas permitidas en Mus, como envidar, pasar, querer u ordaguear.
 - Como jugador, quiero recibir notificaciones sobre el desarrollo de la partida, como cambios en las apuestas o turnos de juego.
 - Como jugador, quiero que el juego registre y muestre las puntuaciones para saber quién está ganando.
+- Como jugador, quiero tener la opción de jugar de Mus en modo individual contra bots para practicar mis habilidades.
+- Como jugador, quiero poder invitar a mis amigos a unirse a la partida de Mus para disfrutar del juego en modo multijugador.
+- Como jugador, quiero poder personalizar la apariencia de mi avatar o icono de jugador en la plataforma, para expresar mi estilo y personalidad.
