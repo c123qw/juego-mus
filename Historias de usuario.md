@@ -1,9 +1,11 @@
 # Historias de usuario
 
 - Como jugador, quiero poder iniciar una nueva partida de Mus para poder comenzar a jugar.
-Tiene una prioridad alta. Al seleccionar la opción "Iniciar Nueva Partida", 
-se espera que automáticamente se configuren las condiciones iniciales del juego, incluyendo la distribución de cartas y la asignación de equipos.La condición de terminación
-implica que al activar la funcionalidad, el jugador sea trasladado a la pantalla de juego con todas las condiciones listas para disfrutar de una partida de Mus.
+
+Prioridad : Tiene una prioridad alta.
+
+Descripción :  Al seleccionar la opción "Iniciar Nueva Partida", se espera que automáticamente se configuren las condiciones iniciales del juego, incluyendo la distribución de cartas y la asignación de equipos.
+La condición de terminación : implica que al activar la funcionalidad, el jugador sea trasladado a la pantalla de juego con todas las condiciones listas para disfrutar de una partida de Mus.
 
 - Como jugador, quiero poder recibir mis cartas al inicio de cada ronda para participar en la partida.
 Tiene una prioridad alta. Al comenzar una nueva ronda,
