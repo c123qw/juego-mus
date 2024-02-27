@@ -1,4 +1,4 @@
-#Historias de usuario
+# Historias de usuario
 
 - Como jugador, quiero poder iniciar una nueva partida de Mus para poder comenzar a jugar. Tiene una prioridad alta. Al seleccionar la opción "Iniciar Nueva Partida", 
 se espera que automáticamente se configuren las condiciones iniciales del juego, incluyendo la distribución de cartas y la asignación de equipos.La condición de terminación
