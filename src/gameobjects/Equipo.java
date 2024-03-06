@@ -8,7 +8,11 @@ public class Equipo {
 	}
 	
 	public int getPuntuacion() {
-		return puntuacion;
+		return this.puntuacion;
 	}
+
+    	public void setPuntos(int puntuacion){
+        	this.puntuacion = this.puntuacion + puntuacion;
+    	}
 	
 }
