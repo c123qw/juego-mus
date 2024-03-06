@@ -5,6 +5,7 @@ import java.util.Collections;
 
 public class Baraja {
 	private List<Carta> baraja;
+	private int numero_cartas = 40;
 	
 	public Baraja() {
 		List<String> palos = Arrays.asList("OROS", "COPAS", "ESPADAS", "BASTOS");
@@ -20,5 +21,13 @@ public class Baraja {
 	
 	public void barajar() {
 		Collections.shuffle(baraja);
+	}
+
+	public int cartasRestantes(){
+        	return this.baraja.size();
+    	}
+
+	public List<Carta> getBaraja(){
+		return this.baraja;
 	}
 }
