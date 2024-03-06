@@ -16,4 +16,9 @@ public class Carta {
 	public int getValor() {
 		return this.valor;
 	}
+
+	public String mostrarCarta(){
+        	String s="["+this.numero+","+this.palo+"] ";
+        	return s;
+    	}
 }
