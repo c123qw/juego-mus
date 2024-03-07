@@ -48,6 +48,6 @@ public class Juego {
         
     }
     public boolean hayGanador(Equipo equipo1, Equipo equipo2){
-        return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA
+        return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
     }
 }
