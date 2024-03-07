@@ -25,7 +25,7 @@ public class Juego {
     public void jugar() {
         while (!hayGanador(equipo1,equipo2)) {
             baraja.barajar();
-            repartir(jugadores, baraja);
+            repartir(jugadores, baraja, pos_mano);
 
             String[] rondas = {"grande", "chica", "pares", "juego"};
             for (String ronda : rondas) {
@@ -38,8 +38,8 @@ public class Juego {
         }
         // Puedes agregar aquí cualquier acción que desees realizar después de que se determina un ganador
     }
-    public void repartir(List<Jugador> jugadores, Baraja baraja) {
-        int j = 0
+    public void repartir(List<Jugador> jugadores, Baraja baraja, pos_mano) {
+        int j = pos_mano;
         for(int i = 0; i< Mano.MAX_CARTAS_MANO * jugadores.size();i++){
             jugadores.get(j).recibirCarta(baraja.repartirCarta());
             j++;
