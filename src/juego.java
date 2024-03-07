@@ -47,3 +47,7 @@ public class Juego {
         }
         
     }
+    public boolean hayGanador(Equipo equipo1, Equipo equipo2){
+        return equipo1.getPuntuacion() > equipo2.getPuntuacion()
+    }
+}
