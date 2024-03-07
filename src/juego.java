@@ -8,10 +8,9 @@ public class Juego {
 
     public Juego() {
         
-        mano = new ArrayList<>();
-        jugadores = new ArrayList<>();
-        jugadores.add(1);
-        jugadores.add(2);
+        mano = new Mano();
+        equipo1 = new Equipo();
+        equipo2 = new Equipo();
         baraja = new ArrayList<>();
         // Debes inicializar la baraja con las cartas necesarias
     }
