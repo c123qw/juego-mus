@@ -39,9 +39,9 @@ public class Juego {
     public void repartir(List<Jugador> jugadores, Baraja baraja) {
         int j = 0
         for(int i = 0; i< Mano.MAX_CARTAS_MANO * jugadores.size();i++){
-            jugador[j].recibirCarta(baraja[i]);
+            jugadores.get(j).recibirCarta(baraja.repartirCarta());
             j++;
-            if(j == 4){
+            if(j == 4){//significa que ya ha repartido una carta a cada jugador y volveria a empezar a repartir
                 j = 0;
             }
         }
