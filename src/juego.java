@@ -4,10 +4,6 @@ public class Juego {
     private Mano mano;
     private Equipo equipo1;
     private Equipo equipo2;
-    private Jugador jugador1;
-    private Jugador jugador2;
-    private Jugador jugador3;
-    private Jugador jugador4;
     private Baraja baraja;
 
     public Juego() {
@@ -40,7 +36,7 @@ public class Juego {
         }
         // Puedes agregar aquí cualquier acción que desees realizar después de que se determina un ganador
     }
-    public void repartir(Jugador jugador, Baraja baraja) {
+    public void repartir(List<Jugador> jugadores, Baraja baraja) {
         for(int i = 0; i<4;i++){
             
         }
