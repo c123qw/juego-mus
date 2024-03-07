@@ -5,7 +5,8 @@ public class Juego {
     private Equipo equipo1;
     private Equipo equipo2;
     private Baraja baraja;
-    public static final int PUNTUACION_VICTORIA = 40
+    private static int pos_mano = 0;
+    public static final int PUNTUACION_VICTORIA = 40;
 
     public Juego() {
         
@@ -22,7 +23,7 @@ public class Juego {
     }
 
     public void jugar() {
-        while (!hayGanador()) {
+        while (!hayGanador(equipo1,equipo2)) {
             baraja.barajar();
             repartir(jugadores, baraja);
 
