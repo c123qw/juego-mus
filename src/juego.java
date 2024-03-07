@@ -5,6 +5,7 @@ public class Juego {
     private Equipo equipo1;
     private Equipo equipo2;
     private Baraja baraja;
+    public static final int PUNTUACION_VICTORIA = 40
 
     public Juego() {
         
@@ -48,6 +49,6 @@ public class Juego {
         
     }
     public boolean hayGanador(Equipo equipo1, Equipo equipo2){
-        return equipo1.getPuntuacion() > equipo2.getPuntuacion()
+        return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA
     }
 }
