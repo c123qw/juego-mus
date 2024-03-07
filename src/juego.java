@@ -37,7 +37,7 @@ public class Juego {
         // Puedes agregar aquí cualquier acción que desees realizar después de que se determina un ganador
     }
     public void repartir(List<Jugador> jugadores, Baraja baraja) {
-        for(int i = 0; i<4;i++){
+        for(int i = 0; i< Mano.MAX_CARTAS_MANO;i++){
             
         }
         jugador.recibirCarta(baraja[i])
