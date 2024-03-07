@@ -15,10 +15,11 @@ public class Juego {
         mano = new Mano();
         equipo1 = new Equipo();
         equipo2 = new Equipo();
-        jugador1 = new Jugador(equipo1);
-        jugador3 = new Jugador(equipo1);
-        jugador2 = new Jugador(equipo2);
-        jugador4 = new Jugador(equipo2);    
+        jugadores = new ArrayList<>();
+        jugadores.add(new Jugador(equipo1));
+        jugadores.add(new Jugador(equipo2));
+        jugadores.add(new Jugador(equipo1));
+        jugadores.add(new Jugador(equipo2));   
         baraja = new Baraja();
         
     }
@@ -26,7 +27,7 @@ public class Juego {
     public void jugar() {
         while (!hayGanador()) {
             baraja.barajar();
-            repartir();
+            
 
             String[] rondas = {"grande", "chica", "pares", "juego"};
             for (String ronda : rondas) {
@@ -39,9 +40,9 @@ public class Juego {
         }
         // Puedes agregar aquí cualquier acción que desees realizar después de que se determina un ganador
     }
-
-    public boolean hayGanador() {
-        // Implementa la lógica para verificar si hay un ganador
-        // Puedes utilizar las puntuaciones o cualquier otro criterio que hayas definido
-        return false; // Reemplaza esto con la lógica real
+    public void repartir(Jugador jugador, Baraja baraja) {
+        for(int i = 0; i<4;i++){
+            
+        }
+        jugador.recibirCarta(baraja[i])
     }
