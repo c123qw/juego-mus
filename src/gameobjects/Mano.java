@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class Mano {
 	private List<Carta> mano;
-	public final int MAX_CARTAS_MANO = 4
+	public static final int MAX_CARTAS_MANO = 4
 	
 	public Mano() {
 		mano = new ArrayList<>();
