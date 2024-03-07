@@ -2,12 +2,12 @@ public class Juego {
     private int puntuacionP1;
     private int puntuacionP2;
     private Mano mano;
-    private Equipo jugadores;
+    private Equipo equipo1;
+    private Equipo equipo2;
     private Baraja baraja;
 
     public Juego() {
-        puntuacionP1 = 0;
-        puntuacionP2 = 0;
+        
         mano = new ArrayList<>();
         jugadores = new ArrayList<>();
         jugadores.add(1);
