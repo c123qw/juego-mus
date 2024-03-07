@@ -4,6 +4,10 @@ public class Juego {
     private Mano mano;
     private Equipo equipo1;
     private Equipo equipo2;
+    private Jugador jugador1;
+    private Jugador jugador2;
+    private Jugador jugador3;
+    private Jugador jugador4;
     private Baraja baraja;
 
     public Juego() {
@@ -11,8 +15,12 @@ public class Juego {
         mano = new Mano();
         equipo1 = new Equipo();
         equipo2 = new Equipo();
-        baraja = new ArrayList<>();
-        // Debes inicializar la baraja con las cartas necesarias
+        jugador1 = new Jugador(equipo1);
+        jugador3 = new Jugador(equipo1);
+        jugador2 = new Jugador(equipo2);
+        jugador4 = new Jugador(equipo2);    
+        baraja = new Baraja();
+        
     }
 
     public void jugar() {
