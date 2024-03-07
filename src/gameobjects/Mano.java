@@ -5,13 +5,14 @@ import java.util.ArrayList;
 
 public class Mano {
 	private List<Carta> mano;
+	public final int MAX_CARTAS_MANO = 4
 	
 	public Mano() {
 		mano = new ArrayList<>();
 	}
 	
 	public void add(Carta carta) {
-		if (mano.size() < 4) {
+		if (mano.size() < MAX_CARTAS_MANO) {
 			mano.add(carta);
 		}
 		else {
