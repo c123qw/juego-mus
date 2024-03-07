@@ -1,6 +1,4 @@
 public class Juego {
-    private int puntuacionP1;
-    private int puntuacionP2;
     private Mano mano;
     private Equipo equipo1;
     private Equipo equipo2;
