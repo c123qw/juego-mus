@@ -30,4 +30,18 @@ public class Baraja {
 	public List<Carta> getBaraja(){
 		return this.baraja;
 	}
+	public Carta primeraCarta() {
+	    return this.baraja.get(0);
+	}
+	
+	public void eliminarCarta() {
+	    this.baraja.remove(0);
+	}
+	
+	public Carta repartirCarta() {
+	    Carta carta = primeraCarta();
+	    eliminarCarta();
+	    return carta;
+	}
+
 }
