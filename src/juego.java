@@ -23,7 +23,7 @@ public class Juego {
     public void jugar() {
         while (!hayGanador()) {
             baraja.barajar();
-            repartir();
+            repartir(jugadores, baraja);
 
             String[] rondas = {"grande", "chica", "pares", "juego"};
             for (String ronda : rondas) {
