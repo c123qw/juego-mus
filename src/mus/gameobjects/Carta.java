@@ -20,5 +20,5 @@ public class Carta {
 	public String mostrarCarta(){
         	String s="["+this.valor+","+this.palo+"] ";
         	return s;
-    	}
+    }
 }

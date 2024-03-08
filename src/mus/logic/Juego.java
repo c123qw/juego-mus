@@ -4,17 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Juego {
-    private Mano mano;
     private Equipo equipo1;
     private Equipo equipo2;
     private Baraja baraja;
     ArrayList <Jugador> jugadores = new ArrayList<>();
-    private static int pos_mano = 0;
+    private int pos_mano;
     public static final int PUNTUACION_VICTORIA = 40;
 
     public Juego() {
-        
-        mano = new Mano();
         equipo1 = new Equipo();
         equipo2 = new Equipo();
         jugadores.add(new Jugador(equipo1, "jugador 1"));
@@ -22,26 +19,25 @@ public class Juego {
         jugadores.add(new Jugador(equipo1, "jugador 3"));
         jugadores.add(new Jugador(equipo2, "jugador 4"));   
         baraja = new Baraja();
-        
+        pos_mano = 0;
     }
-
-    public void repartir(List<Jugador> jugadores, Baraja baraja,int pos_mano) {
-        int j = pos_mano;
-        for(int i = 0; i< Mano.MAX_CARTAS_MANO * jugadores.size();i++){
-            jugadores.get(j).recibirCarta(baraja.repartirCarta());
-            j++;
-            //significa que ya ha repartido una carta a cada jugador y volveria a empezar a repartir
-            if(j == 4){
-            	j = 0;
-            }
-        }
-        
+    
+    public int getMano() {
+    	return pos_mano;
+    }
+    
+    public void repartir() {
+    	for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
+    		for (int j = pos_mano; j < jugadores.size() + pos_mano; j++) {
+    			jugadores.get(j).recibirCarta(baraja.repartirCarta());
+    		}
+    	}
     }
     
     public void jugar() {
         while (!hayGanador(equipo1,equipo2)) {
             baraja.barajar();
-            repartir(jugadores, baraja, pos_mano);
+            repartir();
 
             String[] rondas = {"grande", "chica", "pares", "juego"};
             for (String ronda : rondas) {

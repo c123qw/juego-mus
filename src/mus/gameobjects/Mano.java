@@ -28,4 +28,28 @@ public class Mano {
 			System.out.println("Al jugador no le quedan cartas");
 		}
 	}
+	
+	public boolean tienePares() {
+		for (int i = 0; i < mano.size() - 1; i++) {
+            for (int j = i + 1; j < mano.size(); j++) {
+                if (mano.get(i).getValor() == mano.get(j).getValor()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+	}
+	
+	public boolean tieneJuego() {
+		int suma = 0;
+		for(Carta carta : mano) {
+			suma += carta.getValor();
+		}
+		if (suma >= 31) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
 }
