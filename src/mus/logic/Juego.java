@@ -34,6 +34,36 @@ public class Juego {
     	}
     }
     
+    public void repartirTrasMus() {
+    	for (Jugador jug : jugadores) {
+    		int cartas_a_repartir = Mano.MAX_CARTAS_MANO - jug.getNumCartas();
+    		for (int i = 0; i < cartas_a_repartir; i++) {
+    			jug.recibirCarta(baraja.repartirCarta());
+    		}
+    	}
+    }
+    
+    public boolean todos_mus() {
+    	for (Jugador jug : jugadores) {
+    		System.out.println(jug.getNombre() + " quieres Mus?");
+    		if (!jug.quiere_mus()) {
+    			return false;
+    		}
+    	}
+    	return true;
+    }
+    
+    public void tirar_cartas_mus() {
+    	
+    }
+    
+    public void mus(){
+    	if(todos_mus()) {
+    		tirar_cartas_mus();
+    		repartirTrasMus();
+    	}
+    }
+    
     public void jugar() {
         while (!hayGanador(equipo1,equipo2)) {
             baraja.barajar();

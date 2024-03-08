@@ -11,6 +11,10 @@ public class Mano {
 		mano = new ArrayList<>();
 	}
 	
+	public int getNumCartas() {
+		return mano.size();
+	}
+	
 	public void add(Carta carta) {
 		if (mano.size() < MAX_CARTAS_MANO) {
 			mano.add(carta);

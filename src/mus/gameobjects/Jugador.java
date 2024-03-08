@@ -12,6 +12,14 @@ public class Jugador {
 		this.nombre = nombre;
 	}
 	
+	public int getNumCartas() {
+		return cartas.getNumCartas();
+	}
+	
+	public String getNombre() {
+		return nombre;
+	}
+	
 	public void recibirCarta(Carta carta) {
 		cartas.add(carta);
 	}
@@ -28,7 +36,16 @@ public class Jugador {
        	return cartas.tieneJuego();
     }
 	
-	public void mus() {
-		
+	public boolean quiere_mus() {
+		//leer input si o no
+		if (input == "NO") {
+			return false;
+		}
+		else if (input == "SI") {
+			return true;
+		}
+		else {
+			//lanzar excepcion
+		}
 	}
 }
