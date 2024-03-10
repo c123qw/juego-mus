@@ -15,20 +15,29 @@ public class Equipo {
 		this.jugadores = new ArrayList<Jugador>(2);
 	}
 	
-	public int getPuntuacion() {
-		return this.puntuacion;
-	}
-	
 	public String getNombre() {
         return nombre;
     }
-
-    public void setPuntos(int puntuacion){
-        this.puntuacion = this.puntuacion + puntuacion;
-    }
-    
-    public List<Jugador> getJugadores(){
+	
+	public List<Jugador> getJugadores(){
         return this.jugadores;
     }
 	
+	public int getPuntuacion() {
+		return puntuacion;
+	}
+
+    public void setPuntuacion(int puntuacion){
+        this.puntuacion = puntuacion;
+    }
+    
+    public void addPuntos(int puntos){
+        puntuacion += puntos;
+    }
+    
+    public String toString() {
+		StringBuilder e = new StringBuilder();
+		e.append(nombre).append(puntuacion);
+		return e.toString();
+	}
 }

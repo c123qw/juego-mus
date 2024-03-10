@@ -1,15 +1,16 @@
 package mus.logic;
 import mus.gameobjects.*;
 import java.util.ArrayList;
-import java.util.List;
 
 public class Game {
+	public static final int PUNTUACION_VICTORIA = 40;
+	public static final int NUM_JUGADORES = 4;
+	
     private Equipo equipo1;
     private Equipo equipo2;
     private Baraja baraja;
     ArrayList <Jugador> jugadores = new ArrayList<>();
     private int pos_mano;
-    public static final int PUNTUACION_VICTORIA = 40;
 
     public Game() {
         equipo1 = new Equipo("equipo 1");
@@ -34,15 +35,40 @@ public class Game {
     	return jugadores;
     }
     
+    public Jugador getJugadorAt(int i){
+    	return jugadores.get(i);
+    }
+    
     public void repartir() {
     	for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
-    		for (int j = pos_mano; j < jugadores.size() + pos_mano; j++) {
-    			jugadores.get(j).recibirCarta(baraja.repartirCarta());
-    		}
+    		for (int j = pos_mano; j < jugadores.size() + pos_mano; j++)
+    			repartirCarta(jugadores.get(j));
     	}
     }
     
-    public void jugar() {
+    public void repartirCarta(Jugador jugador) {
+    	Carta carta = baraja.repartirCarta();
+    	jugador.recibirCarta(carta);
+    }
+    
+    public void actualizar(String ronda) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public boolean hayGanador(Equipo equipo1, Equipo equipo2){
+        return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
+    }
+	
+	public boolean quiereMus(Jugador jugador) {
+		return jugador.quiereMus();
+	}
+	
+	public void darseMus(Jugador jugador) {
+		jugador.darseMus();
+	}
+	
+	public void jugar() {
         while (!hayGanador(equipo1,equipo2)) {
             baraja.barajar();
             repartir();
@@ -57,14 +83,5 @@ public class Game {
             }
         }
         // Puedes agregar aquí cualquier acción que desees realizar después de que se determina un ganador
-    }
-    
-    public void actualizar(String ronda) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	public boolean hayGanador(Equipo equipo1, Equipo equipo2){
-        return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
     }
 }

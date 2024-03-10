@@ -1,11 +1,12 @@
 package mus.gameobjects;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
 public class Baraja {
 	private List<Carta> baraja;
-	private int NumeroCartas = 40;
+	private List<Carta> monton;
 	
 	public Baraja() {
 		List<String> palos = Arrays.asList("OROS", "COPAS", "ESPADAS", "BASTOS");
@@ -19,29 +20,45 @@ public class Baraja {
 		}
 	}
 	
-	public void barajar() {
-		Collections.shuffle(baraja);
+	public List<Carta> getBaraja(){
+		return baraja;
+	}
+	
+	private boolean hayCartas() {
+		return baraja.size() > 0;
 	}
 
 	public int cartasRestantes(){
-        	return this.baraja.size();
-    	}
-
-	public List<Carta> getBaraja(){
-		return this.baraja;
-	}
+        	return baraja.size();
+    }
+	
 	public Carta primeraCarta() {
-	    return this.baraja.get(0);
+	    return baraja.get(0);
+	}
+	
+	public void barajar() {
+		Collections.shuffle(baraja);
 	}
 	
 	public void eliminarCarta() {
-	    this.baraja.remove(0);
+	    baraja.remove(0);
+	}
+	
+	public void anyadirMonton(Carta carta) {
+		monton.add(carta);
 	}
 	
 	public Carta repartirCarta() {
-	    Carta carta = primeraCarta();
-	    eliminarCarta();
-	    return carta;
+		if (hayCartas()) {
+		    Carta carta = primeraCarta();
+		    eliminarCarta();
+		    return carta;
+		}
+		else {
+			baraja = monton;
+			monton = new ArrayList<Carta>();
+			barajar();
+			return repartirCarta();
+		}
 	}
-
 }

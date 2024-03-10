@@ -13,8 +13,8 @@ public class Mano {
 	}
 
 	public ArrayList<Carta> getMano(){
-        	return this.mano;
-    	}
+		return mano;
+	}
 	
 	public int getNumCartas() {
 		return mano.size();
@@ -70,4 +70,12 @@ public class Mano {
             		}
         	});
    	}
+	
+	public String toString() {
+		StringBuilder m = new StringBuilder();
+		for (Carta c : mano) {
+			m.append(c).append("-");
+		}
+		return m.toString();
+	}
 }

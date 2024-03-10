@@ -11,7 +11,6 @@ public class Jugador {
 	private Mano mano;
 	private Equipo equipo;
 	private String nombre;
-    	private int juego;
 	
 	public Jugador(Game game, Equipo equipo, String nombre) {
 		this.game = game;
@@ -19,21 +18,21 @@ public class Jugador {
 		this.equipo = equipo;
 		this.nombre = nombre;
 	}
-	
-	public void setMano() {
-	    this.mano = new Mano();
-	}
 
+	public String getNombre() {
+		return nombre;
+	}
+	
+	public Equipo getEquipo() {
+		return equipo;
+	}
+	
 	public Mano getMano() {
-		return this.mano;
+		return mano;
 	}
 	
 	public int getNumCartas() {
 		return mano.getNumCartas();
-	}
-	
-	public String getNombre() {
-		return nombre;
 	}
 	
 	public void recibirCarta(Carta carta) {
@@ -51,36 +50,6 @@ public class Jugador {
    	public boolean tieneJuego(){
    		return mano.tieneJuego();
    	}
-    
-	public void setJuego(){
-		int juegoActual = 0;
-    	for(int i = 0; i < 4; i++){
-
-        		if (this.mano.getMano().get(i).getValor() >= 10){
-            		juegoActual = juegoActual + 10;
-        		}
-        		else {
-            		juegoActual = juegoActual + this.mano.getMano().get(i).getValor();
-        		}
-    	}
-
-    	this.juego = juegoActual;
-	}
-
-	public int getJuego(){
-    	return this.juego;
-	}
-
-	public String mostrarMano(){
-    	int numCarta = 0;
-    	String s = "- Mano de " + this.nombre + ": ";
-    	for(int i = 0; i < this.mano.getMano().size(); i++){
-        		numCarta = numCarta + 1;
-        		s = s + numCarta + ":" + this.mano.getMano().get(i).mostrarCarta();
-    	}
-    	s = s + "";
-    	return s;
-	}
 
 	public boolean quiereMus() {
 		try {
@@ -104,10 +73,16 @@ public class Jugador {
 				System.out.println(nombre + " Tiras la carta:");
 				Carta c = Carta.toCarta(reader.readLine());
 				tirarCarta(c);
-				recibirCarta(game.getBaraja().repartirCarta());
+				game.repartirCarta(this);
 			}
 		} catch(IOException e) {
 			System.out.println("Se produjo excepcion leyendo la entrada.");
 		}
+	}
+	
+	public String toString() {
+		StringBuilder j = new StringBuilder();
+		j.append(nombre).append("->").append(mano);
+		return j.toString();
 	}
 }
