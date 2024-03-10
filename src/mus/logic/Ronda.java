@@ -1,12 +1,16 @@
 package mus.logic;
 
+import mus.gameobjects.Jugador;
+
 public abstract class Ronda {
 	protected Game game;
-	private int apuestaActual;
+	protected int apuestaActual;
+	protected Jugador jugadorApuesta;
 	
 	public Ronda(Game game){
 		this.game = game;
 		apuestaActual = 0;
+		jugadorApuesta = null;
 	}
 	
 	public int getApuestaActual() {
