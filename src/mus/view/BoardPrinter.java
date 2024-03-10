@@ -1,10 +1,10 @@
 package mus.view;
 
-import mus.logic.Juego;
+import mus.logic.Game;
 
 public class BoardPrinter extends GamePrinter{
 	
-	public BoardPrinter(Juego game) {
+	public BoardPrinter(Game game) {
 		super(game);
 	}
 

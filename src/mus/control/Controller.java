@@ -1,7 +1,7 @@
 package mus.control;
 
 import mus.view.Messages;
-import mus.logic.Juego;
+import mus.logic.Game;
 import mus.view.BoardPrinter;
 import mus.view.GamePrinter;
 
@@ -14,11 +14,11 @@ import mus.exceptions.CommandParseException;
 
 public class Controller {
 	
-	private Juego game;
+	private Game game;
 	private Scanner scanner;
 	private GamePrinter printer;
 
-	public Controller(Juego game, Scanner scanner) {
+	public Controller(Game game, Scanner scanner) {
 		this.game = game;
 		this.scanner = scanner;
 		printer = new BoardPrinter(game);

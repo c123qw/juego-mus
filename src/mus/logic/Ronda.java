@@ -1,20 +1,20 @@
 package mus.logic;
 
 public abstract class Ronda {
+	protected Game game;
 	private int apuestaActual;
-	private int turno;
 	
-	public Ronda(int pos_mano){
+	public Ronda(Game game){
+		this.game = game;
 		apuestaActual = 0;
-		turno = pos_mano;
 	}
 	
 	public int getApuestaActual() {
 		return apuestaActual;
 	}
 	
-	public int getTurno() {
-		return turno;
+	public int getMano() {
+		return game.getMano();
 	}
 	
 	public abstract void jugar();
