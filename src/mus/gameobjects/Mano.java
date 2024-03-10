@@ -1,15 +1,20 @@
 package mus.gameobjects;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class Mano {
-	private List<Carta> mano;
+	private ArrayList<Carta> mano;
 	public static final int MAX_CARTAS_MANO = 4;
 	
 	public Mano() {
-		mano = new ArrayList<>();
+		mano = new ArrayList<Carta>(4);
 	}
+
+	public ArrayList<Carta> getMano(){
+        	return this.mano;
+    	}
 	
 	public int getNumCartas() {
 		return mano.size();
@@ -56,4 +61,13 @@ public class Mano {
 			return false;
 		}
 	}
+
+	public void ordenarMano(){
+        	Collections.sort(this.mano, new Comparator<Carta>() {
+            		@Override
+            		public int compare(Carta p1, Carta p2) {
+                		return Integer.valueOf(p2.getValor()).compareTo(Integer.valueOf(p1.getValor()));
+            		}
+        	});
+   	}
 }
