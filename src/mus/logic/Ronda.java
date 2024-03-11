@@ -63,7 +63,7 @@ public abstract class Ronda {
 	}
 	
 	public Jugador getJugadorAt(int pos) {
-		return game.getJugadorAt((pos + getMano()) % Game.NUM_JUGADORES);
+		return game.getJugadorAt(pos);
 	}
 	
 	private void addPuntosRobados() {

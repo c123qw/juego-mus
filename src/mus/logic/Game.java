@@ -37,8 +37,8 @@ public class Game {
     	return jugadores;
     }
     
-    public Jugador getJugadorAt(int i){
-    	return jugadores.get(i);
+    public Jugador getJugadorAt(int pos){
+    	return jugadores.get((pos + pos_mano) % NUM_JUGADORES);
     }
 	
 	public boolean tienePares(Jugador jugador) {
@@ -71,13 +71,13 @@ public class Game {
     public void repartir() {
     	baraja.barajar();
     	for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
-    		for (int j = pos_mano; j < jugadores.size() + pos_mano; j++) {
-    			int indice = j % jugadores.size();
-    			repartirCarta(jugadores.get(indice));
+    		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
+    			Jugador jugador = getJugadorAt(j);
+    			repartirCarta(jugador);
     		}
     	}
     	for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = getJugadorAt((i + pos_mano) % NUM_JUGADORES);
+			Jugador jugador = getJugadorAt(i);
 			jugador.getMano().ordenarMano();
 		}
     }
@@ -136,12 +136,6 @@ public class Game {
 			tirarCartas();
 			repartirTrasMus();
 		}
-	}
-	
-	
-	
-	public void addPuntos(Equipo equipo, int puntos) {
-		equipo.addPuntos(puntos);
 	}
 	
 	public void jugar() {
