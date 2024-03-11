@@ -71,9 +71,9 @@ public class Game {
     public void repartir() {
     	baraja.barajar();
     	for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
-    		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
-    			Jugador jugador = getJugadorAt((j + pos_mano) % NUM_JUGADORES);
-    			repartirCarta(jugador);
+    		for (int j = pos_mano; j < jugadores.size() + pos_mano; j++) {
+    			int indice = j % jugadores.size();
+    			repartirCarta(jugadores.get(indice));
     		}
     	}
     	for (int i = 0; i < Game.NUM_JUGADORES; i++) {
@@ -102,6 +102,46 @@ public class Game {
         	if (hayGanador(equipo1, equipo2))
         		break;
 		}
+	}
+	public boolean todosMus() {
+		for (int i = pos_mano; i < jugadores.size() + pos_mano; i++) {
+			int indice = i % jugadores.size();
+			if(!quiereMus(jugadores.get(indice)))
+				return false;
+		}
+		return true;
+	}
+	
+	public void tirarCartas() {
+		for (int i = pos_mano; i >= 0; i--)
+			darseMus(jugadores.get(i));
+		for (int j = jugadores.size() - 1; j > pos_mano; j--)
+			darseMus(jugadores.get(j));
+	}
+	
+	public void repartirTrasMus() {
+		for (int i = pos_mano; i < jugadores.size() + pos_mano; i++) {
+			int indice = i % jugadores.size();
+			Jugador jug = jugadores.get(indice);
+			int cartas_a_repartir = Mano.MAX_CARTAS_MANO - jug.getNumCartas();
+    		for (int j = 0; j < cartas_a_repartir; j++) {
+    			jug.recibirCarta(baraja.repartirCarta());
+    		}
+		}
+	}
+	
+	public void mus() {
+		while(todosMus()) {
+			//hay que tener en cuenta que si se acaban las cartas hay que barajar las tiradas y repartir esas asi que hay que guardar las cartas tiradas.
+			tirarCartas();
+			repartirTrasMus();
+		}
+	}
+	
+	
+	
+	public void addPuntos(Equipo equipo, int puntos) {
+		equipo.addPuntos(puntos);
 	}
 	
 	public void jugar() {

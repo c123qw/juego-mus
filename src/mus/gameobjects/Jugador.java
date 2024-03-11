@@ -77,7 +77,6 @@ public class Jugador {
 				System.out.println(nombre + " Tiras la carta:");
 				Carta c = Carta.toCarta(reader.readLine());
 				tirarCarta(c);
-				game.repartirCarta(this);
 			}
 		} catch(IOException e) {
 			System.out.println("Se produjo excepcion leyendo la entrada.");
