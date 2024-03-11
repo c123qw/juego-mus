@@ -63,6 +63,26 @@ public class Mano {
         	});
    	}
 	
+	public int puntuarGrande() {
+		return 0;
+	}
+	
+	public int puntuarChica() {
+		return 0;
+	}
+	
+	public int puntuarPares() {
+		return 0;
+	}
+
+	public int puntuarJuego(){
+		return 0;
+	}
+	
+	public int puntuarPunto(){
+		return 0;
+	}
+	
 	public String toString() {
 		StringBuilder m = new StringBuilder();
 		for (Carta c : mano)

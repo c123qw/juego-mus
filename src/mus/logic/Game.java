@@ -11,6 +11,7 @@ public class Game {
     private Baraja baraja;
     ArrayList <Jugador> jugadores = new ArrayList<>();
     private int pos_mano;
+    private Ronda[] rondas;
 
     public Game() {
         equipo1 = new Equipo("equipo 1");
@@ -23,6 +24,7 @@ public class Game {
         pos_mano = 0;
     }
     
+    //Métodos observadores
     public int getMano() {
     	return pos_mano;
     }
@@ -38,12 +40,46 @@ public class Game {
     public Jugador getJugadorAt(int i){
     	return jugadores.get(i);
     }
+	
+	public boolean tienePares(Jugador jugador) {
+		return jugador.tienePares();
+	}
+	
+	public boolean tieneJuego(Jugador jugador) {
+		return jugador.tieneJuego();
+	}
+	
+	public boolean sonPareja(Jugador j1, Jugador j2) {
+		return j1.esParejaDe(j2);
+	}
+	
+	public boolean hayGanador(Equipo equipo1, Equipo equipo2){
+        return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
+    }
+	
+	//Métodos mutadores
+	public void addPuntos(Equipo equipo, int puntos) {
+		equipo.addPuntos(puntos);
+	}
+	
+	private void cambiarMano() {
+		pos_mano = (pos_mano + 1) % NUM_JUGADORES;
+	}
     
+    
+    //Métodos para repartir
     public void repartir() {
+    	baraja.barajar();
     	for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
-    		for (int j = pos_mano; j < jugadores.size() + pos_mano; j++)
-    			repartirCarta(jugadores.get(j));
+    		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
+    			Jugador jugador = getJugadorAt((j + pos_mano) % NUM_JUGADORES);
+    			repartirCarta(jugador);
+    		}
     	}
+    	for (int i = 0; i < Game.NUM_JUGADORES; i++) {
+			Jugador jugador = getJugadorAt((i + pos_mano) % NUM_JUGADORES);
+			jugador.getMano().ordenarMano();
+		}
     }
     
     public void repartirCarta(Jugador jugador) {
@@ -51,15 +87,7 @@ public class Game {
     	jugador.recibirCarta(carta);
     }
     
-    public void actualizar(String ronda) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	public boolean hayGanador(Equipo equipo1, Equipo equipo2){
-        return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
-    }
-	
+    //Métodos para la fase de Mus
 	public boolean quiereMus(Jugador jugador) {
 		return jugador.quiereMus();
 	}
@@ -68,24 +96,26 @@ public class Game {
 		jugador.darseMus();
 	}
 	
-	public void addPuntos(Equipo equipo, int puntos) {
-		equipo.addPuntos(puntos);
+	public void sumarPuntos() {
+		for (Ronda ronda : rondas) {
+        	ronda.sumarPuntos();
+        	if (hayGanador(equipo1, equipo2))
+        		break;
+		}
 	}
 	
 	public void jugar() {
         while (!hayGanador(equipo1,equipo2)) {
-            baraja.barajar();
+        	cambiarMano();
             repartir();
 
-            String[] rondas = {"grande", "chica", "pares", "juego"};
-            for (String ronda : rondas) {
-                if (hayGanador(equipo1, equipo2)) {
+            rondas = new Ronda[] {new Mus(this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};
+            for (Ronda ronda : rondas) {
+            	ronda.jugar();
+                if (hayGanador(equipo1, equipo2))
                     break;
-                } else {
-                    actualizar(ronda);
-                }
             }
+            sumarPuntos();
         }
-        // Puedes agregar aquí cualquier acción que desees realizar después de que se determina un ganador
     }
 }

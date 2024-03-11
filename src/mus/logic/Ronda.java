@@ -4,25 +4,34 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
+import mus.gameobjects.Mano;
 
 public abstract class Ronda {
 	protected Game game;
 	protected Jugador jugadorApuesta;
+	protected String nombre;
 	protected int apuestaAnterior;
 	protected int apuestaActual;
 	protected boolean hayEnvite;
 	protected boolean igualadas;
 	protected boolean robada;
+	protected boolean seJuega;
 	
-	public Ronda(Game game){
+	public Ronda(Game game, String nombre){
 		this.game = game;
+		this.nombre = nombre;
 		jugadorApuesta = null;
 		apuestaAnterior = 0;
 		apuestaActual = 0;
 		hayEnvite = false;
 		igualadas = false;
 		robada = false;
+	}
+	
+	public String getNombre() {
+		return nombre;
 	}
 	
 	public int getApuestaActual() {
@@ -57,23 +66,51 @@ public abstract class Ronda {
 		return game.getJugadorAt((pos + getMano()) % Game.NUM_JUGADORES);
 	}
 	
-	public Ronda jugar() {
-		enviteInicial();
-		if (hayEnvite) {
-			respuestaEnvite();
-			if(robada) 
-				game.addPuntos(jugadorApuesta.getEquipo(), apuestaAnterior);
+	private void addPuntosRobados() {
+		game.addPuntos(jugadorApuesta.getEquipo(), apuestaAnterior);
+	}
+	
+	private void addPuntos(Equipo equipo) {
+		game.addPuntos(equipo, apuestaActual);
+	}
+	
+	public boolean jugar() {
+		System.out.println("###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
+		if(seJuega()) {
+			enviteInicial();
+			if (hayEnvite) {
+				respuestaEnvite();
+				if(robada) 
+					addPuntosRobados();
+			}
+			return true;
 		}
-		return this;
+		return false;
+	}
+	
+	public void sumarPuntos() {
+		int max_punt = -1;
+		Equipo mejor_equipo = null;
+		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
+			Jugador jugador = getJugadorAt(i);
+			int punt = puntuar(jugador.getMano());
+			if(punt > max_punt) {
+				max_punt = punt;
+				mejor_equipo = jugador.getEquipo();
+			}
+		}
+		addPuntos(mejor_equipo);
 	}
 	
 	protected void enviteInicial() {
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = game.getJugadorAt(i);
-			String accion = elegirAccion(jugador, "que quieres hacer?(PASO(P)-ENVIDO(E)");
-			if(accion == "E") {
-				envidar(jugador);
-				break;
+			Jugador jugador = getJugadorAt(i);
+			if(tieneRonda(jugador)) {
+				String accion = elegirAccion(jugador, "que quieres hacer?(PASO(P)-ENVIDO(E)");
+				if(accion == "E") {
+					envidar(jugador);
+					break;
+				}
 			}
 		}
 	}
@@ -83,7 +120,7 @@ public abstract class Ronda {
 			robada = true;
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 				Jugador jugador = getJugadorAt(i);
-				if(!jugador.esParejaDe(jugadorApuesta)) {
+				if(tieneRonda(jugador) && !game.sonPareja(jugador, jugadorApuesta)) {
 					String accion = elegirAccion(jugador, "Ves(V), subes(S) o pasas(P)?");
 					if (accion == "V") {
 						ver();
@@ -141,4 +178,8 @@ public abstract class Ronda {
 			return envite(jugador, msg);
 		}
 	}
+	
+	protected boolean seJuega() {return true;}
+	protected boolean tieneRonda(Jugador jugador) {return true;}
+	protected int puntuar(Mano mano) {return -1;}
 }
