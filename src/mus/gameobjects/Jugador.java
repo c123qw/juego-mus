@@ -43,7 +43,7 @@ public class Jugador {
 		mano.add(carta);
 	}
 	
-	private void tirarCarta(Carta carta) {
+	public void tirarCarta(Carta carta) {
 		mano.remove(carta);
 	}
 
