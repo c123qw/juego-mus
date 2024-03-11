@@ -41,6 +41,7 @@ public class Baraja {
 	}
 	
 	public void eliminarCarta() {
+		anyadirMonton(baraja.get(0));
 	    baraja.remove(0);
 	}
 	

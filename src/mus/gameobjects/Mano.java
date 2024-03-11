@@ -80,7 +80,10 @@ public class Mano {
 	}
 	
 	public int puntuarPunto(){
-		return 0;
+		int suma = 0;
+		for(Carta c : mano)
+			suma += c.getValor();
+		return suma;
 	}
 	
 	public String toString() {

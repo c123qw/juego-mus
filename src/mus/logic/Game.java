@@ -24,6 +24,10 @@ public class Game {
         pos_mano = 0;
     }
     
+    private void initBaraja() {
+    	baraja = new Baraja();
+    }
+    
     //Métodos observadores
     public int getMano() {
     	return pos_mano;
@@ -103,44 +107,12 @@ public class Game {
         		break;
 		}
 	}
-	public boolean todosMus() {
-		for (int i = pos_mano; i < jugadores.size() + pos_mano; i++) {
-			int indice = i % jugadores.size();
-			if(!quiereMus(jugadores.get(indice)))
-				return false;
-		}
-		return true;
-	}
 	
-	public void tirarCartas() {
-		for (int i = pos_mano; i >= 0; i--)
-			darseMus(jugadores.get(i));
-		for (int j = jugadores.size() - 1; j > pos_mano; j--)
-			darseMus(jugadores.get(j));
-	}
-	
-	public void repartirTrasMus() {
-		for (int i = pos_mano; i < jugadores.size() + pos_mano; i++) {
-			int indice = i % jugadores.size();
-			Jugador jug = jugadores.get(indice);
-			int cartas_a_repartir = Mano.MAX_CARTAS_MANO - jug.getNumCartas();
-    		for (int j = 0; j < cartas_a_repartir; j++) {
-    			jug.recibirCarta(baraja.repartirCarta());
-    		}
-		}
-	}
-	
-	public void mus() {
-		while(todosMus()) {
-			//hay que tener en cuenta que si se acaban las cartas hay que barajar las tiradas y repartir esas asi que hay que guardar las cartas tiradas.
-			tirarCartas();
-			repartirTrasMus();
-		}
-	}
 	
 	public void jugar() {
         while (!hayGanador(equipo1,equipo2)) {
         	cambiarMano();
+        	initBaraja();
             repartir();
 
             rondas = new Ronda[] {new Mus(this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};
