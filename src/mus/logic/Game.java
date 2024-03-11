@@ -68,6 +68,10 @@ public class Game {
 		jugador.darseMus();
 	}
 	
+	public void addPuntos(Equipo equipo, int puntos) {
+		equipo.addPuntos(puntos);
+	}
+	
 	public void jugar() {
         while (!hayGanador(equipo1,equipo2)) {
             baraja.barajar();
