@@ -27,6 +27,10 @@ public class Jugador {
 		return equipo;
 	}
 	
+	public boolean esParejaDe(Jugador jugador) {
+		return equipo.getNombre() == jugador.getEquipo().getNombre();
+	}
+	
 	public Mano getMano() {
 		return mano;
 	}

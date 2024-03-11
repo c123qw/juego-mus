@@ -21,29 +21,24 @@ public class Mano {
 	}
 	
 	public void add(Carta carta) {
-		if (mano.size() < MAX_CARTAS_MANO) {
+		if (mano.size() < MAX_CARTAS_MANO)
 			mano.add(carta);
-		}
-		else {
+		else
 			System.out.println("El jugador ya tiene 4 cartas");
-		}
 	}
 	
 	public void remove(Carta carta) {
-		if(mano.size() > 0) {
+		if(mano.size() > 0)
 			mano.remove(carta);
-		}
-		else {
+		else
 			System.out.println("Al jugador no le quedan cartas");
-		}
 	}
 	
 	public boolean tienePares() {
 		for (int i = 0; i < mano.size() - 1; i++) {
             for (int j = i + 1; j < mano.size(); j++) {
-                if (mano.get(i).getValor() == mano.get(j).getValor()) {
+                if (mano.get(i).getValor() == mano.get(j).getValor())
                     return true;
-                }
             }
         }
         return false;
@@ -51,15 +46,12 @@ public class Mano {
 	
 	public boolean tieneJuego() {
 		int suma = 0;
-		for(Carta carta : mano) {
+		for(Carta carta : mano)
 			suma += carta.getValor();
-		}
-		if (suma >= 31) {
+		if (suma >= 31)
 			return true;
-		}
-		else {
-			return false;
-		}
+		
+		return false;
 	}
 
 	public void ordenarMano(){
@@ -73,9 +65,8 @@ public class Mano {
 	
 	public String toString() {
 		StringBuilder m = new StringBuilder();
-		for (Carta c : mano) {
+		for (Carta c : mano)
 			m.append(c).append("-");
-		}
 		return m.toString();
 	}
 }
