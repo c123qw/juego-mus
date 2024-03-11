@@ -46,6 +46,10 @@ public class Mus extends Ronda {
     			jug.recibirCarta(game.getBaraja().repartirCarta());
     		}
 		}
+		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
+			Jugador jugador = getJugadorAt(j);
+			jugador.getMano().ordenarMano();
+		}
 	}
 	
 	public void sumarPuntos() {}
