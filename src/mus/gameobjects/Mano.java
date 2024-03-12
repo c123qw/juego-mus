@@ -111,13 +111,8 @@ public class Mano {
 		return puntuacion;
 	}
 	
-	public int puntuarChica() {
-		int p1 = puntuarPrimerDigito(mano.get(0).getEscalaValor());
-		int p2 = puntuarSegundoDigito(mano.get(1).getEscalaValor());
-		int p3 = puntuarTercerDigito(mano.get(2).getEscalaValor());
-		int p4 = mano.get(3).getEscalaValor() - 1;
-		int puntuacion = p1 + p2 + p3 + p4;
-		return MAX_PUNTUACION - puntuacion;
+	public int puntuarChica() {		
+		return MAX_PUNTUACION - puntuarGrande();
 	}
 	
 	public int puntuarPrimerDigito(int d) {
