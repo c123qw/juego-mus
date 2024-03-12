@@ -157,8 +157,8 @@ public class Mano {
 	public int puntuarPares() {
 		if(tipo_pares == 0)		return 0;
 		if(tipo_pares == 1)		return num_pares[0];
-		if(tipo_pares == 2)		return 12 + num_pares[0];
-		if(tipo_pares == 3)		return 22 + 2*num_pares[0] + num_pares[1];
+		if(tipo_pares == 2)		return 8 + num_pares[0];
+		if(tipo_pares == 3)		return 16 + puntuarTercerDigito(num_pares[0]-1) + num_pares[1];
 		System.out.println("algo ha ido mal puntuando pares");
 		return -1;
 	}
