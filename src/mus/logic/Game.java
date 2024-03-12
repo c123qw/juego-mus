@@ -61,7 +61,7 @@ public class Game {
 		return j1.esParejaDe(j2);
 	}
 	
-	public boolean hayGanador(Equipo equipo1, Equipo equipo2){
+	public boolean hayGanador(){
         return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
     }
 	
@@ -84,10 +84,6 @@ public class Game {
     			repartirCarta(jugador);
     		}
     	}
-    	for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = getJugadorAt(i);
-			jugador.getMano().ordenarMano();
-		}
     }
     
     public void repartirCarta(Jugador jugador) {
@@ -104,16 +100,20 @@ public class Game {
 		jugador.darseMus();
 	}
 	
+	public void anyadirMonton(Carta carta) {
+		baraja.anyadirMonton(carta);
+	}
+	
 	public void sumarPuntos() {
 		for (Ronda ronda : rondas) {
         	ronda.sumarPuntos();
-        	if (hayGanador(equipo1, equipo2))
+        	if (hayGanador())
         		break;
 		}
 	}
 	
 	public void jugar() {
-        while (!hayGanador(equipo1,equipo2)) {
+        while (!hayGanador()) {
         	cambiarMano();
         	initBaraja();
             repartir();
@@ -121,10 +121,11 @@ public class Game {
             rondas = new Ronda[] {new Mus(this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};
             for (Ronda ronda : rondas) {
             	ronda.jugar();
-                if (hayGanador(equipo1, equipo2))
+                if (hayGanador())
                     break;
             }
-            sumarPuntos();
+            if(!hayGanador())
+            	sumarPuntos();
         }
     }
 	

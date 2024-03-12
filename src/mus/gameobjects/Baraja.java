@@ -24,7 +24,7 @@ public class Baraja {
 		return baraja;
 	}
 	
-	private boolean hayCartas() {
+	public boolean hayCartas() {
 		return baraja.size() > 0;
 	}
 
@@ -41,7 +41,6 @@ public class Baraja {
 	}
 	
 	public void eliminarCarta() {
-		anyadirMonton(baraja.get(0));
 	    baraja.remove(0);
 	}
 	

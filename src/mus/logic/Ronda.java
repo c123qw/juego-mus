@@ -77,11 +77,16 @@ public abstract class Ronda {
 	public boolean jugar() {
 		System.out.println("###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
 		if(seJuega()) {
-			enviteInicial();
-			if (hayEnvite) {
-				respuestaEnvite();
-				if(robada) 
-					addPuntosRobados();
+			try {
+				enviteInicial();
+				if (hayEnvite) {
+					respuestaEnvite();
+					if(robada) 
+						addPuntosRobados();
+				}
+			} catch(Exception e) {
+				apuestaActual = 40;
+				sumarPuntos();
 			}
 			return true;
 		}
@@ -101,7 +106,7 @@ public abstract class Ronda {
 		addPuntos(mejor_equipo);
 	}
 	
-	protected void enviteInicial() {
+	protected void enviteInicial() throws Exception {
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
@@ -114,7 +119,7 @@ public abstract class Ronda {
 		}
 	}
 	
-	protected void respuestaEnvite() {
+	protected void respuestaEnvite() throws Exception{
 		while(!igualadas || !robada) {
 			robada = true;
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
@@ -146,11 +151,14 @@ public abstract class Ronda {
 		}
 	}
 	
-	protected void envidar(Jugador jugador) {
-		apuestaAnterior = 1;
-		apuestaActual += envite(jugador, "cuantas quieres envidar?[0-40]-Ordago(-1)");
-		jugadorApuesta = jugador;
+	protected void envidar(Jugador jugador) throws Exception {
 		hayEnvite = true;
+		apuestaAnterior = 1;
+		jugadorApuesta = jugador;
+		int envite = envite(jugador, "cuantas quieres envidar?[2-40]-Ordago(-1)");
+		if(envite == -1)
+			throw new Exception("ORDAGO DE " + jugador.getNombre());
+		apuestaActual += envite;
 	}
 	
 	protected void ver() {
@@ -159,12 +167,15 @@ public abstract class Ronda {
 		apuestaAnterior = apuestaActual;
 	}
 	
-	protected void subir(Jugador jugador) {
+	protected void subir(Jugador jugador) throws Exception{
 		igualadas = false;
 		robada = false;
-		apuestaAnterior = apuestaActual;
-		apuestaActual += envite(jugador, "cuantas quieres subir?[0-40]-Ordago(-1)");
 		jugadorApuesta = jugador;
+		apuestaAnterior = apuestaActual;
+		int envite = envite(jugador, "cuantas quieres envidar?[2-40]-Ordago(-1)");
+		if(envite == -1)
+			throw new Exception("ORDAGO DE " + jugador.getNombre());
+		apuestaActual += envite;
 	}
 	
 	private int envite(Jugador jugador, String msg) {

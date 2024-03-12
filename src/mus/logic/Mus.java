@@ -19,7 +19,7 @@ public class Mus extends Ronda {
 	}
 	
 	private boolean todosMus() {
-		int pos_mano = game.getMano();
+		int pos_mano = getMano();
 		for (int i = pos_mano; i < game.getJugadores().size() + pos_mano; i++) {
 			int indice = i % game.getJugadores().size();
 			if(!game.quiereMus(game.getJugadores().get(indice)))
@@ -29,7 +29,7 @@ public class Mus extends Ronda {
 	}
 	
 	private void tirarCartas() {
-		int pos_mano = game.getMano();
+		int pos_mano = getMano();
 		for (int i = pos_mano; i >= 0; i--)
 			game.darseMus(game.getJugadores().get(i));
 		for (int j = game.getJugadores().size() - 1; j > pos_mano; j--)
@@ -37,18 +37,13 @@ public class Mus extends Ronda {
 	}
 	
 	private void repartirTrasMus() {
-		int pos_mano = game.getMano();
+		int pos_mano = getMano();
 		for (int i = pos_mano; i < game.getJugadores().size() + pos_mano; i++) {
 			int indice = i % game.getJugadores().size();
 			Jugador jug = game.getJugadores().get(indice);
 			int cartas_a_repartir = Mano.MAX_CARTAS_MANO - jug.getNumCartas();
-    		for (int j = 0; j < cartas_a_repartir; j++) {
-    			jug.recibirCarta(game.getBaraja().repartirCarta());
-    		}
-		}
-		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
-			Jugador jugador = getJugadorAt(j);
-			jugador.getMano().ordenarMano();
+    		for (int j = 0; j < cartas_a_repartir; j++)
+    			game.repartirCarta(jug);
 		}
 	}
 	

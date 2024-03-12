@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 
 public class Mano {
@@ -62,6 +61,8 @@ public class Mano {
 				if (carta.equals(c))
 					actualizarPares(carta);
 			}
+			if(mano.size() == MAX_CARTAS_MANO)
+				ordenarMano();
 		}
 		else
 			System.out.println("El jugador ya tiene 4 cartas");
@@ -135,7 +136,7 @@ public class Mano {
 		return suma;
 	}
 	
-	public boolean esLaReal() {
+	private boolean esLaReal() {
 		int sietes = 0;
 		int sotas = 0;
 		for (Carta c : mano) {
