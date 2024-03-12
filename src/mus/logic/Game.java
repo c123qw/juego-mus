@@ -32,10 +32,7 @@ public class Game {
     	baraja = new Baraja();
     }
     
-    private void initBaraja() {
-    	baraja = new Baraja();
-    }
-    
+
     //Métodos observadores
     public int getMano() {
     	return pos_mano;
