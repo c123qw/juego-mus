@@ -106,7 +106,7 @@ public class RondaTest {
         }
 
         @Override
-        protected boolean tieneRonda(Jugador jugador) {
+		public boolean tieneRonda(Jugador jugador) {
             return true;
         }
 
