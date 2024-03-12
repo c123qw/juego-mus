@@ -7,7 +7,15 @@ public class Punto extends Ronda {
 		super(game, "PUNTO");
 	}
 	
+	protected boolean greaterThan(Mano m1, Mano m2) {
+		return m1.puntuarPunto() > m2.puntuarPunto();
+	}
+	
+	
+	
+
 	public int puntuar(Mano mano) {
 		return mano.puntuarPunto();
 	}
+	
 }

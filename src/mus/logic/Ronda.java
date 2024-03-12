@@ -89,13 +89,12 @@ public abstract class Ronda {
 	}
 	
 	public void sumarPuntos() {
-		int max_punt = -1;
+		Mano mejor_mano = null;
 		Equipo mejor_equipo = null;
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
-			int punt = puntuar(jugador.getMano());
-			if(punt > max_punt) {
-				max_punt = punt;
+			if(greaterThan(jugador.getMano(), mejor_mano)) {
+				mejor_mano = jugador.getMano();
 				mejor_equipo = jugador.getEquipo();
 			}
 		}
@@ -181,5 +180,7 @@ public abstract class Ronda {
 	
 	protected boolean seJuega() {return true;}
 	public boolean tieneRonda(Jugador jugador) {return true;}
+	protected boolean greaterThan(Mano m1, Mano m2) {return true;}
+	
 	protected int puntuar(Mano mano) {return -1;}
 }

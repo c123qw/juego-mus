@@ -1,6 +1,8 @@
 package mus.logic;
 import mus.gameobjects.*;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Game {
 	public static final int PUNTUACION_VICTORIA = 40;
@@ -12,6 +14,7 @@ public class Game {
     ArrayList <Jugador> jugadores = new ArrayList<>();
     private int pos_mano;
     private Ronda[] rondas;
+    private List<Mano> manosPosibles;
 
     public Game() {
         equipo1 = new Equipo("equipo 1");
@@ -22,6 +25,7 @@ public class Game {
         jugadores.add(new Jugador(this, equipo2, "jugador 4"));   
         baraja = new Baraja();
         pos_mano = 0;
+        manosPosibles = manosPosibles();
     }
     
     private void initBaraja() {
@@ -108,7 +112,6 @@ public class Game {
 		}
 	}
 	
-	
 	public void jugar() {
         while (!hayGanador(equipo1,equipo2)) {
         	cambiarMano();
@@ -124,4 +127,40 @@ public class Game {
             sumarPuntos();
         }
     }
+	
+
+	private List<Mano> manosPosibles(){
+		List<Integer> b = initBar();
+		List<Mano> allManos = new ArrayList<Mano>();
+		int[] indices = new int[Mano.MAX_CARTAS_MANO];
+		Arrays.fill(indices, 0);
+		
+		int m = b.size();
+		int n = Mano.MAX_CARTAS_MANO;
+		
+		while(true) {
+			boolean salio = false;
+			int saleEn = n - 1;
+			for(int i = n - 1; i >= 0; i--) {
+				saleEn = i;
+				if(indices[i] != m - 1) {
+					salio = true; 
+					break;
+				}
+			}
+			allManos.add(new Mano(indices, b));
+			if(!salio)  return allManos;
+			for(int i = saleEn; i < Mano.MAX_CARTAS_MANO; i++)
+				indices[i] = indices[i] + 1;
+		}
+	}
+	
+	private List<Integer> initBar(){
+		List<Integer> b = new ArrayList<>();
+		for(int i = 1; i <= 12; i++) {
+			if(i != 2 && i != 3 && i != 8 && i != 9)
+				b.add(i);
+		}
+		return b;
+	}	
 }

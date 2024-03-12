@@ -21,6 +21,17 @@ public class Juego extends RondaCondicionada {
 		return true;
 	}
 	
+	public boolean tieneRonda(Jugador jugador) {
+		return game.tieneJuego(jugador);
+	}
+	
+	protected boolean greaterThan(Mano m1, Mano m2) {
+		return m1.puntuarJuego() > m2.puntuarJuego();
+	}
+	
+	
+	
+	
 	public int puntuar(Mano mano) {
 		if(seJuega)
 			return mano.puntuarJuego();
@@ -28,7 +39,4 @@ public class Juego extends RondaCondicionada {
 			return punto.puntuar(mano);
 	}
 	
-	public boolean tieneRonda(Jugador jugador) {
-		return game.tieneJuego(jugador);
-	}
 }

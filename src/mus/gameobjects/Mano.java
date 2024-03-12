@@ -1,30 +1,50 @@
 package mus.gameobjects;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
 
 public class Mano {
-	private ArrayList<Carta> mano;
 	public static final int MAX_CARTAS_MANO = 4;
+	private ArrayList<Carta> mano;
+	private int suma;
+	private int tipo_pares;	//0 cartas distintas - 1 pareja - 2 medias - 3 duplex
+	private int[] num_pares; //el numero de la pareja, medias o duplex.
 	
 	public Mano() {
 		mano = new ArrayList<Carta>(4);
+		suma = 0;
+		tipo_pares = 0;
+		num_pares = new int[2];
+		Arrays.fill(num_pares, 0);
+	}
+	
+	public Mano(int[] indices, List<Integer> cartas) {
+		for(int i = 0; i < Mano.MAX_CARTAS_MANO; i++)
+			mano.add(new Carta(cartas.get(indices[i])));
 	}
 
 	public ArrayList<Carta> getMano(){
 		return mano;
 	}
 	
+	public int getSuma() {
+		return suma;
+	}
+	
 	public int getNumCartas() {
 		return mano.size();
 	}
 	
-	public void add(Carta carta) {
-		if (mano.size() < MAX_CARTAS_MANO)
-			mano.add(carta);
-		else
-			System.out.println("El jugador ya tiene 4 cartas");
+	public boolean tienePares() {
+		return tipo_pares > 0;
+	}
+	
+	public boolean tieneJuego() {
+		return suma >= 31;
 	}
 	
 	public void remove(Carta carta) {
@@ -34,24 +54,41 @@ public class Mano {
 			System.out.println("Al jugador no le quedan cartas");
 	}
 	
-	public boolean tienePares() {
-		for (int i = 0; i < mano.size() - 1; i++) {
-            for (int j = i + 1; j < mano.size(); j++) {
-                if (mano.get(i).getValor() == mano.get(j).getValor())
-                    return true;
-            }
-        }
-        return false;
+	public void add(Carta carta) {
+		if (mano.size() < MAX_CARTAS_MANO) {
+			mano.add(carta);
+			suma += carta.getValor();
+			for(Carta c : mano) {
+				if (carta.equals(c))
+					actualizarPares(carta);
+			}
+		}
+		else
+			System.out.println("El jugador ya tiene 4 cartas");
 	}
 	
-	public boolean tieneJuego() {
-		int suma = 0;
-		for(Carta carta : mano)
-			suma += carta.getValor();
-		if (suma >= 31)
-			return true;
-		
-		return false;
+	private void actualizarPares(Carta carta) {
+		if(tipo_pares == 0) {
+			tipo_pares = 1;
+			num_pares[0] = carta.getEscalaValor();
+		}
+		else if(tipo_pares == 1) {
+			if(num_pares[0] == carta.getEscalaValor())
+				tipo_pares = 2;
+			else {
+				tipo_pares = 3;
+				num_pares[1] = carta.getEscalaValor();
+				if(num_pares[1] > num_pares[0]) {
+					int aux = num_pares[0];
+					num_pares[0] = num_pares[1];
+					num_pares[1] = aux;
+				}
+			}
+		}
+		else if(tipo_pares == 2) {
+			tipo_pares = 3;
+			num_pares[1] = num_pares[0];
+		}
 	}
 
 	public void ordenarMano(){
@@ -64,26 +101,50 @@ public class Mano {
    	}
 	
 	public int puntuarGrande() {
-		return 0;
+		return 512*mano.get(0).getEscalaValor() +
+				64*mano.get(1).getEscalaValor() +
+				8*mano.get(2).getEscalaValor() +
+				mano.get(3).getEscalaValor(); 
 	}
 	
 	public int puntuarChica() {
-		return 0;
+		return -512*(mano.get(3).getEscalaValor()-9) +
+				-64*(mano.get(2).getEscalaValor()-9) +
+				-8*(mano.get(1).getEscalaValor()-9) +
+				-(mano.get(0).getEscalaValor()-9); 
 	}
 	
 	public int puntuarPares() {
-		return 0;
+		if(tipo_pares == 0)		return 0;
+		if(tipo_pares == 1)		return num_pares[0];
+		if(tipo_pares == 2)		return 12 + num_pares[0];
+		if(tipo_pares == 3)		return 22 + 2*num_pares[0] + num_pares[1];
+		System.out.println("algo ha ido mal puntuando pares");
+		return -1;
 	}
 
 	public int puntuarJuego(){
-		return 0;
+		if (esLaReal()) return 11;
+		else if(suma == 31)return 10;
+		else if(suma == 32)return 9;
+		else if(!tieneJuego()) return 0;
+		return suma - 32;
 	}
 	
 	public int puntuarPunto(){
-		int suma = 0;
-		for(Carta c : mano)
-			suma += c.getValor();
 		return suma;
+	}
+	
+	public boolean esLaReal() {
+		int sietes = 0;
+		int sotas = 0;
+		for (Carta c : mano) {
+			int num = c.getNumero();
+			if(num == 7) sietes++;
+			else if(num == 10) sotas++;
+			else return false;
+		}
+		return sietes == 3 && sotas == 1;
 	}
 	
 	public String toString() {

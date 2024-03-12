@@ -4,11 +4,19 @@ public class Carta {
 	private String palo;
 	private int numero;
 	private int valor;
+	private int escalaValor;
 	
 	public Carta(String palo, int numero) {
 		this.palo = palo;
 		this.numero = numero;
-		this.valor = valorOf(numero);
+		valor = valorOf(numero);
+		escalaValor = escalaValorOf(numero);
+	}
+	
+	public Carta(int numero) {
+		this.numero = numero;
+		valor = valorOf(numero);
+		palo = null;
 	}
 	
 	public String getPalo() {
@@ -21,6 +29,10 @@ public class Carta {
 	
 	public int getValor() {
 		return valor;
+	}
+	
+	public int getEscalaValor() {
+		return escalaValor;
 	}
 
 	public String mostrarCarta(){
@@ -52,7 +64,24 @@ public class Carta {
 		return numero;
 	}
 	
+	public static int escalaValorOf(int numero) {
+		if (numero == 1 || numero == 2)	return 1;
+		else if(numero == 3) return 8;
+		else if(numero >= 4 && numero <= 7) return numero - 2;
+		return numero - 4;
+	}
+	
+	public static int numberOf(int escalaValor) {
+		if (escalaValor == 1) return 2;
+		else if(escalaValor >= 2 && escalaValor <= 5) return escalaValor + 2;
+		return escalaValor + 4;
+	}
+	
 	public String toString() {
 		return numero + palo;
+	}
+	
+	public boolean equals(Carta c) {
+		return escalaValor == c.escalaValor;
 	}
 }
