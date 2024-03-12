@@ -8,6 +8,7 @@ import java.util.List;
 
 public class Mano {
 	public static final int MAX_CARTAS_MANO = 4;
+	private static final int MAX_PUNTUACION = 330;
 	private ArrayList<Carta> mano;
 	private int suma;
 	private int tipo_pares;	//0 cartas distintas - 1 pareja - 2 medias - 3 duplex
@@ -102,18 +103,61 @@ public class Mano {
    	}
 	
 	public int puntuarGrande() {
-		return 512*mano.get(0).getEscalaValor() +
-				64*mano.get(1).getEscalaValor() +
-				8*mano.get(2).getEscalaValor() +
-				mano.get(3).getEscalaValor(); 
+		int p1 = puntuarPrimerDigito(mano.get(0).getEscalaValor());
+		int p2 = puntuarSegundoDigito(mano.get(1).getEscalaValor());
+		int p3 = puntuarTercerDigito(mano.get(2).getEscalaValor());
+		int p4 = mano.get(3).getEscalaValor() - 1;
+		int puntuacion = p1 + p2 + p3 + p4;
+		return puntuacion;
 	}
 	
 	public int puntuarChica() {
-		return -512*(mano.get(3).getEscalaValor()-9) +
-				-64*(mano.get(2).getEscalaValor()-9) +
-				-8*(mano.get(1).getEscalaValor()-9) +
-				-(mano.get(0).getEscalaValor()-9); 
+		int p1 = puntuarPrimerDigito(mano.get(0).getEscalaValor());
+		int p2 = puntuarSegundoDigito(mano.get(1).getEscalaValor());
+		int p3 = puntuarTercerDigito(mano.get(2).getEscalaValor());
+		int p4 = mano.get(3).getEscalaValor() - 1;
+		int puntuacion = p1 + p2 + p3 + p4;
+		return MAX_PUNTUACION - puntuacion;
 	}
+	
+	public int puntuarPrimerDigito(int d) {
+		
+		int c1 = 1;
+	    int c2 = 0;
+	    int suma = 1;
+	    int x;
+
+	    for (int i = 2; i <= d; i++) {
+	        x = c1 + (c1 - c2) + i;
+	        suma += x;
+	        c2 = c1;
+	        c1 = x;
+	    }
+	    return suma;
+	}
+	
+	public int puntuarSegundoDigito(int d) {
+		int c1 = 1;
+	    int suma = 1;
+	    int x;
+
+	    for (int i = 2; i <= 8; i++) {
+	        x = c1 + i;
+	        suma += x;
+	        c1 = x;
+	    }
+	    return suma;
+	}
+	
+	public int puntuarTercerDigito(int d) {
+		int suma = 1;
+
+	    for (int i = 0; i < d; i++) {
+	        suma += i;
+	    }
+	    return suma;
+	}
+	
 	
 	public int puntuarPares() {
 		if(tipo_pares == 0)		return 0;
