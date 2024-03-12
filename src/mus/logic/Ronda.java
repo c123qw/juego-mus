@@ -180,6 +180,6 @@ public abstract class Ronda {
 	}
 	
 	protected boolean seJuega() {return true;}
-	protected boolean tieneRonda(Jugador jugador) {return true;}
+	public boolean tieneRonda(Jugador jugador) {return true;}
 	protected int puntuar(Mano mano) {return -1;}
 }

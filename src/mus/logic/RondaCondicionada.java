@@ -3,11 +3,11 @@ package mus.logic;
 import mus.gameobjects.Jugador;
 
 public class RondaCondicionada extends Ronda {
-	RondaCondicionada(Game game, String nombre){
+	public RondaCondicionada(Game game, String nombre){
 		super(game, nombre);
 	}
 	
-	protected boolean seJuega(){
+	public boolean seJuega(){
 		boolean equipo1 = false;
 		boolean equipo2 = false;
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {

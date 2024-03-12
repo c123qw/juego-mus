@@ -3,11 +3,11 @@ package mus.logic;
 import mus.gameobjects.Mano;
 
 public class Punto extends Ronda {
-	Punto(Game game){
+	public Punto(Game game){
 		super(game, "PUNTO");
 	}
 	
-	protected int puntuar(Mano mano) {
+	public int puntuar(Mano mano) {
 		return mano.puntuarPunto();
 	}
 }

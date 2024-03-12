@@ -4,7 +4,7 @@ import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
 
 public class Mus extends Ronda {
-	Mus(Game game){
+	public Mus(Game game){
 		super(game, "MUS");
 	}
 	

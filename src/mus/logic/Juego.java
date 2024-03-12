@@ -6,7 +6,7 @@ import mus.gameobjects.Mano;
 public class Juego extends RondaCondicionada {
 	private boolean seJuega;
 	private Punto punto;
-	Juego(Game game){
+	public Juego(Game game){
 		super(game, "JUEGO");
 		seJuega = false;
 		punto = null;
@@ -21,14 +21,14 @@ public class Juego extends RondaCondicionada {
 		return true;
 	}
 	
-	protected int puntuar(Mano mano) {
+	public int puntuar(Mano mano) {
 		if(seJuega)
 			return mano.puntuarJuego();
 		else
 			return punto.puntuar(mano);
 	}
 	
-	protected boolean tieneRonda(Jugador jugador) {
+	public boolean tieneRonda(Jugador jugador) {
 		return game.tieneJuego(jugador);
 	}
 }
