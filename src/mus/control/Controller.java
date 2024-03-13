@@ -7,7 +7,7 @@ import mus.view.GamePrinter;
 
 import java.util.Scanner;
 
-import mus.command.Commands;
+import mus.command.Command;
 import mus.command.CommandGenerator;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;

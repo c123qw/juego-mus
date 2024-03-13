@@ -8,11 +8,16 @@ import mus.view.Messages;
 
 public class CommandGenerator {
 
-	private static final List<Commands> availableCommands = Arrays.asList();
+	private static final List<Command> availableCommands = Arrays.asList(
+		new EnvidarCommand(),
+		new SubirCommand(),
+		new VerCommand(),
+		new MusCommand(),
+		new OrdagoCommand());
 
-	 public static Commands parse(String[] commandWords) throws CommandParseException {		
-		Commands command = null;
-		for (Commands c: availableCommands) {
+	 public static Command parse(String[] commandWords) throws CommandParseException {		
+		Command command = null;
+		for (Command c: availableCommands) {
 			if(c.parse(commandWords)!= null)
 				command = c.parse(commandWords);
 		} 
@@ -22,12 +27,5 @@ public class CommandGenerator {
 		return command;
 	}
 		
-	public static String commandHelp() {
-		StringBuilder commands = new StringBuilder();	
-		for (Commands c: availableCommands) {
-			commands.append(c.helpText());
-		}
-		return commands.toString();
-	}
 
 }
