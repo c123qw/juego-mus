@@ -2,6 +2,7 @@ package mus.command;
 
 import java.util.List;
 import mus.gameobjects.Carta;
+import mus.gameobjects.Jugador;
 import mus.logic.Game;
 
 public class TirarCartasCommand extends Command{
@@ -34,8 +35,11 @@ public class TirarCartasCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(Game game) {
-
+	public boolean execute(Game game, Jugador jugador) {
+		for (Carta c : cartas) {
+			game.tirarCarta(c, jugador);
+			game.anyadirMonton(c);
+		}
 		return true;
 	}
 

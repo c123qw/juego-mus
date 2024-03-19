@@ -116,6 +116,10 @@ public class Game {
     	return jugador.getNumCartas();
     }
 	
+    public void tirarCarta(Carta carta, Jugador jugador) {
+    	jugador.tirarCarta(carta);
+    }
+    
 	public void anyadirMonton(Carta carta) {
 		baraja.anyadirMonton(carta);
 	}

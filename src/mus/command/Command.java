@@ -1,5 +1,6 @@
 package mus.command;
 
+import mus.gameobjects.Jugador;
 import mus.logic.Game;
 
 public abstract class Command {
@@ -8,7 +9,7 @@ public abstract class Command {
 
 	  public abstract Command parse(String[] commandWords);
 	  
-	  public abstract boolean execute(Game game);
+	  public abstract boolean execute(Game game, Jugador jugador);
 	  
 	  protected boolean matchCommandName(String name){
 		    return getShortcut().equalsIgnoreCase(name) || 

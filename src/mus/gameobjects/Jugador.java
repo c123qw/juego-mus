@@ -1,9 +1,5 @@
 package mus.gameobjects;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-
 import mus.command.Command;
 import mus.logic.Game;
 import mus.logic.Mus;
@@ -45,7 +41,7 @@ public class Jugador {
 		mano.add(carta);
 	}
 	
-	private void tirarCarta(Carta carta) {
+	public void tirarCarta(Carta carta) {
 		mano.remove(carta);
 	}
 
@@ -66,7 +62,7 @@ public class Jugador {
 	
 	public void darseMus() {
 		Command c = game.prompt(nombre + " Que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4O))", Mus.tirarCartas);
-		c.execute(game);
+		c.execute(game, this);
 	}
 	
 	public String toString() {
