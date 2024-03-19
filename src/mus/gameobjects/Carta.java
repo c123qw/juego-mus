@@ -32,7 +32,7 @@ public class Carta {
 	}
 	
 	public static Carta toCarta(String c) {
-		int numero = (int) c.charAt(0);
+		int numero = Character.getNumericValue(c.charAt(0));
 		String palo = Carta.toPalo(c.charAt(1));
 		return new Carta(palo, numero);
 	}
