@@ -59,7 +59,7 @@ public class Jugador {
 		try {
 			System.out.println(nombre + " Quieres darte mus?");
 			BufferedReader reader =  new BufferedReader(new InputStreamReader(System.in));
-			if(reader.readLine() == "SI")
+			if(reader.readLine().equals("SI"))
 				return true;
 			else
 				return false;

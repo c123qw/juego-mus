@@ -9,7 +9,7 @@ public class Mus extends Ronda {
 	}
 	
 	public void jugar() {
-		System.out.println("###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
+		System.out.println("\n###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
 		while(todosMus()) {
 			System.out.println("######   HAY MUS   ######");
 			tirarCartas();

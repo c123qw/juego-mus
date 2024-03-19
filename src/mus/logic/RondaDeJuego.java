@@ -29,7 +29,7 @@ public abstract class RondaDeJuego extends Ronda{
 	}
 	
 	public void jugar() {
-		System.out.println("###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
+		System.out.println("\n###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
 		if(seJuega()) {
 			try {
 				if (enviteInicial()) {
@@ -68,7 +68,7 @@ public abstract class RondaDeJuego extends Ronda{
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
 				String accion = elegirAccion(jugador, "que quieres hacer?(PASO(P)-ENVIDO(E)");
-				if(accion == "E") {
+				if(accion.equals("E")) {
 					envidar(jugador);
 					return true;
 				}
@@ -84,11 +84,11 @@ public abstract class RondaDeJuego extends Ronda{
 				Jugador jugador = getJugadorAt(i);
 				if(tieneRonda(jugador) && !game.sonPareja(jugador, jugadorApuesta)) {
 					String accion = elegirAccion(jugador, "Ves(V), subes(S) o pasas(P)?");
-					if (accion == "V") {
+					if (accion.equals("V")) {
 						ver();
 						return true;
 					}
-					else if (accion == "S") {
+					else if (accion.equals("S")) {
 						subir(jugador);
 						return true;
 					}
