@@ -3,14 +3,13 @@ package mus.command;
 import mus.logic.Game;
 
 public class VerCommand extends NoParamsCommand{
-
 	@Override
 	protected String getName() {
 		return "Ver";
 	}
 
 	@Override
-	protected String getShortcut() {
+	public String getShortcut() {
 		return "V";
 	}
 

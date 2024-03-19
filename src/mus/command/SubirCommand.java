@@ -3,14 +3,7 @@ package mus.command;
 import mus.logic.Game;
 
 public class SubirCommand extends Command{
-	
 	private int subida;
-	
-	public SubirCommand() {}
-	
-	public SubirCommand(int subida) {
-		this.subida = subida;
-	}
 	
 	@Override
 	protected String getName() {
@@ -18,15 +11,18 @@ public class SubirCommand extends Command{
 	}
 
 	@Override
-	protected String getShortcut() {
+	public String getShortcut() {
 		return "S";
 	}
 
 	@Override
 	public Command parse(String[] commandWords) {
 		try {
-		    int x = Integer.parseInt(commandWords[1]);
-		    return new SubirCommand(x);
+		    if(matchCommandName(commandWords[0])){
+		    	subida = Integer.parseInt(commandWords[1]);
+		    	return this;
+		    }
+		    return null;
 		} catch (NumberFormatException e) {
 		    return null;
 		}

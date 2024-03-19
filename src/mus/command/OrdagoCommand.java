@@ -3,14 +3,13 @@ package mus.command;
 import mus.logic.Game;
 
 public class OrdagoCommand extends NoParamsCommand{
-
 	@Override
 	protected String getName() {
 		return "Ordago";
 	}
 
 	@Override
-	protected String getShortcut() {
+	public String getShortcut() {
 		return "O";
 	}
 
@@ -19,5 +18,4 @@ public class OrdagoCommand extends NoParamsCommand{
 		// TODO Auto-generated method stub
 		return false;
 	}
-
 }

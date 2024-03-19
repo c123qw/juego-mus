@@ -4,7 +4,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+import mus.command.Command;
 import mus.logic.Game;
+import mus.logic.Mus;
 
 public class Jugador {
 	private Game game;
@@ -56,32 +58,15 @@ public class Jugador {
    	}
 
 	public boolean quiereMus() {
-		try {
-			System.out.println(nombre + " Quieres darte mus?");
-			BufferedReader reader =  new BufferedReader(new InputStreamReader(System.in));
-			if(reader.readLine().equals("SI"))
-				return true;
-			else
-				return false;
-		} catch(IOException e) {
-			System.out.println("Se produjo excepcion leyendo la entrada. Se intentará otra vez");
-			return quiereMus();
-		}
+		Command c = game.prompt(nombre + " Quieres darte mus? ([M]us/[C]ortar)", Mus.availableCommands);
+		if(c.getShortcut().equals("M"))
+			return true;
+		return false;
 	}
 	
 	public void darseMus() {
-		try {
-			System.out.println(nombre + " Cuantas cartas quieres tirar?");
-			BufferedReader reader =  new BufferedReader(new InputStreamReader(System.in));
-			for (int i = 0; i < Integer.parseInt(reader.readLine()); i++) {
-				System.out.println(nombre + " Tiras la carta: (Ejemplo para tirar 4 oros: 4O)");
-				Carta c = Carta.toCarta(reader.readLine());
-				tirarCarta(c);
-				game.anyadirMonton(c);
-			}
-		} catch(IOException e) {
-			System.out.println("Se produjo excepcion leyendo la entrada.");
-		}
+		Command c = game.prompt(nombre + " Que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4O))", Mus.tirarCartas);
+		c.execute(game);
 	}
 	
 	public String toString() {

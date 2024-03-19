@@ -1,0 +1,42 @@
+package mus.command;
+
+import java.util.List;
+import mus.gameobjects.Carta;
+import mus.logic.Game;
+
+public class TirarCartasCommand extends Command{
+	private int numCartas;
+	private List<Carta> cartas;
+	
+	@Override
+	protected String getName() {
+		return "Tirar";
+	}
+
+	@Override
+	public String getShortcut() {		
+		return "T";
+	}
+
+	@Override
+	public Command parse(String[] commandWords) {
+		try {
+		    if(matchCommandName(commandWords[0])){
+		    	numCartas = Integer.parseInt(commandWords[1]);
+		    	for(int i = 0; i < numCartas; i++)
+		    		cartas.add(Carta.toCarta(commandWords[2+i]));
+		    	return this;
+		    }
+		    return null;
+		} catch (NumberFormatException e) {
+		    return null;
+		}
+	}
+
+	@Override
+	public boolean execute(Game game) {
+
+		return true;
+	}
+
+}

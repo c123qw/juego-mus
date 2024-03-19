@@ -1,6 +1,14 @@
 package mus.logic;
+import mus.command.Command;
+import mus.command.CommandGenerator;
+import mus.exceptions.CommandParseException;
 import mus.gameobjects.*;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Game {
 	public static final int PUNTUACION_VICTORIA = 40;
@@ -146,6 +154,24 @@ public class Game {
 				System.out.println(String.format("Mano: %s", jugador));
 			else
 				System.out.println(jugador);
+		}
+	}
+	
+	public Command prompt(String msg, List<Command> availableCommands) {
+		try {
+			System.out.println(msg);
+			BufferedReader reader =  new BufferedReader(new InputStreamReader(System.in));
+			String input = reader.readLine();
+			String[] words = input.toLowerCase().trim().split("\\s+");
+			
+			CommandGenerator cg = new CommandGenerator(availableCommands);
+			return cg.parse(words);
+		} catch(IOException e) {
+			System.out.println("No se ha podido leer la entrada. Intentalo otra vez");
+			return prompt(msg, availableCommands);
+		}catch(CommandParseException e) {
+			System.out.println("No se ha podido parsear el comando. Introduce un comando válido");
+			return prompt(msg, availableCommands);
 		}
 	}
 	

@@ -1,9 +1,19 @@
 package mus.logic;
 
+import java.util.Arrays;
+import java.util.List;
+
+import mus.command.Command;
+import mus.command.CortarCommand;
+import mus.command.MusCommand;
+import mus.command.TirarCartasCommand;
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
 
 public class Mus extends Ronda {
+	public static final List<Command> availableCommands = Arrays.asList(new MusCommand(), new CortarCommand());
+	public static final List<Command> tirarCartas = Arrays.asList(new TirarCartasCommand());
+	
 	public Mus(Game game){
 		super(game, "MUS");
 	}
