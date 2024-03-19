@@ -9,6 +9,8 @@ public class Baraja {
 	private List<Carta> monton;
 	
 	public Baraja() {
+		baraja = new ArrayList<>();
+		monton = new ArrayList<>();
 		List<String> palos = Arrays.asList("OROS", "COPAS", "ESPADAS", "BASTOS");
 		for (String palo : palos) {
 			for(int j = 0; j < 12; j++) {
