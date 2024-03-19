@@ -59,7 +59,7 @@ public class Mano {
 			mano.add(carta);
 			suma += carta.getValor();
 			for(Carta c : mano) {
-				if (carta.equals(c)) // Esto no se epuede hacer asi ya que no puede coincidir el palo tiene que coincidir solo el valor
+				if (carta.equals(c))
 					actualizarPares(carta);
 			}
 			if(mano.size() == MAX_CARTAS_MANO)

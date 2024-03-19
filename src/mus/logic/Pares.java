@@ -7,10 +7,6 @@ public class Pares extends RondaCondicionada {
 	public Pares(Game game){
 		super(game, "PARES");
 	}
-	
-	public int puntuar(Mano mano) {
-		return -1;//mano.puntuarPares();
-	}
 
 	public boolean tieneRonda(Jugador jugador) {
 		return game.tienePares(jugador);
@@ -19,4 +15,8 @@ public class Pares extends RondaCondicionada {
 	protected boolean greaterThan(Mano m1, Mano m2) {
 		return m1.puntuarPares() > m2.puntuarPares(); 
 	}
+	
+	protected void sumarPunto() {}
+	
+	protected void jugarPunto() {}
 }

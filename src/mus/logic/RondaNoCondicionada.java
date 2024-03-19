@@ -1,0 +1,17 @@
+package mus.logic;
+
+import mus.gameobjects.Jugador;
+
+public abstract class RondaNoCondicionada extends RondaDeJuego{	
+	public RondaNoCondicionada(Game game, String nombre){
+		super(game, nombre);
+	}
+	
+	protected boolean seJuega() {return true;}
+	
+	protected boolean tieneRonda(Jugador jugador) {return true;}
+	
+	protected void sumarPunto() {}
+	
+	protected  void jugarPunto() {}
+}

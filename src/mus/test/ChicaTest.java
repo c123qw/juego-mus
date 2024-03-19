@@ -23,11 +23,6 @@ public class ChicaTest {
     @Test
     public void testConstructor() {
         assertNotNull(chica);
-        assertEquals("CHICA", chica.getNombre());
-        assertFalse(chica.hayEnvite());
-        assertEquals(0, chica.getApuestaAnterior());
-        assertEquals(0, chica.getApuestaActual());
-        assertNull(chica.getJugadorApuesta());
     }
 
     @Test

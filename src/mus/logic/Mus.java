@@ -8,21 +8,20 @@ public class Mus extends Ronda {
 		super(game, "MUS");
 	}
 	
-	public boolean jugar() {
+	public void jugar() {
 		System.out.println("###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
 		while(todosMus()) {
-			//hay que tener en cuenta que si se acaban las cartas hay que barajar las tiradas y repartir esas asi que hay que guardar las cartas tiradas.
 			tirarCartas();
 			repartirTrasMus();
 		}
-		return true;
 	}
 	
+	public void sumarPuntos() {}
+	
 	private boolean todosMus() {
-		int pos_mano = getMano();
-		for (int i = pos_mano; i < game.getJugadores().size() + pos_mano; i++) {
-			int indice = i % game.getJugadores().size();
-			if(!game.quiereMus(game.getJugadores().get(indice)))
+		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
+			Jugador jugador = getJugadorAt(i);
+			if(!quiereMus(jugador))
 				return false;
 		}
 		return true;
@@ -37,17 +36,26 @@ public class Mus extends Ronda {
 	}
 	
 	private void repartirTrasMus() {
-		int pos_mano = getMano();
-		for (int i = pos_mano; i < game.getJugadores().size() + pos_mano; i++) {
-			int indice = i % game.getJugadores().size();
-			Jugador jug = game.getJugadores().get(indice);
-			int cartas_a_repartir = Mano.MAX_CARTAS_MANO - jug.getNumCartas();
+		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
+			Jugador jug = getJugadorAt(i);
+			int cartas_a_repartir = Mano.MAX_CARTAS_MANO - getNumCartas(jug);
     		for (int j = 0; j < cartas_a_repartir; j++)
-    			game.repartirCarta(jug);
+    			repartirCarta(jug);
 		}
 	}
 	
-	public void sumarPuntos() {}
+	private boolean quiereMus(Jugador jugador) {
+		return game.quiereMus(jugador);
+	}
+	
+	private int getNumCartas(Jugador jugador) {
+		return game.getNumCartas(jugador);
+	}
+	
+	private void repartirCarta(Jugador jugador) {
+		game.repartirCarta(jugador);
+	}
+
 }
 
 

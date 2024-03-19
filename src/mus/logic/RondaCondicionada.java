@@ -2,7 +2,7 @@ package mus.logic;
 
 import mus.gameobjects.Jugador;
 
-public class RondaCondicionada extends Ronda {
+public abstract class RondaCondicionada extends RondaDeJuego {
 	public RondaCondicionada(Game game, String nombre){
 		super(game, nombre);
 	}
@@ -19,6 +19,7 @@ public class RondaCondicionada extends Ronda {
 			if(i % 2 == 0) equipo1 = tieneRonda | equipo1;
 			else equipo2 = tieneRonda | equipo2;
 		}
-		return equipo1 && equipo2;
+		seJuega = equipo1 && equipo2;
+		return seJuega;
 	}
 }

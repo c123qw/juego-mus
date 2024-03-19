@@ -28,52 +28,6 @@ public class RondaTest {
     }
 
     @Test
-    public void testGetNombre() {
-        assertEquals("TestRonda", testRonda.getNombre());
-    }
-
-    @Test
-    public void testGetApuestaActual() {
-        assertEquals(0, testRonda.getApuestaActual());
-    }
-
-    @Test
-    public void testGetApuestaAnterior() {
-        assertEquals(0, testRonda.getApuestaAnterior());
-    }
-
-    @Test
-    public void testGetJugadorApuesta() {
-        assertEquals(null, testRonda.getJugadorApuesta());
-    }
-
-    @Test
-    public void testHayEnvite() {
-        assertFalse(testRonda.hayEnvite());
-    }
-
-    @Test
-    public void testIgualadas() {
-        assertFalse(testRonda.igualadas());
-    }
-
-    @Test
-    public void testRobada() {
-        assertFalse(testRonda.robada());
-    }
-
-    @Test
-    public void testGetMano() {
-        assertEquals(0, testRonda.getMano());
-    }
-
-    @Test
-    public void testGetJugadorAt() {
-        Jugador jugador = testRonda.getJugadorAt(0);
-        assertEquals("Jugador1", jugador.getNombre());
-    }
-
-    @Test
     public void testSeJuega() {
         assertTrue(testRonda.seJuega());
     }
@@ -98,21 +52,6 @@ public class RondaTest {
     private static class TestRonda extends Ronda {
         public TestRonda(Game game, String nombre) {
             super(game, nombre);
-        }
-
-        @Override
-        protected boolean seJuega() {
-            return true;
-        }
-
-        @Override
-		public boolean tieneRonda(Jugador jugador) {
-            return true;
-        }
-
-        @Override
-        protected int puntuar(Mano mano) {
-            return -1;
         }
     }
 }

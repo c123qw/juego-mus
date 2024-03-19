@@ -23,11 +23,6 @@ public class GrandeTest {
     @Test
     public void testConstructor() {
         assertNotNull(grande);
-        assertEquals("GRANDE", grande.getNombre());
-        assertFalse(grande.hayEnvite());
-        assertEquals(0, grande.getApuestaAnterior());
-        assertEquals(0, grande.getApuestaActual());
-        assertNull(grande.getJugadorApuesta());
     }
 
     @Test

@@ -65,6 +65,11 @@ public class Game {
         return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
     }
 	
+	public void mostrarMarcador() {
+		System.out.println(equipo1);
+		System.out.println(equipo2);		
+	}
+	
 	//Métodos mutadores
 	public void addPuntos(Equipo equipo, int puntos) {
 		equipo.addPuntos(puntos);
@@ -99,6 +104,11 @@ public class Game {
 	public void darseMus(Jugador jugador) {
 		jugador.darseMus();
 	}
+	
+
+    public int getNumCartas(Jugador jugador) {
+    	return jugador.getNumCartas();
+    }
 	
 	public void anyadirMonton(Carta carta) {
 		baraja.anyadirMonton(carta);
