@@ -13,7 +13,14 @@ public class Juego extends RondaCondicionada {
 	}
 	
 	protected boolean tieneRonda(Jugador jugador) {
-		return game.tieneJuego(jugador);
+		if(game.tieneJuego(jugador)) {
+			System.out.println(String.format("El jugador %s tiene juego", jugador));
+			return true;
+		}
+		System.out.println(String.format("El jugador %s NO tiene juego", jugador));
+		return false;
+		
+		//return game.tieneJuego(jugador);
 	}
 	
 	protected boolean greaterThan(Mano m1, Mano m2) {

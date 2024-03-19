@@ -1,9 +1,5 @@
 package mus.gameobjects;
 
-//import java.util.List;
-//import java.util.ArrayList;
-
-
 public class Equipo {
 	private int puntuacion;
 	private String nombre;

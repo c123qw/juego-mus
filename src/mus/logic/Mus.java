@@ -11,8 +11,11 @@ public class Mus extends Ronda {
 	public void jugar() {
 		System.out.println("###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
 		while(todosMus()) {
+			System.out.println("######   HAY MUS   ######");
 			tirarCartas();
 			repartirTrasMus();
+			
+			game.mostrarManos();
 		}
 	}
 	

@@ -74,7 +74,7 @@ public class Jugador {
 			System.out.println(nombre + " Cuantas cartas quieres tirar?");
 			BufferedReader reader =  new BufferedReader(new InputStreamReader(System.in));
 			for (int i = 0; i < Integer.parseInt(reader.readLine()); i++) {
-				System.out.println(nombre + " Tiras la carta:");
+				System.out.println(nombre + " Tiras la carta: (Ejemplo para tirar 4 oros: 4O)");
 				Carta c = Carta.toCarta(reader.readLine());
 				tirarCarta(c);
 				game.anyadirMonton(c);
