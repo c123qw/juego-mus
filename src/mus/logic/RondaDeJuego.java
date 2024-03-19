@@ -3,12 +3,22 @@ package mus.logic;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Arrays;
+import java.util.List;
 
+import mus.command.Command;
+import mus.command.CortarCommand;
+import mus.command.EnvidarCommand;
+import mus.command.MusCommand;
+import mus.command.OrdagoCommand;
+import mus.command.PasarCommand;
 import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
 
 public abstract class RondaDeJuego extends Ronda{
+	public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
+	
 	private Jugador jugadorApuesta;
 	private int apuestaAnterior;
 	private int apuestaActual;
@@ -67,11 +77,8 @@ public abstract class RondaDeJuego extends Ronda{
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
-				String accion = elegirAccion(jugador, "que quieres hacer?(PASO(P)-ENVIDO(E)");
-				if(accion.equals("E")) {
-					envidar(jugador);
-					return true;
-				}
+				Command c = game.prompt(nombre + " que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago", RondaDeJuego.commandsEnviteInicial);
+				return c.execute(game, jugador);
 			}
 		}
 		return false;
