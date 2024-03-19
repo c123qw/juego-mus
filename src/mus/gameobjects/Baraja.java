@@ -20,28 +20,20 @@ public class Baraja {
 		}
 	}
 	
-	public List<Carta> getBaraja(){
-		return baraja;
-	}
-	
-	public boolean hayCartas() {
+	private boolean hayCartas() {
 		return baraja.size() > 0;
 	}
-
-	public int cartasRestantes(){
-        	return baraja.size();
-    }
 	
-	public Carta primeraCarta() {
+	private Carta primeraCarta() {
 	    return baraja.get(0);
+	}
+	
+	private void eliminarCarta() {
+	    baraja.remove(0);
 	}
 	
 	public void barajar() {
 		Collections.shuffle(baraja);
-	}
-	
-	public void eliminarCarta() {
-	    baraja.remove(0);
 	}
 	
 	public void anyadirMonton(Carta carta) {

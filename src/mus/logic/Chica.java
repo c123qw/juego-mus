@@ -7,7 +7,7 @@ public class Chica extends RondaNoCondicionada{
 		super(game, "CHICA");
 	}
 	
-	public boolean greaterThan(Mano m1, Mano m2) {
+	protected boolean greaterThan(Mano m1, Mano m2) {
 		return m1.puntuarChica() > m2.puntuarChica(); 
 	}
 }

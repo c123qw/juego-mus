@@ -26,14 +26,6 @@ public class Mano {
 		for(int i = 0; i < Mano.MAX_CARTAS_MANO; i++)
 			mano.add(new Carta(cartas.get(indices[i])));
 	}
-
-	public ArrayList<Carta> getMano(){
-		return mano;
-	}
-	
-	public int getSuma() {
-		return suma;
-	}
 	
 	public int getNumCartas() {
 		return mano.size();
@@ -93,7 +85,7 @@ public class Mano {
 		}
 	}
 
-	public void ordenarMano(){
+	private void ordenarMano(){
         	Collections.sort(this.mano, new Comparator<Carta>() {
             		@Override
             		public int compare(Carta p1, Carta p2) {
@@ -115,7 +107,7 @@ public class Mano {
 		return MAX_PUNTUACION - puntuarGrande();
 	}
 	
-	public int puntuarPrimerDigito(int d) {
+	private int puntuarPrimerDigito(int d) {
 		
 		int c1 = 1;
 	    int c2 = 0;
@@ -131,7 +123,7 @@ public class Mano {
 	    return suma;
 	}
 	
-	public int puntuarSegundoDigito(int d) {
+	private int puntuarSegundoDigito(int d) {
 		int c1 = 1;
 	    int suma = 1;
 	    int x;
@@ -144,7 +136,7 @@ public class Mano {
 	    return suma;
 	}
 	
-	public int puntuarTercerDigito(int d) {
+	private int puntuarTercerDigito(int d) {
 		int suma = 1;
 
 	    for (int i = 0; i < d; i++) {

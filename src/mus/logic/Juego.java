@@ -12,11 +12,11 @@ public class Juego extends RondaCondicionada {
 		punto = new Punto(game);
 	}
 	
-	public boolean tieneRonda(Jugador jugador) {
+	protected boolean tieneRonda(Jugador jugador) {
 		return game.tieneJuego(jugador);
 	}
 	
-	public boolean greaterThan(Mano m1, Mano m2) {
+	protected boolean greaterThan(Mano m1, Mano m2) {
 		return m1.puntuarJuego() > m2.puntuarJuego();
 	}
 	

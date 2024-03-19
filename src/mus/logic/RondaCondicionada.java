@@ -7,7 +7,7 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 		super(game, nombre);
 	}
 	
-	public boolean seJuega(){
+	protected boolean seJuega(){
 		boolean equipo1 = false;
 		boolean equipo2 = false;
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {

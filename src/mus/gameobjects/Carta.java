@@ -19,10 +19,6 @@ public class Carta {
 		palo = null;
 	}
 	
-	public String getPalo() {
-		return palo;
-	}
-	
 	public int getNumero() {
 		return numero;
 	}
@@ -34,10 +30,6 @@ public class Carta {
 	public int getEscalaValor() {
 		return escalaValor;
 	}
-
-	public String mostrarCarta(){
-        	return "[" + numero + "," + palo + "] ";
-    }
 	
 	public static Carta toCarta(String c) {
 		int numero = (int) c.charAt(0);
@@ -53,26 +45,19 @@ public class Carta {
 		return "BASTOS";
 	}
 	
-	public static int valorOf(int numero) {
+	private static int valorOf(int numero) {
 		if(numero == 2)	return 1;
 		else if(numero == 11 || numero == 12 || numero == 3)	return 10;
 		
 		return numero;
 	}
 	
-	public static int escalaValorOf(int numero) {
+	private static int escalaValorOf(int numero) {
 		if (numero == 1 || numero == 2)	return 1;
 		else if(numero == 3) return 8;
 		else if(numero >= 4 && numero <= 7) return numero - 2;
 		
 		return numero - 4;
-	}
-	
-	public static int numberOf(int escalaValor) {
-		if (escalaValor == 1) return 2;
-		else if(escalaValor >= 2 && escalaValor <= 5) return escalaValor + 2;
-		
-		return escalaValor + 4;
 	}
 	
 	public String toString() {

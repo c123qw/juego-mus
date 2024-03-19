@@ -43,7 +43,7 @@ public class Jugador {
 		mano.add(carta);
 	}
 	
-	public void tirarCarta(Carta carta) {
+	private void tirarCarta(Carta carta) {
 		mano.remove(carta);
 	}
 
@@ -51,7 +51,7 @@ public class Jugador {
         	return mano.tienePares();
    	}
 	
-   	public boolean tieneJuego(){
+	public boolean tieneJuego(){
    		return mano.tieneJuego();
    	}
 

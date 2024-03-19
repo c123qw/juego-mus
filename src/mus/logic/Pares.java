@@ -8,7 +8,7 @@ public class Pares extends RondaCondicionada {
 		super(game, "PARES");
 	}
 
-	public boolean tieneRonda(Jugador jugador) {
+	protected boolean tieneRonda(Jugador jugador) {
 		return game.tienePares(jugador);
 	}
 	
