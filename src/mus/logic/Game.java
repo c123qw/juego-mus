@@ -99,12 +99,8 @@ public class Game {
     }
     
     public void tirarseCartas() {
-    	for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
-    		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
-    			Jugador jugador = getJugadorAt(j);
-    			tirarCarta(jugador);
-    		}
-    	}
+		for (int j = 0; j < Game.NUM_JUGADORES; j++)
+			tirarseCartas(getJugadorAt(j));
     }
     
     public void repartirCarta(Jugador jugador) {
@@ -126,8 +122,8 @@ public class Game {
     	return jugador.getNumCartas();
     }
     
-    public void tirarCarta(Jugador jugador) {
-    	jugador.tirarCarta();
+    public void tirarseCartas(Jugador jugador) {
+    	jugador.tirarseCartas();
     }
 	
     public void tirarCarta(Carta carta, Jugador jugador) {

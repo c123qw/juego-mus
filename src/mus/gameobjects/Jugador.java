@@ -45,8 +45,8 @@ public class Jugador {
 		mano.remove(carta);
 	}
 	
-	public void tirarCarta() {
-		mano.remove();
+	public void tirarseCartas() {
+		mano = new Mano();
 	}
 
 	public boolean tienePares(){
