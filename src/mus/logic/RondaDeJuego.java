@@ -22,7 +22,6 @@ public abstract class RondaDeJuego extends Ronda{
 	public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
 	public static final List<Command> commandsRespuestaEnvite = Arrays.asList(new PasarCommand(), new VerCommand(), new SubirCommand(), new OrdagoCommand());
 
-	
 	private Jugador jugadorApuesta;
 	private int apuestaAnterior;
 	private int apuestaActual;
@@ -30,7 +29,6 @@ public abstract class RondaDeJuego extends Ronda{
 	private boolean igualadas;
 	protected boolean robada;
 	protected boolean seJuega;
-	protected boolean seJuegaPunto;
 	
 	public RondaDeJuego(Game game, String nombre){
 		super(game, nombre);
@@ -56,8 +54,7 @@ public abstract class RondaDeJuego extends Ronda{
 				sumarPuntos();
 			}
 		}
-		if(seJuegaPunto)
-			jugarPunto();
+		jugarPunto();
 	}
 	
 	public void sumarPuntos() {
