@@ -26,6 +26,7 @@ public abstract class RondaDeJuego extends Ronda{
 	private boolean robada;
 	protected boolean seJuega;
 	private boolean hayOrdago;
+	protected boolean seJuegaPunto;
 	
 	public RondaDeJuego(Game game, String nombre){
 		super(game, nombre);
@@ -48,7 +49,8 @@ public abstract class RondaDeJuego extends Ronda{
 					addPuntosRobados();
 			}
 		}
-		jugarPunto();
+		if(seJuegaPunto)
+			jugarPunto();
 	}
 	
 	public void sumarPuntos() {

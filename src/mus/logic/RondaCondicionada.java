@@ -20,6 +20,7 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 			if(i % 2 == 0) equipo1 = tieneRonda | equipo1;
 			else equipo2 = tieneRonda | equipo2;
 		}
+		seJuegaPunto = (equipo1 == false) && (equipo2 == false);
 		seJuega = equipo1 && equipo2;
 		return seJuega;
 	}
