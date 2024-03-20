@@ -149,7 +149,7 @@ public abstract class RondaDeJuego extends Ronda{
 	
 	protected abstract void sumarPunto();
 	
-	protected abstract void jugarPunto();
+	protected abstract void jugarPunto() throws OrdagoException;
 	
 	protected abstract boolean greaterThan(Mano m1, Mano m2);
 }
