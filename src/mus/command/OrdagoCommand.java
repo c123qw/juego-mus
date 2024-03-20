@@ -18,9 +18,6 @@ public class OrdagoCommand extends NoParamsCommand{
 
 	@Override
 	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador) throws OrdagoException{
-		if(ronda.hayOrdago())
-			throw new OrdagoException(String.format("El jugador %s se tira un órdago en %s", jugador.getNombre(), ronda.getNombre()));
-		
 		return ronda.ordago(jugador);
 	}
 }

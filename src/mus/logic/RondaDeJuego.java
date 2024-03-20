@@ -9,6 +9,7 @@ import mus.command.OrdagoCommand;
 import mus.command.PasarCommand;
 import mus.command.SubirCommand;
 import mus.command.VerCommand;
+import mus.exceptions.OrdagoException;
 import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
@@ -24,7 +25,7 @@ public abstract class RondaDeJuego extends Ronda{
 	private boolean igualadas;
 	private boolean robada;
 	protected boolean seJuega;
-	private boolean ordago;
+	private boolean hayOrdago;
 	
 	public RondaDeJuego(Game game, String nombre){
 		super(game, nombre);
@@ -35,25 +36,17 @@ public abstract class RondaDeJuego extends Ronda{
 		igualadas = false;
 		robada = false;
 		seJuega = true;
-		ordago = false;
+		hayOrdago = false;
 	}
 	
-	public boolean hayOrdago() {
-		return ordago;
-	}
-	
-	public void jugar() {
+	public void jugar() throws OrdagoException {
 		System.out.println("\n###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
 		if(seJuega()) {
-			try {
 				if (enviteInicial()) {
-					if(!respuestaEnvite()) 
+					respuestaEnvite();
+					if(robada)
 						addPuntosRobados();
 				}
-			} catch(Exception e) {
-				apuestaActual = 40;
-				sumarPuntos();
-			}
 		}
 		jugarPunto();
 	}
@@ -77,7 +70,7 @@ public abstract class RondaDeJuego extends Ronda{
 		sumarPunto();
 	}
 	
-	private boolean enviteInicial() throws Exception {
+	private boolean enviteInicial() throws OrdagoException {
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
@@ -89,7 +82,7 @@ public abstract class RondaDeJuego extends Ronda{
 		return false;
 	}
 	
-	private boolean respuestaEnvite() throws Exception{
+	private void respuestaEnvite() throws OrdagoException{
 		while(!igualadas && !robada) {
 			robada = true;
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
@@ -97,11 +90,10 @@ public abstract class RondaDeJuego extends Ronda{
 				if(tieneRonda(jugador) && !game.sonPareja(jugador, jugadorApuesta)) {
 					Command c = game.prompt(nombre + " que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago", RondaDeJuego.commandsRespuestaEnvite);
 					if(c.execute(game, this, jugador))
-						return true;
+						break;
 				}
 			}
 		}
-		return false;
 	}
 	
 	public boolean envidar(Jugador jugador, int envite) {
@@ -128,8 +120,13 @@ public abstract class RondaDeJuego extends Ronda{
 		return true;
 	}
 	
-	public boolean ordago(Jugador jugador) {
-		
+	public boolean ordago(Jugador jugador) throws OrdagoException{
+		if(hayOrdago)		throw new OrdagoException(String.format("%s se tira ordago en ", jugador.getNombre(), nombre));
+		else {
+			hayOrdago = true;
+			if(!hayEnvite)	envidar(jugador, 40);
+			else			subir(jugador, 40);
+		}
 		return true;
 	}
 	
