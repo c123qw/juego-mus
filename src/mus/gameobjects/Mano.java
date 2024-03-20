@@ -193,6 +193,16 @@ public class Mano {
 		return sietes == 3 && sotas == 1;
 	}
 	
+	public int puntosJuego() {
+		if(suma == 31)
+			return 3;
+		return 2;
+	}
+	
+	public int puntosPares() {
+		return tipo_pares;
+	}
+	
 	public String toString() {
 		StringBuilder m = new StringBuilder();
 		for (Carta c : mano)

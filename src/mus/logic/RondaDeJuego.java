@@ -42,30 +42,28 @@ public abstract class RondaDeJuego extends Ronda{
 	public void jugar() throws OrdagoException {
 		System.out.println("\n###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
 		if(seJuega()) {
-				if (enviteInicial()) {
-					respuestaEnvite();
-					if(robada)
-						addPuntosRobados();
-				}
+			if (enviteInicial()) {
+				respuestaEnvite();
+				if(robada)
+					addPuntosRobados();
+			}
 		}
 		jugarPunto();
 	}
 	
 	public void sumarPuntos() {
 		if(seJuega) {
-			if(!robada) {
-				Mano mejor_mano = null;
-				Equipo mejor_equipo = null;
-				for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-					Jugador jugador = getJugadorAt(i);
-					if(greaterThan(jugador.getMano(), mejor_mano)) {
-						mejor_mano = jugador.getMano();
-						mejor_equipo = jugador.getEquipo();
-					}
+			Mano mejor_mano = null;
+			Equipo mejor_equipo = null;
+			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
+				Jugador jugador = getJugadorAt(i);
+				if(greaterThan(jugador.getMano(), mejor_mano)) {
+					mejor_mano = jugador.getMano();
+					mejor_equipo = jugador.getEquipo();
 				}
-				if(hayEnvite) 	addPuntosEnvite(mejor_equipo);
-				else			addPuntosEnPaso(mejor_equipo);//sobreescribir para pares y juego
 			}
+			addPuntosEnvite(mejor_equipo);
+			addPuntosEnPaso(mejor_equipo);//sobreescribir para pares y juego
 		}
 		sumarPunto();
 	}
@@ -135,12 +133,10 @@ public abstract class RondaDeJuego extends Ronda{
 	}
 	
 	protected void addPuntosEnvite(Equipo equipo) {
-		game.addPuntos(equipo, apuestaActual);
+		if(!robada && hayEnvite)	game.addPuntos(equipo, apuestaActual);
 	}
 	
-	protected void addPuntosEnPaso(Equipo equipo) {
-		game.addPuntos(equipo, 1);
-	}
+	protected abstract void addPuntosEnPaso(Equipo equipo);
 	
 	
 	protected abstract boolean seJuega();

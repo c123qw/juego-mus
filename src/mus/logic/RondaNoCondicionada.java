@@ -1,5 +1,6 @@
 package mus.logic;
 
+import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
 
 public abstract class RondaNoCondicionada extends RondaDeJuego{	
@@ -12,6 +13,10 @@ public abstract class RondaNoCondicionada extends RondaDeJuego{
 	protected boolean tieneRonda(Jugador jugador) {return true;}
 	
 	protected void sumarPunto() {}
+	
+	protected void addPuntosEnPaso(Equipo equipo) {
+		game.addPuntos(equipo, 1);
+	}
 	
 	protected  void jugarPunto() {}
 }

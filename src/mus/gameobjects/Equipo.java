@@ -3,12 +3,10 @@ package mus.gameobjects;
 public class Equipo {
 	private int puntuacion;
 	private String nombre;
-	//private List<Jugador> jugadores;
 	
 	public Equipo(String nombre) {
 		this.puntuacion = 0;
 		this.nombre = nombre;
-		//this.jugadores = new ArrayList<Jugador>(2);
 	}
 	
 	public String getNombre() {

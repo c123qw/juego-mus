@@ -35,4 +35,8 @@ public class Juego extends RondaCondicionada {
 	protected void jugarPunto() throws OrdagoException{
 		punto.jugar();
 	}
+	
+	protected  int puntosMano(Jugador jugador) {
+		return jugador.getMano().puntosJuego();
+	}
 }

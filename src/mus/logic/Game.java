@@ -158,7 +158,8 @@ public class Game {
                     if (hayGanador())
                         break;
             	} catch(OrdagoException e) {
-            		
+            		ronda.sumarPuntos();
+            		break;
             	}
             }
             if(!hayGanador())

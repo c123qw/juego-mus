@@ -1,5 +1,6 @@
 package mus.logic;
 
+import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
 
 public abstract class RondaCondicionada extends RondaDeJuego {
@@ -22,4 +23,16 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 		seJuega = equipo1 && equipo2;
 		return seJuega;
 	}
+	
+	protected void addPuntosEnPaso(Equipo equipo) {
+		int puntos = 0;
+		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
+			Jugador jugador = getJugadorAt(i);
+			if(jugador.esDe(equipo))
+				puntos += puntosMano(jugador);
+		}
+		game.addPuntos(equipo, puntos);
+	}
+	
+	protected abstract int puntosMano(Jugador jugador);
 }

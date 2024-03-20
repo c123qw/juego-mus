@@ -28,4 +28,8 @@ public class Pares extends RondaCondicionada {
 	protected void sumarPunto() {}
 	
 	protected void jugarPunto() {}
+	
+	protected  int puntosMano(Jugador jugador) {
+		return jugador.getMano().puntosPares();
+	}
 }
