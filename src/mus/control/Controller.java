@@ -1,19 +1,13 @@
 package mus.control;
 
-import mus.view.Messages;
+import java.util.Scanner;
+
 import mus.logic.Game;
 import mus.view.BoardPrinter;
 import mus.view.GamePrinter;
-
-import java.util.Scanner;
-
-import mus.command.Command;
-import mus.command.CommandGenerator;
-import mus.exceptions.CommandExecuteException;
-import mus.exceptions.CommandParseException;
+import mus.view.Messages;
 
 public class Controller {
-	
 	private Game game;
 	private Scanner scanner;
 	private GamePrinter printer;
@@ -33,10 +27,9 @@ public class Controller {
 
 		return words;
 	}
-
+	
 	public void run() {
-	    
-
+	    game.jugar();
 	    printEndMessage();
 	}
 	

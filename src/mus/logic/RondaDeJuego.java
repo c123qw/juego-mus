@@ -7,9 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import mus.command.Command;
-import mus.command.CortarCommand;
 import mus.command.EnvidarCommand;
-import mus.command.MusCommand;
 import mus.command.OrdagoCommand;
 import mus.command.PasarCommand;
 import mus.command.SubirCommand;

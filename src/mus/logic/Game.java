@@ -1,19 +1,19 @@
 package mus.logic;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
 import mus.command.Command;
 import mus.command.CommandGenerator;
 import mus.exceptions.CommandParseException;
 import mus.gameobjects.*;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.List;
-
 public class Game {
 	public static final int PUNTUACION_VICTORIA = 40;
 	public static final int NUM_JUGADORES = 4;
 	
+	private Scanner scanner;
     private Equipo equipo1;
     private Equipo equipo2;
     private Baraja baraja;
@@ -178,27 +178,22 @@ public class Game {
 			else
 				System.out.println(jugador);
 		}
-	}
+	}	
 	
 	public Command prompt(String msg, List<Command> availableCommands) {
 		try {
 			System.out.println(msg);
-			BufferedReader reader =  new BufferedReader(new InputStreamReader(System.in));
-			String input = reader.readLine();
-			String[] words = input.toLowerCase().trim().split("\\s+");
+			String line = scanner.nextLine();
+			String[] words = line.toLowerCase().trim().split("\\s+");
 			
 			CommandGenerator cg = new CommandGenerator(availableCommands);
 			return cg.parse(words);
-		} catch(IOException e) {
-			System.out.println("No se ha podido leer la entrada. Intentalo otra vez");
-			return prompt(msg, availableCommands);
-		}catch(CommandParseException e) {
+		} catch(CommandParseException e) {
 			System.out.println("No se ha podido parsear el comando. Introduce un comando válido");
 			return prompt(msg, availableCommands);
 		}
 	}
 	
-
 	/*private List<Mano> manosPosibles(){
 		List<Integer> b = initBar();
 		List<Mano> allManos = new ArrayList<Mano>();
