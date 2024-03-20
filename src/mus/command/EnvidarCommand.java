@@ -1,5 +1,6 @@
 package mus.command;
 
+import mus.exceptions.OrdagoException;
 import mus.gameobjects.Jugador;
 import mus.logic.Game;
 import mus.logic.RondaDeJuego;
@@ -41,8 +42,7 @@ public class EnvidarCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
-		ronda.envidar(jugador, envite);
-		return true;
+	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador) throws OrdagoException{
+		return ronda.envidar(jugador, envite);
 	}
 }

@@ -7,6 +7,7 @@ import java.util.Scanner;
 import mus.command.Command;
 import mus.command.CommandGenerator;
 import mus.exceptions.CommandParseException;
+import mus.exceptions.OrdagoException;
 import mus.gameobjects.*;
 
 public class Game {
@@ -109,11 +110,11 @@ public class Game {
     }
     
     //Métodos para la fase de Mus
-	public boolean quiereMus(Jugador jugador) {
+	public boolean quiereMus(Jugador jugador) throws OrdagoException{
 		return jugador.quiereMus();
 	}
 	
-	public void darseMus(Jugador jugador) {
+	public void darseMus(Jugador jugador) throws OrdagoException {
 		jugador.darseMus();
 	}
 	
@@ -151,10 +152,14 @@ public class Game {
             
             rondas = new Ronda[] {new Mus(this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};
             for (Ronda ronda : rondas) {
-            	ronda.jugar();
-            	mostrarMarcador();
-                if (hayGanador())
-                    break;
+            	try {
+                	ronda.jugar();
+                	mostrarMarcador();
+                    if (hayGanador())
+                        break;
+            	} catch(OrdagoException e) {
+            		
+            	}
             }
             if(!hayGanador())
             	sumarPuntos();

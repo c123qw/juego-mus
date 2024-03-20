@@ -1,6 +1,7 @@
 package mus.gameobjects;
 
 import mus.command.Command;
+import mus.exceptions.OrdagoException;
 import mus.logic.Game;
 import mus.logic.Mus;
 
@@ -57,12 +58,12 @@ public class Jugador {
    		return mano.tieneJuego();
    	}
 
-	public boolean quiereMus() {
+	public boolean quiereMus() throws OrdagoException{
 		Command c = game.prompt(nombre + " Quieres darte mus? ([M]us/[C]ortar)", Mus.availableCommands);
 		return c.execute(game, null, this);
 	}
 	
-	public void darseMus() {
+	public void darseMus() throws OrdagoException {
 		Command c = game.prompt(nombre + " Que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4O))", Mus.tirarCartas);
 		c.execute(game, null, this);
 	}

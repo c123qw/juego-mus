@@ -20,11 +20,11 @@ public abstract class RondaDeJuego extends Ronda{
 	private Jugador jugadorApuesta;
 	private int apuestaAnterior;
 	private int apuestaActual;
-	protected boolean hayEnvite;
+	private boolean hayEnvite;
 	private boolean igualadas;
-	protected boolean robada;
+	private boolean robada;
 	protected boolean seJuega;
-	protected boolean ordago;
+	private boolean ordago;
 	
 	public RondaDeJuego(Game game, String nombre){
 		super(game, nombre);
@@ -36,6 +36,10 @@ public abstract class RondaDeJuego extends Ronda{
 		robada = false;
 		seJuega = true;
 		ordago = false;
+	}
+	
+	public boolean hayOrdago() {
+		return ordago;
 	}
 	
 	public void jugar() {
@@ -95,30 +99,38 @@ public abstract class RondaDeJuego extends Ronda{
 					if(c.execute(game, this, jugador))
 						return true;
 				}
-			}	
+			}
 		}
 		return false;
 	}
 	
-	public void envidar(Jugador jugador, int envite) {
+	public boolean envidar(Jugador jugador, int envite) {
 		hayEnvite = true;
 		apuestaAnterior = 1;
 		jugadorApuesta = jugador;
 		apuestaActual += envite;
+		return true;
 	}
 	
-	public void ver() {
+	public boolean ver() {
 		igualadas = true;
 		robada = false;
 		apuestaAnterior = apuestaActual;
+		return true;
 	}
 	
-	public void subir(Jugador jugador, int subida) {
+	public boolean subir(Jugador jugador, int subida) {
 		igualadas = false;
 		robada = false;
 		jugadorApuesta = jugador;
 		apuestaAnterior = apuestaActual;
 		apuestaActual += subida;
+		return true;
+	}
+	
+	public boolean ordago(Jugador jugador) {
+		
+		return true;
 	}
 	
 	private void addPuntosRobados() {

@@ -7,6 +7,7 @@ import mus.command.Command;
 import mus.command.CortarCommand;
 import mus.command.MusCommand;
 import mus.command.TirarCartasCommand;
+import mus.exceptions.OrdagoException;
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
 
@@ -18,7 +19,7 @@ public class Mus extends Ronda {
 		super(game, "MUS");
 	}
 	
-	public void jugar() {
+	public void jugar() throws OrdagoException {
 		System.out.println("\n###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
 		while(todosMus()) {
 			System.out.println("######   HAY MUS   ######");
@@ -31,7 +32,7 @@ public class Mus extends Ronda {
 	
 	public void sumarPuntos() {}
 	
-	private boolean todosMus() {
+	private boolean todosMus() throws OrdagoException{
 		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(!quiereMus(jugador))
@@ -40,7 +41,7 @@ public class Mus extends Ronda {
 		return true;
 	}
 	
-	private void tirarCartas() {
+	private void tirarCartas() throws OrdagoException{
 		int pos_mano = getMano();
 		for (int i = pos_mano; i >= 0; i--)
 			game.darseMus(game.getJugadores().get(i));
@@ -57,7 +58,7 @@ public class Mus extends Ronda {
 		}
 	}
 	
-	private boolean quiereMus(Jugador jugador) {
+	private boolean quiereMus(Jugador jugador) throws OrdagoException{
 		return game.quiereMus(jugador);
 	}
 	

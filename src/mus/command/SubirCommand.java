@@ -32,7 +32,6 @@ public class SubirCommand extends Command{
 
 	@Override
 	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
-		ronda.subir(jugador, subida);
-		return true;
+		return ronda.subir(jugador, subida);
 	}
 }

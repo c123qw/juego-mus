@@ -17,8 +17,7 @@ public class VerCommand extends NoParamsCommand{
 
 	@Override
 	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
-		ronda.ver();
-		return true;
+		return ronda.ver();;
 	}
 
 }
