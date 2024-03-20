@@ -11,7 +11,7 @@ public class Mano {
 	private static final int MAX_PUNTUACION = 330;
 	private ArrayList<Carta> mano;
 	private int suma;
-	private int tipo_pares;	//0 cartas distintas - 1 pareja - 2 medias - 3 duplex
+	private int tipo_pares;	//0 (todo son cartas distintas) - 1 (pareja) - 2 (medias) - 3 (duplex)
 	private int[] num_pares; //el numero de la pareja, medias o duplex.
 	
 	public Mano() {
@@ -40,15 +40,11 @@ public class Mano {
 	}
 	
 	public void remove(Carta carta) {
-		if(mano.size() > 0)
+		if(mano.size() > 0) {
 			mano.remove(carta);
-		else
-			System.out.println("Al jugador no le quedan cartas");
-	}
-	
-	public void remove() {
-		if(mano.size() > 0)
-			mano.remove(mano.size()-1);
+			suma -= carta.getValor();
+			actualizarParesTirarCarta(carta);
+		}
 		else
 			System.out.println("Al jugador no le quedan cartas");
 	}
@@ -66,6 +62,17 @@ public class Mano {
 		}
 		else
 			System.out.println("El jugador ya tiene 4 cartas");
+	}
+	
+	private void actualizarParesTirarCarta(Carta carta) {
+		for(int val : num_pares) {
+			if(carta.getEscalaValor() == val) {
+				tipo_pares--;
+				if(tipo_pares == 0)
+					val = 0;
+				break;
+			}
+		}
 	}
 	
 	private void actualizarPares(Carta carta) {
