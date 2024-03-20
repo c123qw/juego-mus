@@ -31,16 +31,16 @@ public class Carta {
 		return escalaValor;
 	}
 	
-	public static Carta toCarta(String c) {
-		int numero = Character.getNumericValue(c.charAt(0));
-		String palo = Carta.toPalo(c.charAt(1));
+	public static Carta toCarta(String n, String p) {
+		int numero = Integer.parseInt(n);
+		String palo = Carta.toPalo(p);
 		return new Carta(palo, numero);
 	}
 	
-	private static String toPalo(char p) {
-		if(p == 'O')		return "OROS";
-		else if(p == 'E')	return "ESPADAS";
-		else if(p == 'C')	return "COPAS";
+	private static String toPalo(String p) {
+		if(p.toUpperCase().equals("O"))		return "OROS";
+		else if(p.toUpperCase().equals("E"))	return "ESPADAS";
+		else if(p.toUpperCase().equals("C"))	return "COPAS";
 		
 		return "BASTOS";
 	}

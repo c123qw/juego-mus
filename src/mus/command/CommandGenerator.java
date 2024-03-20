@@ -15,8 +15,9 @@ public class CommandGenerator {
 	 public Command parse(String[] commandWords) throws CommandParseException {		
 		Command command = null;
 		for (Command c: availableCommands) {
-			if(c.parse(commandWords) != null)
-				command = c.parse(commandWords);
+			command = c.parse(commandWords);
+			if(command != null)
+				break;
 		}
 		if (command == null)	throw new CommandParseException(Messages.UNKNOWN_COMMAND);
 		

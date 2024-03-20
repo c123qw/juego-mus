@@ -41,12 +41,17 @@ public class Mano {
 	
 	public void remove(Carta carta) {
 		if(mano.size() > 0) {
-			mano.remove(carta);
-			suma -= carta.getValor();
-			actualizarParesTirarCarta(carta);
+			for (Carta c : mano) {
+				if(c.equals(carta)) {
+					mano.remove(c);
+					suma -= carta.getValor();
+					actualizarParesTirarCarta(carta);
+					return;
+				}
+			}
+			System.out.println("No tienes la carta" + carta);
 		}
-		else
-			System.out.println("Al jugador no le quedan cartas");
+		else		System.out.println("Al jugador no le quedan cartas");
 	}
 	
 	public void add(Carta carta) {
@@ -103,7 +108,7 @@ public class Mano {
         	Collections.sort(this.mano, new Comparator<Carta>() {
             		@Override
             		public int compare(Carta p1, Carta p2) {
-                		return Integer.valueOf(p2.getValor()).compareTo(Integer.valueOf(p1.getValor()));
+                		return Integer.valueOf(p2.getEscalaValor()).compareTo(Integer.valueOf(p1.getEscalaValor()));
             		}
         	});
    	}

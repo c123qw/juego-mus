@@ -24,6 +24,7 @@ public class Game {
     //private List<Mano> manosPosibles;
 
     public Game() {
+    	scanner = new Scanner(System.in);
         equipo1 = new Equipo("equipo 1");
         equipo2 = new Equipo("equipo 2");
         jugadores.add(new Jugador(this, equipo1, "jugador 1"));
