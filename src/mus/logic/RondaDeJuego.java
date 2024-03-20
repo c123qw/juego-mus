@@ -74,7 +74,7 @@ public abstract class RondaDeJuego extends Ronda{
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
-				Command c = game.prompt(nombre + " que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago", RondaDeJuego.commandsEnviteInicial);
+				Command c = game.prompt(jugador.getNombre() + " que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago", RondaDeJuego.commandsEnviteInicial);
 				if(c.execute(game, this, jugador))
 					return true;
 			}
@@ -88,7 +88,7 @@ public abstract class RondaDeJuego extends Ronda{
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 				Jugador jugador = getJugadorAt(i);
 				if(tieneRonda(jugador) && !game.sonPareja(jugador, jugadorApuesta)) {
-					Command c = game.prompt(nombre + " que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago", RondaDeJuego.commandsRespuestaEnvite);
+					Command c = game.prompt(jugador.getNombre() + " que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago", RondaDeJuego.commandsRespuestaEnvite);
 					if(c.execute(game, this, jugador))
 						break;
 				}
