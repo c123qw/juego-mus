@@ -36,11 +36,10 @@ public class TirarCartasCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(RondaDeJuego ronda, Jugador jugador) {
-		for (Carta c : cartas) {
+	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
+		for (Carta c : cartas)
 			game.tirarCarta(c, jugador);
-			game.anyadirMonton(c);
-		}
+		
 		return true;
 	}
 

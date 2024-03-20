@@ -2,11 +2,9 @@ package mus.command;
 
 import mus.gameobjects.Jugador;
 import mus.logic.Game;
-import mus.logic.Ronda;
 import mus.logic.RondaDeJuego;
 
 public class EnvidarCommand extends Command{
-	
 	private static int enviteInicial = 2;
 	public int envite;
 	
@@ -43,9 +41,8 @@ public class EnvidarCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(RondaDeJuego ronda, Jugador jugador) throws Exception {
-		ronda.envidar(jugador,envite);
+	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
+		ronda.envidar(jugador, envite);
 		return true;
 	}
-
 }

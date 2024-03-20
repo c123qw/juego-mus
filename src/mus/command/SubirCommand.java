@@ -31,9 +31,8 @@ public class SubirCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(RondaDeJuego ronda, Jugador jugador) throws Exception {
-		ronda.subir(jugador);
-		return false;
+	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
+		ronda.subir(jugador, subida);
+		return true;
 	}
-
 }

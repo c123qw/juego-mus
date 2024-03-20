@@ -16,9 +16,8 @@ public class MusCommand extends NoParamsCommand{
 	}
 
 	@Override
-	public boolean execute(RondaDeJuego ronda, Jugador jugador) {
-		// TODO Auto-generated method stub
-		return false;
+	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
+		return true;	//Devuelve true porque SI quiere Mus.
 	}
 
 

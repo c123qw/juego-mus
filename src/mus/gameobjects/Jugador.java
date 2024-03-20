@@ -59,14 +59,12 @@ public class Jugador {
 
 	public boolean quiereMus() {
 		Command c = game.prompt(nombre + " Quieres darte mus? ([M]us/[C]ortar)", Mus.availableCommands);
-		if(c.getShortcut().equals("M"))
-			return true;
-		return false;
+		return c.execute(game, null, this);
 	}
 	
 	public void darseMus() {
 		Command c = game.prompt(nombre + " Que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4O))", Mus.tirarCartas);
-		c.execute(game, this);
+		c.execute(game, null, this);
 	}
 	
 	public String toString() {

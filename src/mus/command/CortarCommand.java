@@ -16,8 +16,7 @@ public class CortarCommand extends NoParamsCommand{
 	}
 
 	@Override
-	public boolean execute(RondaDeJuego ronda, Jugador jugador) {
-		// TODO Auto-generated method stub
-		return false;
+	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
+		return false; //Devuelve false porque NO quiere Mus.
 	}
 }

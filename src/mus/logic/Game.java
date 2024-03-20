@@ -128,11 +128,8 @@ public class Game {
 	
     public void tirarCarta(Carta carta, Jugador jugador) {
     	jugador.tirarCarta(carta);
+    	baraja.anyadirMonton(carta);
     }
-    
-	public void anyadirMonton(Carta carta) {
-		baraja.anyadirMonton(carta);
-	}
 	
 	public void sumarPuntos() {
 		for (Ronda ronda : rondas) {
