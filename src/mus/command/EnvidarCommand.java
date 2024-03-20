@@ -2,9 +2,19 @@ package mus.command;
 
 import mus.gameobjects.Jugador;
 import mus.logic.Game;
+import mus.logic.Ronda;
+import mus.logic.RondaDeJuego;
 
 public class EnvidarCommand extends Command{
-	private int envite;
+	
+	private static int enviteInicial = 2;
+	public int envite;
+	
+	public EnvidarCommand() {}
+	
+	public EnvidarCommand(int envite) {
+		this.envite = envite;
+	}
 	
 	@Override
 	protected String getName() {
@@ -20,8 +30,11 @@ public class EnvidarCommand extends Command{
 	public Command parse(String[] commandWords) {
 		try {
 		    if(matchCommandName(commandWords[0])){
-		    	envite = Integer.parseInt(commandWords[1]);
-		    	return this;
+		    	if(commandWords.length == 1)
+		    		envite = enviteInicial;
+		    	else
+		    		envite = Integer.parseInt(commandWords[1]);
+		    	return new EnvidarCommand(envite);
 		    }
 		    return null;
 		} catch (NumberFormatException e) {
@@ -30,9 +43,9 @@ public class EnvidarCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(Game game, Jugador jugador) {
-		// TODO Auto-generated method stub
-		return false;
+	public boolean execute(RondaDeJuego ronda, Jugador jugador) throws Exception {
+		ronda.envidar(jugador,envite);
+		return true;
 	}
 
 }

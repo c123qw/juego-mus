@@ -12,12 +12,16 @@ import mus.command.EnvidarCommand;
 import mus.command.MusCommand;
 import mus.command.OrdagoCommand;
 import mus.command.PasarCommand;
+import mus.command.SubirCommand;
+import mus.command.VerCommand;
 import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
 
 public abstract class RondaDeJuego extends Ronda{
 	public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
+	public static final List<Command> commandsRespuestaEnvite = Arrays.asList(new PasarCommand(), new VerCommand(), new SubirCommand(), new OrdagoCommand());
+
 	
 	private Jugador jugadorApuesta;
 	private int apuestaAnterior;
@@ -26,6 +30,7 @@ public abstract class RondaDeJuego extends Ronda{
 	private boolean igualadas;
 	protected boolean robada;
 	protected boolean seJuega;
+	protected boolean seJuegaPunto;
 	
 	public RondaDeJuego(Game game, String nombre){
 		super(game, nombre);
@@ -51,7 +56,8 @@ public abstract class RondaDeJuego extends Ronda{
 				sumarPuntos();
 			}
 		}
-		jugarPunto();
+		if(seJuegaPunto)
+			jugarPunto();
 	}
 	
 	public void sumarPuntos() {
@@ -67,7 +73,7 @@ public abstract class RondaDeJuego extends Ronda{
 					}
 				}
 				if(hayEnvite) 	addPuntosEnvite(mejor_equipo);
-				else			addPuntosEnPaso(mejor_equipo);
+				else			addPuntosEnPaso(mejor_equipo);//sobreescribir para pares y juego
 			}
 		}
 		sumarPunto();
@@ -78,62 +84,45 @@ public abstract class RondaDeJuego extends Ronda{
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
 				Command c = game.prompt(nombre + " que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago", RondaDeJuego.commandsEnviteInicial);
-				return c.execute(game, jugador);
+				if(c.execute(this, jugador))
+					return true;
 			}
 		}
 		return false;
 	}
 	
 	private boolean respuestaEnvite() throws Exception{
-		while(!igualadas || !robada) {
+		while(!igualadas && !robada) {
 			robada = true;
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 				Jugador jugador = getJugadorAt(i);
 				if(tieneRonda(jugador) && !game.sonPareja(jugador, jugadorApuesta)) {
-					String accion = elegirAccion(jugador, "Ves(V), subes(S) o pasas(P)?");
-					if (accion.equals("V")) {
-						ver();
+					Command c = game.prompt(nombre + " que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago", RondaDeJuego.commandsRespuestaEnvite);
+					if(c.execute(this, jugador))
 						return true;
-					}
-					else if (accion.equals("S")) {
-						subir(jugador);
-						return true;
-					}
 				}
 			}	
 		}
 		return false;
 	}
 	
-	private String elegirAccion(Jugador jugador, String msg) {
-		try {
-			BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-			System.out.println(jugador.getNombre() + msg);
-			return reader.readLine();
-			
-		} catch(IOException e) {
-			System.out.println("Error al leer la entrada. Se vuelve a intentar");
-			return elegirAccion(jugador, msg);
-		}
-	}
 	
-	private void envidar(Jugador jugador) throws Exception {
+	public void envidar(Jugador jugador, int envite) throws Exception {
 		hayEnvite = true;
 		apuestaAnterior = 1;
 		jugadorApuesta = jugador;
-		int envite = envite(jugador, "cuantas quieres envidar?[2-40]-Ordago(-1)");
 		if(envite == -1)
 			throw new Exception("ORDAGO DE " + jugador.getNombre());
 		apuestaActual += envite;
 	}
 	
-	private void ver() {
+	public void ver() {
 		igualadas = true;
 		robada = false;
 		apuestaAnterior = apuestaActual;
 	}
 	
-	private void subir(Jugador jugador) throws Exception{
+	public void subir(Jugador jugador) throws Exception{
 		igualadas = false;
 		robada = false;
 		jugadorApuesta = jugador;

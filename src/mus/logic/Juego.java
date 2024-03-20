@@ -24,6 +24,8 @@ public class Juego extends RondaCondicionada {
 	}
 	
 	protected boolean greaterThan(Mano m1, Mano m2) {
+		if(m2 == null)
+			return true;
 		return m1.puntuarJuego() > m2.puntuarJuego();
 	}
 	

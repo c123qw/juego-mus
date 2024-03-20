@@ -46,14 +46,21 @@ public class Mano {
 			System.out.println("Al jugador no le quedan cartas");
 	}
 	
+	public void remove() {
+		if(mano.size() > 0)
+			mano.remove(mano.size()-1);
+		else
+			System.out.println("Al jugador no le quedan cartas");
+	}
+	
 	public void add(Carta carta) {
 		if (mano.size() < MAX_CARTAS_MANO) {
-			mano.add(carta);
 			suma += carta.getValor();
 			for(Carta c : mano) {
 				if (carta.equals(c))
 					actualizarPares(carta);
 			}
+			mano.add(carta);
 			if(mano.size() == MAX_CARTAS_MANO)
 				ordenarMano();
 		}
@@ -114,7 +121,7 @@ public class Mano {
 	    int suma = 1;
 	    int x;
 
-	    for (int i = 2; i <= d; i++) {
+	    for (int i = 2; i < d; i++) {
 	        x = c1 + (c1 - c2) + i;
 	        suma += x;
 	        c2 = c1;
@@ -128,7 +135,7 @@ public class Mano {
 	    int suma = 1;
 	    int x;
 
-	    for (int i = 2; i <= 8; i++) {
+	    for (int i = 2; i < d; i++) {
 	        x = c1 + i;
 	        suma += x;
 	        c1 = x;
@@ -137,7 +144,7 @@ public class Mano {
 	}
 	
 	private int puntuarTercerDigito(int d) {
-		int suma = 1;
+		int suma = 0;
 
 	    for (int i = 0; i < d; i++) {
 	        suma += i;

@@ -2,6 +2,7 @@ package mus.command;
 
 import mus.gameobjects.Jugador;
 import mus.logic.Game;
+import mus.logic.RondaDeJuego;
 
 public class VerCommand extends NoParamsCommand{
 	@Override
@@ -15,9 +16,9 @@ public class VerCommand extends NoParamsCommand{
 	}
 
 	@Override
-	public boolean execute(Game game, Jugador jugador) {
-		// TODO Auto-generated method stub
-		return false;
+	public boolean execute(RondaDeJuego ronda, Jugador jugador) {
+		ronda.ver();
+		return true;
 	}
 
 }

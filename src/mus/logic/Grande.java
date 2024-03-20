@@ -7,6 +7,8 @@ public class Grande extends RondaNoCondicionada {
 	}
 	
 	protected boolean greaterThan(Mano m1, Mano m2) {
+		if(m2 == null)
+			return true;
 		return m1.puntuarGrande() > m2.puntuarGrande(); 
 	}
 }

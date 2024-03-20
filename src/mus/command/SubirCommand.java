@@ -2,6 +2,7 @@ package mus.command;
 
 import mus.gameobjects.Jugador;
 import mus.logic.Game;
+import mus.logic.RondaDeJuego;
 
 public class SubirCommand extends Command{
 	private int subida;
@@ -30,8 +31,8 @@ public class SubirCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(Game game, Jugador jugador) {
-		// TODO Auto-generated method stub
+	public boolean execute(RondaDeJuego ronda, Jugador jugador) throws Exception {
+		ronda.subir(jugador);
 		return false;
 	}
 

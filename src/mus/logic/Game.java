@@ -31,6 +31,7 @@ public class Game {
         jugadores.add(new Jugador(this, equipo2, "jugador 4"));   
         baraja = new Baraja();
         pos_mano = 0;
+        jugar();
         //manosPosibles = manosPosibles();
     }
     
@@ -97,6 +98,15 @@ public class Game {
     	}
     }
     
+    public void tirarseCartas() {
+    	for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
+    		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
+    			Jugador jugador = getJugadorAt(j);
+    			tirarCarta(jugador);
+    		}
+    	}
+    }
+    
     public void repartirCarta(Jugador jugador) {
     	Carta carta = baraja.repartirCarta();
     	jugador.recibirCarta(carta);
@@ -114,6 +124,10 @@ public class Game {
 
     public int getNumCartas(Jugador jugador) {
     	return jugador.getNumCartas();
+    }
+    
+    public void tirarCarta(Jugador jugador) {
+    	jugador.tirarCarta();
     }
 	
     public void tirarCarta(Carta carta, Jugador jugador) {
@@ -134,6 +148,8 @@ public class Game {
 	
 	public void jugar() {
         while (!hayGanador()) {
+        	System.out.println("///////////////////////////////////////////");
+        	mostrarMarcador();
         	cambiarMano();
         	initBaraja();
             repartir();
@@ -143,11 +159,14 @@ public class Game {
             rondas = new Ronda[] {new Mus(this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};
             for (Ronda ronda : rondas) {
             	ronda.jugar();
+            	mostrarMarcador();
                 if (hayGanador())
                     break;
             }
             if(!hayGanador())
             	sumarPuntos();
+            	tirarseCartas();
+            
         }
     }
 	

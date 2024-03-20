@@ -25,7 +25,7 @@ public class Equipo {
     
     public String toString() {
 		StringBuilder e = new StringBuilder();
-		e.append(nombre).append(puntuacion);
+		e.append(nombre).append(": " + puntuacion);
 		return e.toString();
 	}
 }

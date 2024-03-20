@@ -13,9 +13,9 @@ public class Baraja {
 		monton = new ArrayList<>();
 		List<String> palos = Arrays.asList("OROS", "COPAS", "ESPADAS", "BASTOS");
 		for (String palo : palos) {
-			for(int j = 0; j < 12; j++) {
+			for(int j = 1; j <= 12; j++) {
 				if(j != 8 && j != 9) {
-					Carta carta = new Carta(palo, j + 1);
+					Carta carta = new Carta(palo, j);
 					baraja.add(carta);
 				}
 			}
