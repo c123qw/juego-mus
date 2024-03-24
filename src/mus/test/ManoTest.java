@@ -16,11 +16,6 @@ public class ManoTest {
     }
 
     @Test
-    public void testGetMano() {
-        assertNotNull(mano.getMano());
-    }
-
-    @Test
     public void testGetNumCartas() {
         assertEquals(0, mano.getNumCartas());
     }

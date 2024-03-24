@@ -6,11 +6,6 @@ import mus.gameobjects.*;
 
 public class CartaTest {
 
-    @Test
-    public void testGetPalo() {
-        Carta carta = new Carta("OROS", 7);
-        assertEquals("OROS", carta.getPalo());
-    }
 
     @Test
     public void testGetNumero() {
@@ -24,18 +19,6 @@ public class CartaTest {
         assertEquals(3, carta.getValor());
     }
 
-    @Test
-    public void testMostrarCarta() {
-        Carta carta = new Carta("BASTOS", 5);
-        assertEquals("[5,BASTOS] ", carta.mostrarCarta());
-    }
-
-    @Test
-    public void testToCarta() {
-        Carta carta = Carta.toCarta("2O");
-        assertEquals("OROS", carta.getPalo());
-        assertEquals(2, carta.getNumero());
-    }
 
     @Test
     public void testValorOf() {

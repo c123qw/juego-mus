@@ -45,7 +45,7 @@ public class Carta {
 		return "BASTOS";
 	}
 	
-	private static int valorOf(int numero) {
+	public static int valorOf(int numero) {
 		if(numero == 2)	return 1;
 		else if(numero == 11 || numero == 12 || numero == 3)	return 10;
 		

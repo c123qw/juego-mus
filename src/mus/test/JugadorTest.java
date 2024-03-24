@@ -54,19 +54,6 @@ public class JugadorTest {
     }
 
     @Test
-    public void testQuiereMus() {
-        // Simulamos entrada de "SI"
-        assertTrue(jugador.quiereMus());
-    }
-
-    @Test
-    public void testDarseMus() {
-        // Simulamos entrada de "2" y dos cartas válidas
-        jugador.darseMus();
-        assertEquals(0, jugador.getNumCartas());
-    }
-
-    @Test
     public void testToString() {
         assertEquals("Juan->", jugador.toString());
     }

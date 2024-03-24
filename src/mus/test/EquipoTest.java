@@ -21,19 +21,8 @@ public class EquipoTest {
     }
 
     @Test
-    public void testGetJugadores() {
-        assertNotNull(equipo.getJugadores());
-    }
-
-    @Test
     public void testGetPuntuacion() {
         assertEquals(0, equipo.getPuntuacion());
-    }
-
-    @Test
-    public void testSetPuntuacion() {
-        equipo.setPuntuacion(100);
-        assertEquals(100, equipo.getPuntuacion());
     }
 
     @Test

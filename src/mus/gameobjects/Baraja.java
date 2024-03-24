@@ -22,11 +22,11 @@ public class Baraja {
 		}
 	}
 	
-	private boolean hayCartas() {
+	public boolean hayCartas() {
 		return baraja.size() > 0;
 	}
 	
-	private Carta primeraCarta() {
+	public Carta primeraCarta() {
 	    return baraja.get(0);
 	}
 	
@@ -41,6 +41,15 @@ public class Baraja {
 	public void anyadirMonton(Carta carta) {
 		monton.add(carta);
 	}
+	
+	
+    public List<Carta> getBaraja() {
+        return baraja;
+    }
+
+    public List<Carta> getMonton() {
+        return monton;
+    }
 	
 	public Carta repartirCarta() {
 		if (hayCartas()) {

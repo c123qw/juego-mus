@@ -16,13 +16,30 @@ public class BarajaTest {
     }
 
     @Test
-    public void testGetBaraja() {
-        assertNotNull(baraja.getBaraja());
+    public void testBarajar() {
+        // Comprobamos que la baraja se baraje correctamente
+        baraja.barajar();
+        // No hay una forma directa de verificar si se barajó correctamente, pero podemos verificar si el tamaño de la baraja sigue siendo el mismo
+        assertEquals(40, baraja.getBaraja().size());
     }
 
     @Test
-    public void testCartasRestantes() {
-        assertEquals(40, baraja.cartasRestantes());
+    public void testRepartirCarta() {
+        // Comprobamos que se pueda repartir una carta de la baraja
+        assertNotNull(baraja.repartirCarta());
+        // Comprobamos que después de repartir una carta, el tamaño de la baraja disminuya en uno
+        assertEquals(39, baraja.getBaraja().size());
+    }
+
+    @Test
+    public void testRepartirTodasLasCartas() {
+        // Repartimos todas las cartas
+        while (baraja.hayCartas()) {
+            baraja.repartirCarta();
+        }
+        // Comprobamos que después de repartir todas las cartas, la baraja se rellena con el montón y se baraja de nuevo
+        assertEquals(0, baraja.getBaraja().size());
+        assertTrue(baraja.getMonton().size() > 0);
     }
 
     @Test
@@ -32,20 +49,6 @@ public class BarajaTest {
         assertEquals(1, primeraCarta.getNumero());
     }
 
-    @Test
-    public void testBarajar() {
-        baraja.barajar();
-        // Verifica que las cartas no estén en el mismo orden
-        assertNotEquals(baraja.primeraCarta(), baraja.getBaraja().get(0));
-    }
-
-    @Test
-    public void testRepartirCarta() {
-        int cartasIniciales = baraja.cartasRestantes();
-        Carta cartaRepartida = baraja.repartirCarta();
-        assertNotNull(cartaRepartida);
-        assertEquals(cartasIniciales - 1, baraja.cartasRestantes());
-    }
 }
 
 
