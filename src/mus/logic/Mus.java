@@ -25,8 +25,7 @@ public class Mus extends Ronda {
 			System.out.println("######   HAY MUS   ######");
 			tirarCartas();
 			repartirTrasMus();
-			
-			game.mostrarManos();
+			System.out.println(game);
 		}
 	}
 	

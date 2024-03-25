@@ -25,12 +25,12 @@ public class Game {
 
     public Game() {
     	scanner = new Scanner(System.in);
-        equipo1 = new Equipo("equipo 1");
-        equipo2 = new Equipo("equipo 2");
-        jugadores.add(new Jugador(this, equipo1, "jugador 1"));
-        jugadores.add(new Jugador(this, equipo2, "jugador 2"));
-        jugadores.add(new Jugador(this, equipo1, "jugador 3"));
-        jugadores.add(new Jugador(this, equipo2, "jugador 4"));   
+        equipo1 = new Equipo("equipo 1 (J-L)");
+        equipo2 = new Equipo("equipo 2 (N-S)");
+        jugadores.add(new Jugador(this, equipo1, "Juguetito"));
+        jugadores.add(new Jugador(this, equipo2, "NotaLoca"));
+        jugadores.add(new Jugador(this, equipo1, "LINDO"));
+        jugadores.add(new Jugador(this, equipo2, "Serebro"));   
         baraja = new Baraja();
         pos_mano = 0;
         jugar();
@@ -144,18 +144,16 @@ public class Game {
 	public void jugar() {
         while (!hayGanador()) {
         	System.out.println("///////////////////////////////////////////");
-        	mostrarMarcador();
         	cambiarMano();
         	initBaraja();
             repartir();
-            
-            mostrarManos();
+            System.out.println(this);
             
             rondas = new Ronda[] {new Mus(this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};
             for (Ronda ronda : rondas) {
             	try {
                 	ronda.jugar();
-                	mostrarMarcador();
+                	System.out.println(this);
                     if (hayGanador())
                         break;
             	} catch(OrdagoException e) {
@@ -192,6 +190,18 @@ public class Game {
 			System.out.println("No se ha podido parsear el comando. Introduce un comando válido");
 			return prompt(msg, availableCommands);
 		}
+	}
+	
+	public String toString() {
+		StringBuilder game = new StringBuilder();
+		game.append(equipo1).append("\n");
+		game.append(equipo2).append("\n");
+		game.append("                  ºº").append(getJugadorAt(0));
+		game.append("                  \n\n\n").append(getJugadorAt(1));
+		game.append("                  ").append(getJugadorAt(3)).append("\n\n\n");
+		game.append("                  ").append(getJugadorAt(2)).append("\n\n\n");
+				
+		return game.toString();
 	}
 	
 	/*private List<Mano> manosPosibles(){

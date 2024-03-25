@@ -61,7 +61,7 @@ public class Carta {
 	}
 	
 	public String toString() {
-		return numero + palo;
+		return Integer.toString(numero) + String.valueOf(palo.charAt(0));
 	}
 	
 	public boolean equals(Carta c) {
