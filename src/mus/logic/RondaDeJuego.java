@@ -21,7 +21,7 @@ public abstract class RondaDeJuego extends Ronda{
 	private Jugador jugadorApuesta;
 	private int apuestaAnterior;
 	private int apuestaActual;
-	private boolean hayEnvite;
+	protected boolean hayEnvite;
 	private boolean igualadas;
 	private boolean robada;
 	protected boolean seJuega;

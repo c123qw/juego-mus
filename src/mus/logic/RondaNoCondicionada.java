@@ -15,7 +15,8 @@ public abstract class RondaNoCondicionada extends RondaDeJuego{
 	protected void sumarPunto() {}
 	
 	protected void addPuntosEnPaso(Equipo equipo) {
-		game.addPuntos(equipo, 1);
+		if(!hayEnvite)
+			game.addPuntos(equipo, 1);
 	}
 	
 	protected  void jugarPunto() {}
