@@ -58,10 +58,17 @@ public class Mano {
 	public void add(Carta carta) {
 		if (mano.size() < MAX_CARTAS_MANO) {
 			suma += carta.getValor();
-			for(Carta c : mano) {
-				if (carta.equals(c))
-					actualizarPares(carta);
+			boolean salir = false;
+			int i = 0;
+			while ((i < mano.size()) && (!salir)) {
+			    Carta c = mano.get(i);
+			    if (carta.equals(c)) {
+			        actualizarPares(carta);
+			        salir = true;
+			    }
+			    i++;
 			}
+
 			mano.add(carta);
 			if(mano.size() == MAX_CARTAS_MANO)
 				ordenarMano();
