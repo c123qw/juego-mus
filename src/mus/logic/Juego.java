@@ -37,6 +37,13 @@ public class Juego extends RondaCondicionada {
 	}
 	
 	protected  int puntosMano(Jugador jugador) {
-		return jugador.getMano().puntosJuego();
+		if(jugador.tieneJuego())
+			return jugador.getMano().puntosJuego();
+		return 0;
+	}
+
+	@Override
+	protected boolean tieneParaSumar(Jugador jugador) {
+		return jugador.tieneJuego();
 	}
 }

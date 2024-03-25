@@ -9,6 +9,7 @@ import java.util.List;
 public class Mano {
 	public static final int MAX_CARTAS_MANO = 4;
 	private static final int MAX_PUNTUACION = 330;
+	private static final int MAX_CARTA = 9;
 	private ArrayList<Carta> mano;
 	private int suma;
 	private int tipo_pares;	//0 (todo son cartas distintas) - 1 (pareja) - 2 (medias) - 3 (duplex)
@@ -123,7 +124,12 @@ public class Mano {
 	}
 	
 	public int puntuarChica() {		
-		return MAX_PUNTUACION - puntuarGrande();
+		int p1 = puntuarPrimerDigito(MAX_CARTA -mano.get(3).getEscalaValor());
+		int p2 = puntuarSegundoDigito(MAX_CARTA -mano.get(2).getEscalaValor());
+		int p3 = puntuarTercerDigito(MAX_CARTA -mano.get(1).getEscalaValor());
+		int p4 = MAX_CARTA - mano.get(0).getEscalaValor() - 1;
+		int puntuacion = p1 + p2 + p3 + p4;
+		return puntuacion;
 	}
 	
 	private int puntuarPrimerDigito(int d) {

@@ -27,6 +27,7 @@ public abstract class RondaDeJuego extends Ronda{
 	protected boolean seJuega;
 	private boolean hayOrdago;
 	protected boolean seJuegaPunto;
+	protected boolean seSuman;
 	
 	public RondaDeJuego(Game game, String nombre){
 		super(game, nombre);
@@ -54,9 +55,9 @@ public abstract class RondaDeJuego extends Ronda{
 	}
 	
 	public void sumarPuntos() {
-		if(seJuega) {
-			Mano mejor_mano = null;
-			Equipo mejor_equipo = null;
+		Mano mejor_mano = null;
+		Equipo mejor_equipo = null;
+		if(seJuega) {			
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 				Jugador jugador = getJugadorAt(i);
 				if(greaterThan(jugador.getMano(), mejor_mano)) {
@@ -67,7 +68,23 @@ public abstract class RondaDeJuego extends Ronda{
 			addPuntosEnvite(mejor_equipo);
 			addPuntosEnPaso(mejor_equipo);//sobreescribir para pares y juego
 		}
-		sumarPunto();
+		else if (seSuman) {
+			boolean encontrado = false;
+			int i = 0;
+			while ((i < Game.NUM_JUGADORES) && (!encontrado)) {
+				Jugador jugador = getJugadorAt(i);
+				if(tieneParaSumar(jugador)) {
+					mejor_equipo = jugador.getEquipo();
+					encontrado= true;
+				}
+				i++;
+			}
+			addPuntosEnPaso(mejor_equipo);
+		}
+		
+		else{
+			sumarPunto();
+		}
 	}
 	
 	private boolean enviteInicial() throws OrdagoException {
@@ -150,4 +167,6 @@ public abstract class RondaDeJuego extends Ronda{
 	protected abstract void jugarPunto() throws OrdagoException;
 	
 	protected abstract boolean greaterThan(Mano m1, Mano m2);
+	
+	protected abstract boolean tieneParaSumar(Jugador jugador);
 }

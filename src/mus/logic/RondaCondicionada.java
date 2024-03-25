@@ -22,6 +22,7 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 		}
 		seJuegaPunto = (equipo1 == false) && (equipo2 == false);
 		seJuega = equipo1 && equipo2;
+		seSuman = !seJuega && (equipo1 || equipo2);
 		return seJuega;
 	}
 	

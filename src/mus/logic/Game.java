@@ -134,8 +134,9 @@ public class Game {
     }
 	
 	public void sumarPuntos() {
-		for (Ronda ronda : rondas) {
+		for (Ronda ronda : rondas) {			
         	ronda.sumarPuntos();
+        	mostrarMarcador();
         	if (hayGanador())
         		break;
 		}
