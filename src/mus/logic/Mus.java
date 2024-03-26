@@ -43,11 +43,8 @@ public class Mus extends Ronda {
 	}
 	
 	private void tirarCartas() throws CommandExecuteException, OrdagoException{
-		int pos_mano = getMano();
-		for (int i = pos_mano; i >= 0; i--)
-			game.darseMus(game.getJugadores().get(i));
-		for (int j = game.getJugadores().size() - 1; j > pos_mano; j--)
-			game.darseMus(game.getJugadores().get(j));
+		for(int i = Game.NUM_JUGADORES - 1; i >= 0; i--)
+			game.darseMus(getJugadorAt(i));
 	}
 	
 	private void repartirTrasMus() {
