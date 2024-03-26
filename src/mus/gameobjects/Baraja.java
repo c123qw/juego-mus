@@ -8,7 +8,7 @@ public class Baraja {
 	private List<Carta> baraja;
 	private List<Carta> monton;
 	
-	public Baraja() {
+	public Baraja() throws Exception{
 		baraja = new ArrayList<>();
 		monton = new ArrayList<>();
 		List<String> palos = Arrays.asList("OROS", "COPAS", "ESPADAS", "BASTOS");
@@ -22,7 +22,15 @@ public class Baraja {
 		}
 	}
 	
-	public boolean hayCartas() {
+	 public List<Carta> getBaraja() {
+        return baraja;
+    }
+
+    public List<Carta> getMonton() {
+        return monton;
+    }
+    
+    public boolean hayCartas() {
 		return baraja.size() > 0;
 	}
 	
@@ -41,16 +49,7 @@ public class Baraja {
 	public void anyadirMonton(Carta carta) {
 		monton.add(carta);
 	}
-	
-	
-    public List<Carta> getBaraja() {
-        return baraja;
-    }
 
-    public List<Carta> getMonton() {
-        return monton;
-    }
-	
 	public Carta repartirCarta() {
 		if (hayCartas()) {
 		    Carta carta = primeraCarta();

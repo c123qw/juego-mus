@@ -4,13 +4,13 @@ import mus.view.Messages;
 
 public class Messages {
 	
-	public static final String START_ROUND = "\n###############    COMIENZA LA RONDA DE %s    ###############";
+	public static final String EMPIEZA_RONDA = "\n###############    COMIENZA LA RONDA DE %s    ###############";
 	
 	public static final String MUS = "%s quieres darte mus? ([M]us/[C]ortar)";
 	
-	public static final String THROWS_CARDS = "%s, ¿que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4 O))";
+	public static final String TIRAR_CARTAS = "%s, ¿que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4 O))";
 	
-	public static final String INVALID_CARD = "No tienes la carta %s";
+	public static final String CARTA_INVALIDA = "No tienes la carta %s";
 	
 	public static final String ENVITE_INICIAL = "%s que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago";
 	
@@ -22,7 +22,7 @@ public class Messages {
 	
 	public static final String HAY_MUS = "######   HAY MUS   ######";
 	
-	public static final String UNKNOWN_COMMAND = "Comando desconocido. Introduce un comando válido";
+	public static final String COMANDO_DESCONOCIDO = "Comando desconocido. Introduce un comando válido";
 	
 	public static final String MISSING_PARAM = "El comando %s espera un parámetro.";
 	
@@ -33,4 +33,12 @@ public class Messages {
 	public static final String EXPECTING_NUMBER = "El comando %s espera un valor numérico como parámetro. ERROR: %s";
 	
 	public static final String MAX_4_CARTAS = "Como máximo se pueden tirar 4 cartas. ERROR: %s";
+	
+	public static final String PALO_INEXISTENTE = "No existe el palo %s";
+	
+	public static final String NUMERO_INEXISTENTE = "No existe una carta de número %s";
+	
+	public static final String NO_TIENE_CARTAS = "No se puede eliminar la carta porque no hay cartas en la mano";
+	
+	public static final String MANO_LLENA = "No se puede añadir una carta porque la mano ya está completa";
 }

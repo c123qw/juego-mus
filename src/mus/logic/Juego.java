@@ -24,11 +24,11 @@ public class Juego extends RondaCondicionada {
 		return m1.puntuarJuego() > m2.puntuarJuego();
 	}
 	
-	protected void sumarPunto() {
+	protected void sumarPunto() throws Exception{
 		punto.sumarPuntos();
 	}
 	
-	protected void jugarPunto() throws CommandExecuteException, OrdagoException{
+	protected void jugarPunto() throws Exception, CommandExecuteException, OrdagoException{
 		punto.jugar();
 	}
 	

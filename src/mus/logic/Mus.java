@@ -21,20 +21,19 @@ public class Mus extends Ronda {
 		super(game, "MUS");
 	}
 	
-	public void jugar() throws CommandExecuteException, OrdagoException {
-		System.out.println(String.format(Messages.START_ROUND, nombre));
+	public void jugar() throws Exception, CommandExecuteException, OrdagoException {
+		System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
 		while(todosMus()) {
 			System.out.println(Messages.HAY_MUS);
 			tirarCartas();
 			repartirTrasMus();
 			System.out.println(game);
-			System.out.println(game.getBaraja());
 		}
 	}
 	
 	public void sumarPuntos() {}
 	
-	private boolean todosMus() throws CommandExecuteException, OrdagoException{
+	private boolean todosMus() throws Exception, CommandExecuteException, OrdagoException{
 		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(!quiereMus(jugador))
@@ -43,12 +42,12 @@ public class Mus extends Ronda {
 		return true;
 	}
 	
-	private void tirarCartas() throws CommandExecuteException, OrdagoException{
+	private void tirarCartas() throws Exception, CommandExecuteException, OrdagoException{
 		for(int i = Game.NUM_JUGADORES - 1; i >= 0; i--)
 			game.darseMus(getJugadorAt(i));
 	}
 	
-	private void repartirTrasMus() {
+	private void repartirTrasMus() throws Exception{
 		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jug = getJugadorAt(i);
 			int cartas_a_repartir = Mano.MAX_CARTAS_MANO - getNumCartas(jug);
@@ -57,7 +56,7 @@ public class Mus extends Ronda {
 		}
 	}
 	
-	private boolean quiereMus(Jugador jugador) throws CommandExecuteException, OrdagoException{
+	private boolean quiereMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
 		return game.quiereMus(jugador);
 	}
 	
@@ -65,7 +64,7 @@ public class Mus extends Ronda {
 		return game.getNumCartas(jugador);
 	}
 	
-	private void repartirCarta(Jugador jugador) {
+	private void repartirCarta(Jugador jugador) throws Exception {
 		game.repartirCarta(jugador);
 	}
 

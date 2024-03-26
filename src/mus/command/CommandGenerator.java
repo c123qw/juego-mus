@@ -12,14 +12,14 @@ public class CommandGenerator {
 		availableCommands = commands;
 	}
 
-	 public Command parse(String[] commandWords) throws CommandParseException {		
+	 public Command parse(String[] commandWords) throws Exception, CommandParseException {		
 		Command command = null;
 		for (Command c: availableCommands) {
 			command = c.parse(commandWords);
 			if(command != null)
 				break;
 		}
-		if (command == null)	throw new CommandParseException(Messages.UNKNOWN_COMMAND);
+		if (command == null)	throw new CommandParseException(Messages.COMANDO_DESCONOCIDO);
 		
 		return command;
 	}

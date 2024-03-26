@@ -26,8 +26,12 @@ public class Controller {
 	}
 	
 	public void run() {
-	    game.jugar();
-	    printEndMessage();
+	    try{
+	    	game.jugar();
+	    	printEndMessage();
+	    } catch(Exception e) {
+	    	System.out.println(e.getMessage());
+	    }
 	}
 	
 	private void printGame() {

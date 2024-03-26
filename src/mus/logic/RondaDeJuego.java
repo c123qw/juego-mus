@@ -43,8 +43,8 @@ public abstract class RondaDeJuego extends Ronda{
 		hayOrdago = false;
 	}
 	
-	public void jugar() throws CommandExecuteException, OrdagoException {
-		System.out.println(String.format(Messages.START_ROUND, nombre));
+	public void jugar() throws Exception, CommandExecuteException, OrdagoException {
+		System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
 		if(seJuega()) {
 			if (enviteInicial()) {
 				respuestaEnvite();
@@ -56,7 +56,7 @@ public abstract class RondaDeJuego extends Ronda{
 			jugarPunto();
 	}
 	
-	public void sumarPuntos() {
+	public void sumarPuntos()throws Exception {
 		Mano mejor_mano = null;
 		Equipo mejor_equipo = null;
 		if(seJuega) {			
@@ -89,7 +89,7 @@ public abstract class RondaDeJuego extends Ronda{
 		}
 	}
 	
-	private boolean enviteInicial() throws CommandExecuteException, OrdagoException {
+	private boolean enviteInicial() throws Exception, CommandExecuteException, OrdagoException {
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
@@ -101,7 +101,7 @@ public abstract class RondaDeJuego extends Ronda{
 		return false;
 	}
 	
-	private void respuestaEnvite() throws CommandExecuteException, OrdagoException {
+	private void respuestaEnvite() throws Exception, CommandExecuteException, OrdagoException {
 		while(!igualadas && !robada) {
 			robada = true;
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
@@ -164,11 +164,11 @@ public abstract class RondaDeJuego extends Ronda{
 	
 	protected abstract boolean tieneRonda(Jugador jugador);
 	
-	protected abstract void sumarPunto();
+	protected abstract void sumarPunto()throws Exception;
 	
-	protected abstract void jugarPunto() throws CommandExecuteException, OrdagoException;
+	protected abstract void jugarPunto() throws Exception, CommandExecuteException, OrdagoException;
 	
-	protected abstract boolean greaterThan(Mano m1, Mano m2);
+	protected abstract boolean greaterThan(Mano m1, Mano m2) throws Exception;
 	
 	protected abstract boolean tieneParaSumar(Jugador jugador);
 }

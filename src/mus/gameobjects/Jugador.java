@@ -44,17 +44,19 @@ public class Jugador {
 		return mano.getNumCartas();
 	}
 	
-	public void recibirCarta(Carta carta) {
+	public void recibirCarta(Carta carta) throws Exception {
 		mano.add(carta);
 	}
 	
-	public void tirarCarta(Carta carta) throws CommandExecuteException{
+	public void tirarCarta(Carta carta) throws Exception, CommandExecuteException{
 		mano.remove(carta);
 	}
 	
 	public void tirarseTodas() throws CommandExecuteException{
-		for(Carta c : mano.getCartas())
+		for(int i = 0; i < mano.getNumCartas(); i++) {
+			Carta c = mano.getCarta(i);
 			game.anyadirMonton(c);
+		}
 		mano = new Mano();
 	}
 
@@ -66,13 +68,13 @@ public class Jugador {
    		return mano.tieneJuego();
    	}
 
-	public boolean quiereMus() throws CommandExecuteException, OrdagoException{
+	public boolean quiereMus() throws Exception, CommandExecuteException, OrdagoException{
 		Command c = game.prompt(String.format(Messages.MUS, nombre), Mus.availableCommands);
 		return c.execute(game, null, this);
 	}
 	
-	public void darseMus() throws CommandExecuteException, OrdagoException{
-		Command c = game.prompt(String.format(Messages.THROWS_CARDS, nombre), Mus.tirarCartas);
+	public void darseMus() throws Exception, CommandExecuteException, OrdagoException{
+		Command c = game.prompt(String.format(Messages.TIRAR_CARTAS, nombre), Mus.tirarCartas);
 		Mano aux = new Mano(mano);
 		try {
 			c.execute(game, null, this);

@@ -21,7 +21,7 @@ public abstract class Ronda {
 		return game.getJugadorAt(pos);
 	}
 	
-	public abstract void jugar() throws CommandExecuteException, OrdagoException;
+	public abstract void jugar() throws Exception, CommandExecuteException, OrdagoException;
 	
-	public abstract void sumarPuntos();
+	public abstract void sumarPuntos()throws Exception;
 }

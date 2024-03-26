@@ -12,7 +12,7 @@ public class Pares extends RondaCondicionada {
 		return game.tienePares(jugador);
 	}
 	
-	protected boolean greaterThan(Mano m1, Mano m2) {
+	protected boolean greaterThan(Mano m1, Mano m2) throws Exception {
 		if(m2 == null)
 			return true;
 		return m1.puntuarPares() > m2.puntuarPares(); 

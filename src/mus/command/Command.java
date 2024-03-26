@@ -11,8 +11,8 @@ public abstract class Command {
 	  protected abstract String getName();
 	  public abstract String getShortcut();
 
-	  public abstract Command parse(String[] commandWords) throws CommandParseException;
-	  public abstract boolean execute(Game game, RondaDeJuego ronda, Jugador jugador) throws CommandExecuteException, OrdagoException;
+	  public abstract Command parse(String[] commandWords) throws Exception, CommandParseException;
+	  public abstract boolean execute(Game game, RondaDeJuego ronda, Jugador jugador) throws Exception, CommandExecuteException, OrdagoException;
 	  
 	  protected boolean matchCommandName(String name){
 		    return getShortcut().equalsIgnoreCase(name) || 

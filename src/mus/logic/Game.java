@@ -23,7 +23,7 @@ public class Game {
     private int pos_mano;
     private Ronda[] rondas;
 
-    public Game() {
+    public Game() throws Exception{
     	scanner = new Scanner(System.in);
         equipo1 = new Equipo("equipo 1 (J-L)");
         equipo2 = new Equipo("equipo 2 (N-S)");
@@ -35,7 +35,7 @@ public class Game {
         pos_mano = 0;
     }
     
-    private void initBaraja() {
+    private void initBaraja() throws Exception{
     	baraja = new Baraja();
     }
     
@@ -88,7 +88,7 @@ public class Game {
     
     
     //Métodos para repartir
-    public void repartir() {
+    public void repartir() throws Exception{
     	baraja.barajar();
     	for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
     		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
@@ -103,17 +103,17 @@ public class Game {
 			tirarseTodas(getJugadorAt(j));
     }
     
-    public void repartirCarta(Jugador jugador) {
+    public void repartirCarta(Jugador jugador) throws Exception {
     	Carta carta = baraja.repartirCarta();
     	jugador.recibirCarta(carta);
     }
     
     //Métodos para la fase de Mus
-	public boolean quiereMus(Jugador jugador) throws CommandExecuteException, OrdagoException{
+	public boolean quiereMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
 		return jugador.quiereMus();
 	}
 	
-	public void darseMus(Jugador jugador) throws CommandExecuteException, OrdagoException {
+	public void darseMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException {
 		jugador.darseMus();
 	}
 	
@@ -126,7 +126,7 @@ public class Game {
     	jugador.tirarseTodas();
     }
 	
-    public void tirarCarta(Carta carta, Jugador jugador) throws CommandExecuteException{
+    public void tirarCarta(Carta carta, Jugador jugador) throws Exception, CommandExecuteException{
     	jugador.tirarCarta(carta);
     	anyadirMonton(carta);
     }
@@ -135,7 +135,7 @@ public class Game {
     	baraja.anyadirMonton(carta);
     }
     
-	public void sumarPuntos() {
+	public void sumarPuntos() throws Exception{
 		for (Ronda ronda : rondas) {			
         	ronda.sumarPuntos();
         	mostrarMarcador();
@@ -144,7 +144,7 @@ public class Game {
 		}
 	}
 	
-	public void jugar() {
+	public void jugar() throws Exception{
         while (!hayGanador()) {
         	System.out.println("///////////////////////////////////////////");
         	cambiarMano();
@@ -185,7 +185,7 @@ public class Game {
 		}
 	}	
 	
-	public Command prompt(String msg, List<Command> availableCommands) {
+	public Command prompt(String msg, List<Command> availableCommands) throws Exception {
 		try {
 			System.out.println(msg);
 			String line = scanner.nextLine();
