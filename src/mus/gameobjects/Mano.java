@@ -26,9 +26,10 @@ public class Mano {
 		Arrays.fill(num_pares, 0);
 	}
 	
-	public Mano(int[] indices, List<Integer> cartas) {
-		for(int i = 0; i < Mano.MAX_CARTAS_MANO; i++)
-			mano.add(new Carta(cartas.get(indices[i])));
+	public Mano(Mano mano) {
+		this();
+		for(Carta c : mano.mano)
+			this.add(c);
 	}
 	
 	public int getNumCartas() {

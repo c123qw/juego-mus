@@ -71,7 +71,15 @@ public class Jugador {
 	
 	public void darseMus() throws CommandExecuteException, OrdagoException{
 		Command c = game.prompt(String.format(Messages.THROWS_CARDS, nombre), Mus.tirarCartas);
-		c.execute(game, null, this);
+		Mano aux = new Mano(mano);
+		try {
+			c.execute(game, null, this);
+		} catch(CommandExecuteException cee) {
+			mano = aux;
+			System.out.println(cee.getMessage());
+			darseMus();
+		}
+		
 	}
 	
 	public String toString() {

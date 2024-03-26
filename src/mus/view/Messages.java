@@ -6,6 +6,12 @@ public class Messages {
 	
 	public static final String START_ROUND = "\n###############    COMIENZA LA RONDA DE %s    ###############";
 	
+	public static final String MUS = "%s quieres darte mus? ([M]us/[C]ortar)";
+	
+	public static final String THROWS_CARDS = "%s, ¿que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4 O))";
+	
+	public static final String INVALID_CARD = "No tienes la carta %s";
+	
 	public static final String ENVITE_INICIAL = "%s que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago";
 	
 	public static final String RESPUESTA_ENVITE = "%s que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago";
@@ -27,10 +33,4 @@ public class Messages {
 	public static final String EXPECTING_NUMBER = "El comando %s espera un valor numérico como parámetro. ERROR: %s";
 	
 	public static final String MAX_4_CARTAS = "Como máximo se pueden tirar 4 cartas. ERROR: %s";
-	
-	public static final String MUS = "%s 1uieres darte mus? ([M]us/[C]ortar)";
-	
-	public static final String THROWS_CARDS = "%s, ¿que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4 O))";
-	
-	public static final String INVALID_CARD = "No tienes la carta %s";
 }
