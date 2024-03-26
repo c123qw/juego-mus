@@ -5,6 +5,7 @@ import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
 import mus.logic.Game;
 import mus.logic.Mus;
+import mus.logic.RondaDeJuego;
 import mus.view.Messages;
 
 public class Jugador {
@@ -84,6 +85,16 @@ public class Jugador {
 			darseMus();
 		}
 		
+	}
+	
+	public boolean enviteInicial(RondaDeJuego ronda) throws Exception, CommandExecuteException, OrdagoException {
+		Command c = game.prompt(String.format(Messages.ENVITE_INICIAL, nombre), RondaDeJuego.commandsEnviteInicial);
+		return c.execute(game, ronda, this);
+	}
+	
+	public boolean respuestaEnvite(RondaDeJuego ronda) throws Exception, CommandExecuteException, OrdagoException {
+		Command c = game.prompt(String.format(Messages.RESPUESTA_ENVITE,  nombre), RondaDeJuego.commandsRespuestaEnvite);
+		return c.execute(game, ronda, this);
 	}
 	
 	public String toString() {

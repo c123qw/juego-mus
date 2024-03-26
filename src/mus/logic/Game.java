@@ -10,6 +10,7 @@ import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
 import mus.exceptions.OrdagoException;
 import mus.gameobjects.*;
+import mus.view.Messages;
 
 public class Game {
 	public static final int PUNTUACION_VICTORIA = 40;
@@ -129,6 +130,14 @@ public class Game {
     public void tirarCarta(Carta carta, Jugador jugador) throws Exception, CommandExecuteException{
     	jugador.tirarCarta(carta);
     	anyadirMonton(carta);
+    }
+    
+    public boolean enviteInicial(RondaDeJuego ronda, Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
+    	return jugador.enviteInicial(ronda);
+    }
+    
+    public boolean respuestaEnvite(RondaDeJuego ronda, Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
+    	return jugador.respuestaEnvite(ronda);
     }
 	
     public void anyadirMonton(Carta carta) {
