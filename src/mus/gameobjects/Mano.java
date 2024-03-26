@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.List;
 
 import mus.exceptions.CommandExecuteException;
 import mus.view.Messages;
@@ -34,6 +33,10 @@ public class Mano {
 	
 	public int getNumCartas() {
 		return mano.size();
+	}
+	
+	public ArrayList<Carta> getCartas(){
+		return mano;
 	}
 	
 	public boolean tienePares() {
@@ -68,20 +71,7 @@ public class Mano {
 			        break;
 			    }
 			}
-			/*boolean salir = false;
-			int i = 0;
-			while ((i < mano.size()) && (!salir)) {
-			    Carta c = mano.get(i);
-			    if (carta.equals(c)) {
-			        actualizarPares(carta);
-			        salir = true;
-			    }
-			    i++;
-			}
-			*/
-
 			mano.add(carta);
-			
 			if(mano.size() == MAX_CARTAS_MANO)
 				ordenarMano();
 		}

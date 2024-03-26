@@ -1,6 +1,5 @@
 package mus.command;
 
-import java.util.List;
 import java.util.ArrayList;
 
 import mus.exceptions.CommandExecuteException;
@@ -13,7 +12,7 @@ import mus.view.Messages;
 
 public class TirarCartasCommand extends Command{
 	private int numCartas;
-	private List<Carta> cartas;
+	private ArrayList<Carta> cartas;
 	
 	@Override
 	protected String getName() {
@@ -48,11 +47,9 @@ public class TirarCartasCommand extends Command{
 
 	@Override
 	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador) throws CommandExecuteException{
-		if(numCartas == 4)		game.tirarseCartas(jugador);
-		else {
-			for (Carta c : cartas)
-				game.tirarCarta(c, jugador);
-		}
+		if(numCartas == 4)		game.tirarseTodas(jugador);
+		for (Carta c : cartas)
+			game.tirarCarta(c, jugador);
 		return true;
 	}
 

@@ -98,9 +98,9 @@ public class Game {
     	}
     }
     
-    public void tirarseCartas() {
+    public void tirarseCartas() throws CommandExecuteException{
 		for (int j = 0; j < Game.NUM_JUGADORES; j++)
-			tirarseCartas(getJugadorAt(j));
+			tirarseTodas(getJugadorAt(j));
     }
     
     public void repartirCarta(Jugador jugador) {
@@ -122,15 +122,19 @@ public class Game {
     	return jugador.getNumCartas();
     }
     
-    public void tirarseCartas(Jugador jugador) {
-    	jugador.tirarseCartas();
+    public void tirarseTodas(Jugador jugador) throws CommandExecuteException {
+    	jugador.tirarseTodas();
     }
 	
     public void tirarCarta(Carta carta, Jugador jugador) throws CommandExecuteException{
     	jugador.tirarCarta(carta);
-    	baraja.anyadirMonton(carta);
+    	anyadirMonton(carta);
     }
 	
+    public void anyadirMonton(Carta carta) {
+    	baraja.anyadirMonton(carta);
+    }
+    
 	public void sumarPuntos() {
 		for (Ronda ronda : rondas) {			
         	ronda.sumarPuntos();
@@ -164,7 +168,9 @@ public class Game {
             }
             if(!hayGanador())
             	sumarPuntos();
+            try {
             	tirarseCartas();
+            } catch(CommandExecuteException e) {}
             
         }
     }

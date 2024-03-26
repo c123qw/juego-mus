@@ -64,4 +64,17 @@ public class Baraja {
 			return repartirCarta();
 		}
 	}
+	
+	public String toString() {
+		StringBuilder bar = new StringBuilder();
+		bar.append("MONTON: ");
+		for(Carta c : monton)
+			bar.append(c).append("-");
+		
+		bar.append("\nBARAJA: ");
+		for(Carta c : baraja)
+			bar.append(c).append("-");
+		
+		return bar.toString() + "\n";
+	}
 }

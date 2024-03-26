@@ -52,7 +52,9 @@ public class Jugador {
 		mano.remove(carta);
 	}
 	
-	public void tirarseCartas() {
+	public void tirarseTodas() throws CommandExecuteException{
+		for(Carta c : mano.getCartas())
+			game.anyadirMonton(c);
 		mano = new Mano();
 	}
 

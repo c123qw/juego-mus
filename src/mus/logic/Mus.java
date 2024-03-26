@@ -28,6 +28,7 @@ public class Mus extends Ronda {
 			tirarCartas();
 			repartirTrasMus();
 			System.out.println(game);
+			System.out.println(game.getBaraja());
 		}
 	}
 	
