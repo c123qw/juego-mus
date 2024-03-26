@@ -10,7 +10,6 @@ import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
 import mus.exceptions.OrdagoException;
 import mus.gameobjects.*;
-import mus.view.Messages;
 
 public class Game {
 	public static final int PUNTUACION_VICTORIA = 40;
@@ -90,6 +89,8 @@ public class Game {
     
     //Métodos para repartir
     public void repartir() throws Exception{
+    	cambiarMano();
+    	initBaraja();
     	baraja.barajar();
     	for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
     		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
@@ -155,10 +156,8 @@ public class Game {
 	
 	public void jugar() throws Exception{
         while (!hayGanador()) {
+        	repartir();
         	System.out.println("///////////////////////////////////////////");
-        	cambiarMano();
-        	initBaraja();
-            repartir();
             System.out.println(this);
             
             rondas = new Ronda[] {new Mus(this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};

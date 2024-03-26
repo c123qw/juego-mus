@@ -83,10 +83,7 @@ public abstract class RondaDeJuego extends Ronda{
 			}
 			addPuntosEnPaso(mejor_equipo);
 		}
-		
-		else{
-			sumarPunto();
-		}
+		else			sumarPunto();
 	}
 	
 	private boolean enviteInicial() throws Exception, CommandExecuteException, OrdagoException {
@@ -121,7 +118,7 @@ public abstract class RondaDeJuego extends Ronda{
 		return true;
 	}
 	
-	public boolean ver() {
+	public boolean ver(Jugador jugador) throws OrdagoException{
 		igualadas = true;
 		robada = false;
 		apuestaAnterior = apuestaActual;
@@ -139,14 +136,12 @@ public abstract class RondaDeJuego extends Ronda{
 	
 	public boolean ordago(Jugador jugador) throws OrdagoException{
 		if(hayOrdago) {
-			
+			ver(jugador);
 			throw new OrdagoException(String.format(Messages.TIRA_ORDAGO, jugador.getNombre(), nombre));
 		}
-		else {
-			hayOrdago = true;
-			if(!hayEnvite)	envidar(jugador, 40);
-			else			subir(jugador, 40);
-		}
+		hayOrdago = true;
+		if(!hayEnvite)	envidar(jugador, 40);
+		else			subir(jugador, 40);
 		return true;
 	}
 	
