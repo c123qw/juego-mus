@@ -2,6 +2,7 @@ package mus.logic;
 
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
+import mus.gameobjects.PuntuadorMano;
 
 public class Pares extends RondaCondicionada {
 	public Pares(Game game){
@@ -15,7 +16,7 @@ public class Pares extends RondaCondicionada {
 	protected boolean greaterThan(Mano m1, Mano m2) throws Exception {
 		if(m2 == null)
 			return true;
-		return m1.puntuarPares() > m2.puntuarPares(); 
+		return (new PuntuadorMano(m1)).puntuarPares() > (new PuntuadorMano(m2)).puntuarPares(); 
 	}
 	
 	protected void sumarPunto() {}
@@ -23,7 +24,7 @@ public class Pares extends RondaCondicionada {
 	protected void jugarPunto() {}
 	
 	protected  int puntosMano(Jugador jugador) {
-		return jugador.getMano().puntosPares();
+		return (new PuntuadorMano(jugador.getMano())).puntosPares();
 	}
 
 	@Override

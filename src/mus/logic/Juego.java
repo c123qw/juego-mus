@@ -4,6 +4,7 @@ import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
+import mus.gameobjects.PuntuadorMano;
 
 public class Juego extends RondaCondicionada {
 	private Punto punto;
@@ -21,7 +22,7 @@ public class Juego extends RondaCondicionada {
 	protected boolean greaterThan(Mano m1, Mano m2) {
 		if(m2 == null)
 			return true;
-		return m1.puntuarJuego() > m2.puntuarJuego();
+		return (new PuntuadorMano(m1)).puntuarJuego() > (new PuntuadorMano(m2)).puntuarJuego();
 	}
 	
 	protected void sumarPunto() throws Exception{
@@ -34,7 +35,7 @@ public class Juego extends RondaCondicionada {
 	
 	protected  int puntosMano(Jugador jugador) {
 		if(jugador.tieneJuego())
-			return jugador.getMano().puntosJuego();
+			return (new PuntuadorMano(jugador.getMano())).puntosJuego();
 		return 0;
 	}
 

@@ -61,7 +61,7 @@ public class Jugador {
 	}
 
 	public boolean tienePares(){
-        	return mano.tienePares();
+		return mano.tienePares();
    	}
 	
 	public boolean tieneJuego(){

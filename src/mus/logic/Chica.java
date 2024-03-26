@@ -2,6 +2,7 @@ package mus.logic;
 
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
+import mus.gameobjects.PuntuadorMano;
 
 public class Chica extends RondaNoCondicionada{
 	public Chica(Game game){
@@ -11,7 +12,7 @@ public class Chica extends RondaNoCondicionada{
 	protected boolean greaterThan(Mano m1, Mano m2) {
 		if(m2 == null)
 			return true;
-		return m1.puntuarChica() > m2.puntuarChica(); 
+		return (new PuntuadorMano(m1)).puntuarChica() > (new PuntuadorMano(m2)).puntuarChica(); 
 	}
 
 	@Override
