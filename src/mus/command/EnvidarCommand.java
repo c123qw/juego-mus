@@ -1,12 +1,13 @@
 package mus.command;
 
-import mus.exceptions.OrdagoException;
+import mus.exceptions.CommandParseException;
 import mus.gameobjects.Jugador;
 import mus.logic.Game;
 import mus.logic.RondaDeJuego;
+import mus.view.Messages;
 
 public class EnvidarCommand extends Command{
-	private static int enviteInicial = 2;
+	private static final int ENVITE_POR_DEFECTO= 2;
 	public int envite;
 	
 	public EnvidarCommand() {}
@@ -26,23 +27,23 @@ public class EnvidarCommand extends Command{
 	}
 
 	@Override
-	public Command parse(String[] commandWords) {
+	public Command parse(String[] commandWords) throws CommandParseException{
 		try {
 		    if(matchCommandName(commandWords[0])){
-		    	if(commandWords.length == 1)
-		    		envite = enviteInicial;
-		    	else
-		    		envite = Integer.parseInt(commandWords[1]);
-		    	return new EnvidarCommand(envite);
+		    	if(commandWords.length == 1)		envite = ENVITE_POR_DEFECTO;
+		    	else if(commandWords.length == 2)	envite = Integer.parseInt(commandWords[1]);
+		    	else		throw new CommandParseException(String.format(Messages.JUST_ONE_PARAM, getName(), commandWords[2]));
+		    	
+		    	return this;
 		    }
 		    return null;
 		} catch (NumberFormatException e) {
-		    return null;
+			throw new CommandParseException(String.format(Messages.EXPECTING_NUMBER, getName(), commandWords[1]));
 		}
 	}
 
 	@Override
-	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador) throws OrdagoException{
+	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
 		return ronda.envidar(jugador, envite);
 	}
 }

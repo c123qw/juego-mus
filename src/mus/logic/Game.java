@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 import mus.command.Command;
 import mus.command.CommandGenerator;
+import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
 import mus.exceptions.OrdagoException;
 import mus.gameobjects.*;
@@ -21,7 +22,6 @@ public class Game {
     ArrayList <Jugador> jugadores = new ArrayList<>();
     private int pos_mano;
     private Ronda[] rondas;
-    //private List<Mano> manosPosibles;
 
     public Game() {
     	scanner = new Scanner(System.in);
@@ -33,8 +33,6 @@ public class Game {
         jugadores.add(new Jugador(this, equipo2, "Serebro"));   
         baraja = new Baraja();
         pos_mano = 0;
-        jugar();
-        //manosPosibles = manosPosibles();
     }
     
     private void initBaraja() {
@@ -111,11 +109,11 @@ public class Game {
     }
     
     //Métodos para la fase de Mus
-	public boolean quiereMus(Jugador jugador) throws OrdagoException{
+	public boolean quiereMus(Jugador jugador) throws CommandExecuteException, OrdagoException{
 		return jugador.quiereMus();
 	}
 	
-	public void darseMus(Jugador jugador) throws OrdagoException {
+	public void darseMus(Jugador jugador) throws CommandExecuteException, OrdagoException {
 		jugador.darseMus();
 	}
 	
@@ -128,7 +126,7 @@ public class Game {
     	jugador.tirarseCartas();
     }
 	
-    public void tirarCarta(Carta carta, Jugador jugador) {
+    public void tirarCarta(Carta carta, Jugador jugador) throws CommandExecuteException{
     	jugador.tirarCarta(carta);
     	baraja.anyadirMonton(carta);
     }
@@ -160,6 +158,8 @@ public class Game {
             	} catch(OrdagoException e) {
             		ronda.sumarPuntos();
             		break;
+            	}catch(CommandExecuteException e) {
+            		
             	}
             }
             if(!hayGanador())
@@ -188,7 +188,7 @@ public class Game {
 			CommandGenerator cg = new CommandGenerator(availableCommands);
 			return cg.parse(words);
 		} catch(CommandParseException e) {
-			System.out.println("No se ha podido parsear el comando. Introduce un comando válido");
+			System.out.println(e.getMessage());
 			return prompt(msg, availableCommands);
 		}
 	}
@@ -204,40 +204,4 @@ public class Game {
 				
 		return game.toString();
 	}
-	
-	/*private List<Mano> manosPosibles(){
-		List<Integer> b = initBar();
-		List<Mano> allManos = new ArrayList<Mano>();
-		int[] indices = new int[Mano.MAX_CARTAS_MANO];
-		Arrays.fill(indices, 0);
-		
-		int m = b.size();
-		int n = Mano.MAX_CARTAS_MANO;
-		
-		while(true) {
-			boolean salio = false;
-			int saleEn = n - 1;
-			for(int i = n - 1; i >= 0; i--) {
-				saleEn = i;
-				if(indices[i] != m - 1) {
-					salio = true; 
-					break;
-				}
-			}
-			allManos.add(new Mano(indices, b));
-			if(!salio)  return allManos;
-			for(int i = saleEn; i < Mano.MAX_CARTAS_MANO; i++)
-				indices[i] = indices[i] + 1;
-		}
-	}
-	
-	private List<Integer> initBar(){
-		List<Integer> b = new ArrayList<>();
-		for(int i = 1; i <= 12; i++) {
-			if(i != 2 && i != 3 && i != 8 && i != 9)
-				b.add(i);
-		}
-		return b;
-	}
-	*/
 }

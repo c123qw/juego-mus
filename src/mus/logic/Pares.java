@@ -9,14 +9,7 @@ public class Pares extends RondaCondicionada {
 	}
 
 	protected boolean tieneRonda(Jugador jugador) {
-		if(game.tienePares(jugador)) {
-			System.out.println(String.format("El jugador %s tiene pares", jugador));
-			return true;
-		}
-		System.out.println(String.format("El jugador %s NO tiene pares", jugador));
-		return false;
-		
-		//return game.tienePares(jugador);
+		return game.tienePares(jugador);
 	}
 	
 	protected boolean greaterThan(Mano m1, Mano m2) {

@@ -4,13 +4,33 @@ import mus.view.Messages;
 
 public class Messages {
 	
-	public static final String PROMPT = "Command > ";
+	public static final String START_ROUND = "\n###############    COMIENZA LA RONDA DE %s    ###############";
 	
-	public static final String UNKNOWN_COMMAND = "Unknown command";
-
-	public static final String DEBUG = "%n[DEBUG] Executing: %s%n";
+	public static final String ENVITE_INICIAL = "%s que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago";
 	
-	public static final String debug(String message) {
-		return Messages.DEBUG.formatted(message);
-	}
+	public static final String RESPUESTA_ENVITE = "%s que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago";
+	
+	public static final String TIRA_ORDAGO = "%s se tira ordago en %s";
+	
+	public static final String TIENE_RONDA = "%s %s tiene %s";
+	
+	public static final String HAY_MUS = "######   HAY MUS   ######";
+	
+	public static final String UNKNOWN_COMMAND = "Comando desconocido. Introduce un comando válido";
+	
+	public static final String MISSING_PARAM = "El comando %s espera un parámetro.";
+	
+	public static final String NO_PARAMS = "El comando %s no espera ningún parametro. ERROR: %s";
+	
+	public static final String JUST_ONE_PARAM = "El comando %s espera un solo parametro. ERROR: %s";
+	
+	public static final String EXPECTING_NUMBER = "El comando %s espera un valor numérico como parámetro. ERROR: %s";
+	
+	public static final String MAX_4_CARTAS = "Como máximo se pueden tirar 4 cartas. ERROR: %s";
+	
+	public static final String MUS = "%s 1uieres darte mus? ([M]us/[C]ortar)";
+	
+	public static final String THROWS_CARDS = "%s, ¿que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4 O))";
+	
+	public static final String INVALID_CARD = "No tienes la carta %s";
 }

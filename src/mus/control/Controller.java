@@ -18,13 +18,10 @@ public class Controller {
 		printer = new BoardPrinter(game);
 	}
 	
-	private String[] prompt() {
-		System.out.print(Messages.PROMPT);
+	private String[] prompt(String msg) {
+		System.out.print(msg);
 		String line = scanner.nextLine();
 		String[] words = line.toLowerCase().trim().split("\\s+");
-
-		System.out.println(Messages.debug(line));
-
 		return words;
 	}
 	

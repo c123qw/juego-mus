@@ -67,4 +67,8 @@ public class Carta {
 	public boolean equals(Carta c) {
 		return escalaValor == c.escalaValor;
 	}
+	
+	public boolean equalsCarta(Carta c) {
+		return numero == c.numero && palo.equalsIgnoreCase(c.palo);
+	}
 }

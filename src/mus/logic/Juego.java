@@ -1,5 +1,6 @@
 package mus.logic;
 
+import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
@@ -14,12 +15,7 @@ public class Juego extends RondaCondicionada {
 	}
 	
 	protected boolean tieneRonda(Jugador jugador) {
-		if(game.tieneJuego(jugador)) {
-			System.out.println(String.format("El jugador %s tiene juego", jugador));
-			return true;
-		}
-		System.out.println(String.format("El jugador %s NO tiene juego", jugador));
-		return false;
+		return game.tieneJuego(jugador);
 	}
 	
 	protected boolean greaterThan(Mano m1, Mano m2) {
@@ -32,7 +28,7 @@ public class Juego extends RondaCondicionada {
 		punto.sumarPuntos();
 	}
 	
-	protected void jugarPunto() throws OrdagoException{
+	protected void jugarPunto() throws CommandExecuteException, OrdagoException{
 		punto.jugar();
 	}
 	

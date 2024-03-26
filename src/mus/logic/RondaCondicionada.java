@@ -2,6 +2,7 @@ package mus.logic;
 
 import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
+import mus.view.Messages;
 
 public abstract class RondaCondicionada extends RondaDeJuego {
 	public RondaCondicionada(Game game, String nombre){
@@ -14,9 +15,7 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			boolean tieneRonda = tieneRonda(jugador);
-			
-			System.out.println(jugador.getNombre() + (tieneRonda ? " " : "no ") + "tiene " + nombre);
-			
+			System.out.println(String.format(Messages.TIENE_RONDA, jugador.getNombre(), (tieneRonda ? " " : "no "), nombre));
 			if(i % 2 == 0) equipo1 = tieneRonda | equipo1;
 			else equipo2 = tieneRonda | equipo2;
 		}

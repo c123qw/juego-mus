@@ -1,8 +1,10 @@
 package mus.command;
 
+import mus.exceptions.CommandParseException;
 import mus.gameobjects.Jugador;
 import mus.logic.Game;
 import mus.logic.RondaDeJuego;
+import mus.view.Messages;
 
 public class SubirCommand extends Command{
 	private int subida;
@@ -18,15 +20,18 @@ public class SubirCommand extends Command{
 	}
 
 	@Override
-	public Command parse(String[] commandWords) {
+	public Command parse(String[] commandWords) throws CommandParseException {
 		try {
 		    if(matchCommandName(commandWords[0])){
-		    	subida = Integer.parseInt(commandWords[1]);
+		    	if(commandWords.length == 1) 		throw new CommandParseException(String.format(Messages.MISSING_PARAM, getName()));
+		    	else if (commandWords.length == 2)	subida = Integer.parseInt(commandWords[1]);
+		    	else								throw new CommandParseException(String.format(Messages.JUST_ONE_PARAM, getName(), commandWords[2]));
+		    	
 		    	return this;
 		    }
 		    return null;
 		} catch (NumberFormatException e) {
-		    return null;
+			throw new CommandParseException(String.format(Messages.EXPECTING_NUMBER, getName(), commandWords[1]));
 		}
 	}
 

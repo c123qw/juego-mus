@@ -9,10 +9,12 @@ import mus.command.OrdagoCommand;
 import mus.command.PasarCommand;
 import mus.command.SubirCommand;
 import mus.command.VerCommand;
+import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
 import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
+import mus.view.Messages;
 
 public abstract class RondaDeJuego extends Ronda{
 	public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
@@ -41,8 +43,8 @@ public abstract class RondaDeJuego extends Ronda{
 		hayOrdago = false;
 	}
 	
-	public void jugar() throws OrdagoException {
-		System.out.println("\n###############    COMIENZA LA RONDA DE " + nombre + "    ###############");
+	public void jugar() throws CommandExecuteException, OrdagoException {
+		System.out.println(String.format(Messages.START_ROUND, nombre));
 		if(seJuega()) {
 			if (enviteInicial()) {
 				respuestaEnvite();
@@ -87,11 +89,11 @@ public abstract class RondaDeJuego extends Ronda{
 		}
 	}
 	
-	private boolean enviteInicial() throws OrdagoException {
+	private boolean enviteInicial() throws CommandExecuteException, OrdagoException {
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
-				Command c = game.prompt(jugador.getNombre() + " que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago", RondaDeJuego.commandsEnviteInicial);
+				Command c = game.prompt(String.format(Messages.ENVITE_INICIAL,  jugador.getNombre()), RondaDeJuego.commandsEnviteInicial);
 				if(c.execute(game, this, jugador))
 					return true;
 			}
@@ -99,13 +101,13 @@ public abstract class RondaDeJuego extends Ronda{
 		return false;
 	}
 	
-	private void respuestaEnvite() throws OrdagoException{
+	private void respuestaEnvite() throws CommandExecuteException, OrdagoException {
 		while(!igualadas && !robada) {
 			robada = true;
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 				Jugador jugador = getJugadorAt(i);
 				if(tieneRonda(jugador) && !game.sonPareja(jugador, jugadorApuesta)) {
-					Command c = game.prompt(jugador.getNombre() + " que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago", RondaDeJuego.commandsRespuestaEnvite);
+					Command c = game.prompt(String.format(Messages.RESPUESTA_ENVITE,  jugador.getNombre()), RondaDeJuego.commandsRespuestaEnvite);
 					if(c.execute(game, this, jugador))
 						break;
 				}
@@ -138,7 +140,7 @@ public abstract class RondaDeJuego extends Ronda{
 	}
 	
 	public boolean ordago(Jugador jugador) throws OrdagoException{
-		if(hayOrdago)		throw new OrdagoException(String.format("%s se tira ordago en ", jugador.getNombre(), nombre));
+		if(hayOrdago)		throw new OrdagoException(String.format(Messages.TIRA_ORDAGO, jugador.getNombre(), nombre));
 		else {
 			hayOrdago = true;
 			if(!hayEnvite)	envidar(jugador, 40);
@@ -164,7 +166,7 @@ public abstract class RondaDeJuego extends Ronda{
 	
 	protected abstract void sumarPunto();
 	
-	protected abstract void jugarPunto() throws OrdagoException;
+	protected abstract void jugarPunto() throws CommandExecuteException, OrdagoException;
 	
 	protected abstract boolean greaterThan(Mano m1, Mano m2);
 	

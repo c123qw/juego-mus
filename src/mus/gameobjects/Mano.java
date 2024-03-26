@@ -6,6 +6,9 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+import mus.exceptions.CommandExecuteException;
+import mus.view.Messages;
+
 public class Mano {
 	public static final int MAX_CARTAS_MANO = 4;
 	private static final int MAX_PUNTUACION = 330;
@@ -40,25 +43,31 @@ public class Mano {
 		return suma >= 31;
 	}
 	
-	public void remove(Carta carta) {
+	public void remove(Carta carta) throws CommandExecuteException{
 		if(mano.size() > 0) {
 			for (Carta c : mano) {
-				if(c.equals(carta)) {
+				if(c.equalsCarta(carta)) {
 					mano.remove(c);
 					suma -= carta.getValor();
 					actualizarParesTirarCarta(carta);
 					return;
 				}
 			}
-			System.out.println("No tienes la carta" + carta);
+			throw new CommandExecuteException(String.format(Messages.INVALID_CARD, carta));
 		}
-		else		System.out.println("Al jugador no le quedan cartas");
 	}
 	
 	public void add(Carta carta) {
 		if (mano.size() < MAX_CARTAS_MANO) {
 			suma += carta.getValor();
-			boolean salir = false;
+			for(int i = 0; i < mano.size(); i++) {
+				Carta c = mano.get(i);
+			    if (carta.equals(c)) {
+			        actualizarPares(carta);
+			        break;
+			    }
+			}
+			/*boolean salir = false;
 			int i = 0;
 			while ((i < mano.size()) && (!salir)) {
 			    Carta c = mano.get(i);
@@ -68,13 +77,13 @@ public class Mano {
 			    }
 			    i++;
 			}
+			*/
 
 			mano.add(carta);
+			
 			if(mano.size() == MAX_CARTAS_MANO)
 				ordenarMano();
 		}
-		else
-			System.out.println("El jugador ya tiene 4 cartas");
 	}
 	
 	private void actualizarParesTirarCarta(Carta carta) {
@@ -183,7 +192,6 @@ public class Mano {
 		if(tipo_pares == 1)		return num_pares[0];
 		if(tipo_pares == 2)		return 8 + num_pares[0];
 		if(tipo_pares == 3)		return 16 + puntuarTercerDigito(num_pares[0]-1) + num_pares[1];
-		System.out.println("algo ha ido mal puntuando pares");
 		return -1;
 	}
 

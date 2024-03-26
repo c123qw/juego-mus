@@ -1,6 +1,10 @@
 package mus.exceptions;
 
 public class OrdagoException extends Exception {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	public OrdagoException() {
 		super(); 
 	}
