@@ -68,22 +68,19 @@ public abstract class RondaDeJuego extends Ronda{
 				}
 			}
 			addPuntosEnvite(mejor_equipo);
-			addPuntosEnPaso(mejor_equipo);//sobreescribir para pares y juego
+			addPuntosEnPaso(mejor_equipo);
 		}
 		else if (seSuman) {
-			boolean encontrado = false;
-			int i = 0;
-			while ((i < Game.NUM_JUGADORES) && (!encontrado)) {
+			for(int i = 0; i < Game.NUM_JUGADORES; i++) {
 				Jugador jugador = getJugadorAt(i);
 				if(tieneParaSumar(jugador)) {
 					mejor_equipo = jugador.getEquipo();
-					encontrado= true;
+					break;
 				}
-				i++;
 			}
 			addPuntosEnPaso(mejor_equipo);
 		}
-		else			sumarPunto();
+		else	sumarPunto();
 	}
 	
 	private boolean enviteInicial() throws Exception, CommandExecuteException, OrdagoException {
