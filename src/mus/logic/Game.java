@@ -61,6 +61,7 @@ public class Game implements GameRondas, GameUser{
 	public boolean mus() {
 		return true;
 	}
+	
 	public boolean cortar() {
 		return false;
 	}

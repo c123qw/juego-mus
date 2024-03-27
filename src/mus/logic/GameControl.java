@@ -3,13 +3,12 @@ package mus.logic;
 import java.util.ArrayList;
 
 import mus.exceptions.OrdagoException;
-import mus.exceptions.OtraException;
 import mus.exceptions.TirarCartaException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
 
 public interface GameControl {
-	public void jugar() throws OtraException;
+	public void jugar();
 	
 	public boolean mus();
 	public boolean cortar();
