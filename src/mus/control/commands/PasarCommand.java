@@ -1,0 +1,23 @@
+package mus.control.commands;
+
+import mus.gameobjects.Jugador;
+import mus.logic.Game;
+import mus.logic.RondaDeJuego;
+
+public class PasarCommand extends NoParamsCommand{		
+	@Override
+	protected String getName() {
+		return "Pasar";
+	}
+	
+	@Override
+	public String getShortcut() {		
+		return "P";
+	}
+
+	@Override
+	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
+		return false;	//Devuelve false porque no hace envite inicial ni responde al envite inicial
+	}
+
+}
