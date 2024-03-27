@@ -51,7 +51,7 @@ public abstract class RondaDeJuego extends Ronda{
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
-				if(game.pedirComando(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial))
+				if(enviteInicial(jugador))
 					return true;
 			}
 		}
@@ -64,11 +64,19 @@ public abstract class RondaDeJuego extends Ronda{
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 				Jugador jugador = getJugadorAt(i);
 				if(tieneRonda(jugador) && !game.sonPareja(jugador, jugadorApuesta)) {
-					if(game.pedirComando(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite))
+					if(respuestaEnvite(jugador))
 						break;
 				}
 			}
 		}
+	}
+	
+	private boolean enviteInicial(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
+		return game.pedirComando(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial);
+	}
+	
+	private boolean respuestaEnvite(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException {
+		return game.pedirComando(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
 	}
 	
 	public boolean envidar(Jugador jugador, int envite) {

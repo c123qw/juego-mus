@@ -11,7 +11,7 @@ import mus.exceptions.CommandParseException;
 import mus.exceptions.OrdagoException;
 import mus.logic.gameobjects.*;
 
-public class Game {
+public class Game implements GameRondas{
 	public static final int PUNTUACION_VICTORIA = 40;
 	public static final int NUM_JUGADORES = 4;
 	
@@ -110,11 +110,7 @@ public class Game {
     	jugador.recibirCarta(carta);
     }
     
-    //Métodos para la fase de Mus
-	public boolean quiereMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
-		return jugador.quiereMus();
-	}
-	
+    //Métodos para la fase de Mus    
 	public void darseMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException {
 		jugador.darseMus();
 	}
@@ -156,7 +152,7 @@ public class Game {
         	System.out.println("///////////////////////////////////////////");
             System.out.println(this);
             
-            rondas = new Ronda[] {new Mus(this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};
+            rondas = new Ronda[] {new Mus((GameRondas) this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};
             for (Ronda ronda : rondas) {
             	try {
                 	ronda.jugar();

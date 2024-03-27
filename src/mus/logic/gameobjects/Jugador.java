@@ -71,11 +71,6 @@ public class Jugador {
    		return mano.tieneJuego();
    	}
 
-	public boolean quiereMus() throws Exception, CommandExecuteException, OrdagoException{
-		Command c = game.prompt(String.format(Messages.MUS, nombre), Mus.availableCommands);
-		return c.execute(game, null, this);
-	}
-	
 	public void darseMus() throws Exception, CommandExecuteException, OrdagoException{
 		Command c = game.prompt(String.format(Messages.TIRAR_CARTAS, nombre), Mus.tirarCartas);
 		Mano aux = new Mano(mano);
@@ -87,16 +82,6 @@ public class Jugador {
 			darseMus();
 		}
 		
-	}
-	
-	public boolean enviteInicial(RondaDeJuego ronda) throws Exception, CommandExecuteException, OrdagoException {
-		Command c = game.prompt(String.format(Messages.ENVITE_INICIAL, nombre), RondaDeJuego.commandsEnviteInicial);
-		return c.execute(game, ronda, this);
-	}
-	
-	public boolean respuestaEnvite(RondaDeJuego ronda) throws Exception, CommandExecuteException, OrdagoException {
-		Command c = game.prompt(String.format(Messages.RESPUESTA_ENVITE,  nombre), RondaDeJuego.commandsRespuestaEnvite);
-		return c.execute(game, ronda, this);
 	}
 	
 	public boolean pedirComando(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws Exception, CommandExecuteException, OrdagoException {

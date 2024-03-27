@@ -57,7 +57,7 @@ public class Mus extends Ronda {
 	}
 	
 	private boolean quiereMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
-		return game.quiereMus(jugador);
+		return game.pedirComando(null, jugador, Messages.MUS, Mus.availableCommands);
 	}
 	
 	private int getNumCartas(Jugador jugador) {
