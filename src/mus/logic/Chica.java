@@ -1,7 +1,7 @@
 package mus.logic;
 
-import mus.gameobjects.Mano;
-import mus.gameobjects.PuntuadorMano;
+import mus.logic.gameobjects.Mano;
+import mus.logic.gameobjects.PuntuadorMano;
 
 public class Chica extends RondaNoCondicionada{
 	public Chica(Game game){

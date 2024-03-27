@@ -2,8 +2,8 @@ package mus.logic;
 
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
-import mus.gameobjects.Equipo;
-import mus.gameobjects.Jugador;
+import mus.logic.gameobjects.Equipo;
+import mus.logic.gameobjects.Jugador;
 import mus.view.Messages;
 
 public abstract class RondaNoCondicionada extends RondaDeJuego{	

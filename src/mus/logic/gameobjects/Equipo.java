@@ -1,4 +1,4 @@
-package mus.gameobjects;
+package mus.logic.gameobjects;
 
 public class Equipo {
 	private int puntuacion;

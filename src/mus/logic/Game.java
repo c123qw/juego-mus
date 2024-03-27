@@ -9,7 +9,7 @@ import mus.control.commands.CommandGenerator;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
 import mus.exceptions.OrdagoException;
-import mus.gameobjects.*;
+import mus.logic.gameobjects.*;
 
 public class Game {
 	public static final int PUNTUACION_VICTORIA = 40;

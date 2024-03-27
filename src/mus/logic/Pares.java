@@ -1,8 +1,8 @@
 package mus.logic;
 
-import mus.gameobjects.Jugador;
-import mus.gameobjects.Mano;
-import mus.gameobjects.PuntuadorMano;
+import mus.logic.gameobjects.Jugador;
+import mus.logic.gameobjects.Mano;
+import mus.logic.gameobjects.PuntuadorMano;
 
 public class Pares extends RondaCondicionada {
 	public Pares(Game game){

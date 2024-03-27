@@ -1,8 +1,8 @@
 package mus.logic;
 
-import mus.gameobjects.Equipo;
-import mus.gameobjects.Mano;
-import mus.gameobjects.PuntuadorMano;
+import mus.logic.gameobjects.Equipo;
+import mus.logic.gameobjects.Mano;
+import mus.logic.gameobjects.PuntuadorMano;
 
 public class Punto extends RondaNoCondicionada{
 	public static final int MIEDO = 1;

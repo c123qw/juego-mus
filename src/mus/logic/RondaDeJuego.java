@@ -11,9 +11,9 @@ import mus.control.commands.SubirCommand;
 import mus.control.commands.VerCommand;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
-import mus.gameobjects.Equipo;
-import mus.gameobjects.Jugador;
-import mus.gameobjects.Mano;
+import mus.logic.gameobjects.Equipo;
+import mus.logic.gameobjects.Jugador;
+import mus.logic.gameobjects.Mano;
 import mus.view.Messages;
 
 public abstract class RondaDeJuego extends Ronda{

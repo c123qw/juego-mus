@@ -9,8 +9,8 @@ import mus.control.commands.MusCommand;
 import mus.control.commands.TirarCartasCommand;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
-import mus.gameobjects.Jugador;
-import mus.gameobjects.Mano;
+import mus.logic.gameobjects.Jugador;
+import mus.logic.gameobjects.Mano;
 import mus.view.Messages;
 
 public class Mus extends Ronda {

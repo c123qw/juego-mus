@@ -1,6 +1,6 @@
 package mus.control.commands;
 
-import mus.gameobjects.Jugador;
+import mus.logic.gameobjects.Jugador;
 import mus.logic.Game;
 import mus.logic.RondaDeJuego;
 

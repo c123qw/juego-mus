@@ -1,7 +1,7 @@
 package mus.control.commands;
 
 import mus.exceptions.CommandParseException;
-import mus.gameobjects.Jugador;
+import mus.logic.gameobjects.Jugador;
 import mus.logic.Game;
 import mus.logic.RondaDeJuego;
 import mus.view.Messages;

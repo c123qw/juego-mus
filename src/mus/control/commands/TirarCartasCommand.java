@@ -4,8 +4,8 @@ import java.util.ArrayList;
 
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
-import mus.gameobjects.Carta;
-import mus.gameobjects.Jugador;
+import mus.logic.gameobjects.Carta;
+import mus.logic.gameobjects.Jugador;
 import mus.logic.Game;
 import mus.logic.RondaDeJuego;
 import mus.view.Messages;

@@ -1,4 +1,4 @@
-package mus.gameobjects;
+package mus.logic.gameobjects;
 
 import java.util.ArrayList;
 import java.util.Arrays;

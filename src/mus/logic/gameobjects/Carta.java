@@ -1,4 +1,4 @@
-package mus.gameobjects;
+package mus.logic.gameobjects;
 
 import mus.view.Messages;
 

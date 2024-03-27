@@ -2,7 +2,7 @@ package mus.logic;
 
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
-import mus.gameobjects.Jugador;
+import mus.logic.gameobjects.Jugador;
 
 public abstract class Ronda {
 	protected Game game;

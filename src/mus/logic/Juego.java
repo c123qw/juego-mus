@@ -2,9 +2,9 @@ package mus.logic;
 
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
-import mus.gameobjects.Jugador;
-import mus.gameobjects.Mano;
-import mus.gameobjects.PuntuadorMano;
+import mus.logic.gameobjects.Jugador;
+import mus.logic.gameobjects.Mano;
+import mus.logic.gameobjects.PuntuadorMano;
 
 public class Juego extends RondaCondicionada {
 	private Punto punto;
