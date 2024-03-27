@@ -26,9 +26,4 @@ public class Pares extends RondaCondicionada {
 	protected  int puntosMano(Jugador jugador) {
 		return (new PuntuadorMano(jugador.getMano())).puntosPares();
 	}
-
-	@Override
-	protected boolean tieneParaSumar(Jugador jugador) {
-		return jugador.tienePares();
-	}
 }

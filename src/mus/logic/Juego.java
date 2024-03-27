@@ -11,7 +11,6 @@ public class Juego extends RondaCondicionada {
 	
 	public Juego(Game game){
 		super(game, "JUEGO");
-		seJuega = false;
 		punto = new Punto(game);
 	}
 	
@@ -34,13 +33,6 @@ public class Juego extends RondaCondicionada {
 	}
 	
 	protected  int puntosMano(Jugador jugador) {
-		if(jugador.tieneJuego())
-			return (new PuntuadorMano(jugador.getMano())).puntosJuego();
-		return 0;
-	}
-
-	@Override
-	protected boolean tieneParaSumar(Jugador jugador) {
-		return jugador.tieneJuego();
+		return (new PuntuadorMano(jugador.getMano())).puntosJuego();
 	}
 }

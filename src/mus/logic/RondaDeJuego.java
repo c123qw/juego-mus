@@ -25,11 +25,8 @@ public abstract class RondaDeJuego extends Ronda{
 	private int apuestaActual;
 	protected boolean hayEnvite;
 	private boolean igualadas;
-	private boolean robada;
-	protected boolean seJuega;
+	protected boolean robada;
 	private boolean hayOrdago;
-	protected boolean seJuegaPunto;
-	protected boolean seSuman;
 	
 	public RondaDeJuego(Game game, String nombre){
 		super(game, nombre);
@@ -39,51 +36,10 @@ public abstract class RondaDeJuego extends Ronda{
 		hayEnvite = false;
 		igualadas = false;
 		robada = false;
-		seJuega = true;
 		hayOrdago = false;
 	}
 	
-	public void jugar() throws Exception, CommandExecuteException, OrdagoException {
-		System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
-		if(seJuega()) {
-			if (enviteInicial()) {
-				respuestaEnvite();
-				if(robada)
-					addPuntosRobados();
-			}
-		}
-		if(seJuegaPunto)
-			jugarPunto();
-	}
-	
-	public void sumarPuntos()throws Exception {
-		Mano mejor_mano = null;
-		Equipo mejor_equipo = null;
-		if(seJuega) {			
-			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-				Jugador jugador = getJugadorAt(i);
-				if(greaterThan(jugador.getMano(), mejor_mano)) {
-					mejor_mano = jugador.getMano();
-					mejor_equipo = jugador.getEquipo();
-				}
-			}
-			addPuntosEnvite(mejor_equipo);
-			addPuntosEnPaso(mejor_equipo);
-		}
-		else if (seSuman) {
-			for(int i = 0; i < Game.NUM_JUGADORES; i++) {
-				Jugador jugador = getJugadorAt(i);
-				if(tieneParaSumar(jugador)) {
-					mejor_equipo = jugador.getEquipo();
-					break;
-				}
-			}
-			addPuntosEnPaso(mejor_equipo);
-		}
-		else	sumarPunto();
-	}
-	
-	private boolean enviteInicial() throws Exception, CommandExecuteException, OrdagoException {
+	protected boolean enviteInicial() throws Exception, CommandExecuteException, OrdagoException {
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
@@ -94,7 +50,7 @@ public abstract class RondaDeJuego extends Ronda{
 		return false;
 	}
 	
-	private void respuestaEnvite() throws Exception, CommandExecuteException, OrdagoException {
+	protected void respuestaEnvite() throws Exception, CommandExecuteException, OrdagoException {
 		while(!igualadas && !robada) {
 			robada = true;
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
@@ -111,7 +67,7 @@ public abstract class RondaDeJuego extends Ronda{
 		hayEnvite = true;
 		apuestaAnterior = 1;
 		jugadorApuesta = jugador;
-		apuestaActual += envite;
+		apuestaActual = envite;
 		return true;
 	}
 	
@@ -142,7 +98,21 @@ public abstract class RondaDeJuego extends Ronda{
 		return true;
 	}
 	
-	private void addPuntosRobados() {
+	protected void addPuntosJugados() throws Exception{
+		Mano mejor_mano = null;
+		Equipo mejor_equipo = null;
+		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
+			Jugador jugador = getJugadorAt(i);
+			if(greaterThan(jugador.getMano(), mejor_mano)) {
+				mejor_mano = jugador.getMano();
+				mejor_equipo = jugador.getEquipo();
+			}
+		}
+		addPuntosEnvite(mejor_equipo);
+		addPuntosEnPaso(mejor_equipo);
+	}
+
+	protected void addPuntosRobados() {
 		game.addPuntos(jugadorApuesta.getEquipo(), apuestaAnterior);
 	}
 	
@@ -152,15 +122,7 @@ public abstract class RondaDeJuego extends Ronda{
 	
 	protected abstract void addPuntosEnPaso(Equipo equipo);
 	
-	protected abstract boolean seJuega();
-	
 	protected abstract boolean tieneRonda(Jugador jugador);
 	
-	protected abstract void sumarPunto()throws Exception;
-	
-	protected abstract void jugarPunto() throws Exception, CommandExecuteException, OrdagoException;
-	
 	protected abstract boolean greaterThan(Mano m1, Mano m2) throws Exception;
-	
-	protected abstract boolean tieneParaSumar(Jugador jugador);
 }

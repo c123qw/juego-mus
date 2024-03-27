@@ -62,8 +62,12 @@ public class PuntuadorMano {
 	}
 	
 	public int puntosJuego() {
-		if(suma == 31)	return 3;
-		return 2;
+		if(suma == 31)
+			return 3;
+		else if (suma >= 32 && suma <= 40)
+			return 2;
+		
+		return 0;
 	}
 	
 	public int puntosPares() {

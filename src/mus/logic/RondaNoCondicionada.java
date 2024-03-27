@@ -1,5 +1,7 @@
 package mus.logic;
 
+import mus.exceptions.CommandExecuteException;
+import mus.exceptions.OrdagoException;
 import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
 
@@ -8,16 +10,24 @@ public abstract class RondaNoCondicionada extends RondaDeJuego{
 		super(game, nombre);
 	}
 	
-	protected boolean seJuega() {return true;}
+	public void jugar() throws Exception, CommandExecuteException, OrdagoException {
+		if (enviteInicial()) {
+			respuestaEnvite();
+			if(robada)
+				addPuntosRobados();
+		}
+	}
 	
-	protected boolean tieneRonda(Jugador jugador) {return true;}
-	
-	protected void sumarPunto() {}
+	public void sumarPuntos()throws Exception {
+		addPuntosJugados();
+	}
 	
 	protected void addPuntosEnPaso(Equipo equipo) {
 		if(!hayEnvite)
 			game.addPuntos(equipo, 1);
 	}
 	
-	protected  void jugarPunto() {}
+	protected boolean tieneRonda(Jugador jugador) {
+		return true;
+	}
 }
