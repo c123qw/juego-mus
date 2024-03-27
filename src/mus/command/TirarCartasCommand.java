@@ -34,7 +34,7 @@ public class TirarCartasCommand extends Command{
 		    	if(numCartas > 4)	throw new CommandParseException(String.format(Messages.MAX_4_CARTAS, numCartas));
 		    	if(numCartas != 4) {
 			    	for(int i = 0; i < numCartas*2; i+=2)
-			    		cartas.add(new Carta(commandWords[2+i], commandWords[3+i]));
+			    		cartas.add(new Carta(commandWords[3+i], commandWords[2+i]));
 		    		
 		    	}
 		    	return this;

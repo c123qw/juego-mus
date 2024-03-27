@@ -39,7 +39,15 @@ public abstract class RondaDeJuego extends Ronda{
 		hayOrdago = false;
 	}
 	
-	protected boolean enviteInicial() throws Exception, CommandExecuteException, OrdagoException {
+	protected void jugarRonda() throws Exception, CommandExecuteException, OrdagoException {
+		if (enviteInicial()) {
+			respuestaEnvite();
+			if(robada)
+				addPuntosRobados();
+		}
+	}
+	
+	private boolean enviteInicial() throws Exception, CommandExecuteException, OrdagoException {
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
@@ -50,7 +58,7 @@ public abstract class RondaDeJuego extends Ronda{
 		return false;
 	}
 	
-	protected void respuestaEnvite() throws Exception, CommandExecuteException, OrdagoException {
+	private void respuestaEnvite() throws Exception, CommandExecuteException, OrdagoException {
 		while(!igualadas && !robada) {
 			robada = true;
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {

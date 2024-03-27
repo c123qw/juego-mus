@@ -4,6 +4,7 @@ import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
 import mus.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
+import mus.view.Messages;
 
 public abstract class RondaNoCondicionada extends RondaDeJuego{	
 	public RondaNoCondicionada(Game game, String nombre){
@@ -11,11 +12,8 @@ public abstract class RondaNoCondicionada extends RondaDeJuego{
 	}
 	
 	public void jugar() throws Exception, CommandExecuteException, OrdagoException {
-		if (enviteInicial()) {
-			respuestaEnvite();
-			if(robada)
-				addPuntosRobados();
-		}
+		System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
+		jugarRonda();
 	}
 	
 	public void sumarPuntos()throws Exception {

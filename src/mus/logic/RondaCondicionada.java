@@ -20,16 +20,8 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 	
 	public void jugar() throws Exception, CommandExecuteException, OrdagoException {
 		System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
-		if(seJuega()) {
-			if (enviteInicial()) {
-				respuestaEnvite();
-				if(robada)
-					addPuntosRobados();
-			}
-		}
-		
-		if(seJuegaPunto)
-			jugarPunto();
+		if(seJuega())		jugarRonda();
+		if(seJuegaPunto)	jugarPunto();
 	}
 	
 	public void sumarPuntos()throws Exception {
