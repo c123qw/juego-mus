@@ -6,7 +6,7 @@ import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
-import mus.logic.Game;
+import mus.logic.GameUser;
 import mus.logic.RondaDeJuego;
 import mus.view.Messages;
 
@@ -46,7 +46,7 @@ public class TirarCartasCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador) throws Exception, CommandExecuteException{
+	public boolean execute(GameUser game, RondaDeJuego ronda, Jugador jugador) throws Exception, CommandExecuteException{
 		if(numCartas == 4)		game.tirarseTodas(jugador);
 		for (Carta c : cartas)
 			game.tirarCarta(c, jugador);

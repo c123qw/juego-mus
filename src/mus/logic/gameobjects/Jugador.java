@@ -5,18 +5,18 @@ import java.util.List;
 import mus.control.commands.Command;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
-import mus.logic.Game;
+import mus.logic.GameUser;
 import mus.logic.Mus;
 import mus.logic.RondaDeJuego;
 import mus.view.Messages;
 
 public class Jugador {
-	private Game game;
+	private GameUser game;
 	private Mano mano;
 	private Equipo equipo;
 	private String nombre;
 	
-	public Jugador(Game game, Equipo equipo, String nombre) {
+	public Jugador(GameUser game, Equipo equipo, String nombre) {
 		this.game = game;
 		this.mano = new Mano();
 		this.equipo = equipo;

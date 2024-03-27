@@ -4,7 +4,7 @@ import mus.logic.gameobjects.Mano;
 import mus.logic.gameobjects.PuntuadorMano;
 
 public class Grande extends RondaNoCondicionada {
-	public Grande(Game game){
+	public Grande(GameRondas game){
 		super(game, "GRANDE");
 	}
 	

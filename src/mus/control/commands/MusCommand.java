@@ -1,7 +1,7 @@
 package mus.control.commands;
 
 import mus.logic.gameobjects.Jugador;
-import mus.logic.Game;
+import mus.logic.GameUser;
 import mus.logic.RondaDeJuego;
 
 public class MusCommand extends NoParamsCommand{
@@ -16,7 +16,7 @@ public class MusCommand extends NoParamsCommand{
 	}
 
 	@Override
-	public boolean execute(Game game, RondaDeJuego ronda, Jugador jugador){
+	public boolean execute(GameUser game, RondaDeJuego ronda, Jugador jugador){
 		return true;	//Devuelve true porque SI quiere Mus.
 	}
 

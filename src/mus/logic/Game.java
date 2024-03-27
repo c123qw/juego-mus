@@ -11,7 +11,7 @@ import mus.exceptions.CommandParseException;
 import mus.exceptions.OrdagoException;
 import mus.logic.gameobjects.*;
 
-public class Game implements GameRondas{
+public class Game implements GameRondas, GameUser{
 	public static final int PUNTUACION_VICTORIA = 40;
 	public static final int NUM_JUGADORES = 4;
 	
@@ -27,22 +27,110 @@ public class Game implements GameRondas{
     	scanner = new Scanner(System.in);
         equipo1 = new Equipo("equipo 1 (J-L)");
         equipo2 = new Equipo("equipo 2 (N-S)");
-        jugadores.add(new Jugador(this, equipo1, "Juguetito"));
-        jugadores.add(new Jugador(this, equipo2, "NotaLoca"));
-        jugadores.add(new Jugador(this, equipo1, "LINDO"));
-        jugadores.add(new Jugador(this, equipo2, "Serebro"));   
+        jugadores = initJugadores(equipo1, equipo2);   
         baraja = new Baraja();
         pos_mano = 0;
     }
     
+    // 	MÉTODOS DE LA INTERFAZ GameRondas
+    public boolean sonPareja(Jugador j1, Jugador j2) {
+		return j1.esParejaDe(j2);
+	}
+    
+    public int getMano() {
+    	return pos_mano;
+    }
+    
+    public Jugador getJugadorAt(int pos){
+    	return jugadores.get((pos + pos_mano) % NUM_JUGADORES);
+    }
+    
+    public int getNumCartas(Jugador jugador) {
+    	return jugador.getNumCartas();
+    }
+    
+    public boolean tienePares(Jugador jugador) {
+		return jugador.tienePares();
+	}
+	
+	public boolean tieneJuego(Jugador jugador) {
+		return jugador.tieneJuego();
+	}
+	
+	public void addPuntos(Equipo equipo, int puntos) {
+		equipo.addPuntos(puntos);
+	}
+	
+	public void darseMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException {
+		jugador.darseMus();
+	}
+	
+	public void repartirCarta(Jugador jugador) throws Exception {
+    	Carta carta = baraja.repartirCarta();
+    	jugador.recibirCarta(carta);
+    }
+	
+	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws Exception, CommandExecuteException, OrdagoException{
+    	return jugador.pedirComando(ronda, msg, comandosPosibles);
+    }
+    
+    
+    
+	//  MÉTODOS DE LA INTERFAZ GameUser
+	public Command prompt(String msg, List<Command> availableCommands) throws Exception {
+		try {
+			System.out.println(msg);
+			String line = scanner.nextLine();
+			String[] words = line.toLowerCase().trim().split("\\s+");
+			
+			CommandGenerator cg = new CommandGenerator(availableCommands);
+			return cg.parse(words);
+		} catch(CommandParseException e) {
+			System.out.println(e.getMessage());
+			return prompt(msg, availableCommands);
+		}
+	}
+    
+	public void tirarseTodas(Jugador jugador) throws CommandExecuteException {
+    	jugador.tirarseTodas();
+    }
+	
+    public void tirarCarta(Carta carta, Jugador jugador) throws Exception, CommandExecuteException{
+    	jugador.tirarCarta(carta);
+    	anyadirMonton(carta);
+    }
+	
+    public void anyadirMonton(Carta carta) {
+    	baraja.anyadirMonton(carta);
+    }
+    
+    
+    //  MÉTODOS INICIALIZADORES AUXILIARES
     private void initBaraja() throws Exception{
     	baraja = new Baraja();
     }
     
-    //Métodos observadores
-    public int getMano() {
-    	return pos_mano;
+    private Ronda[] initRondas() {
+    	return new Ronda[] {
+        		new Mus((GameRondas)	this),
+        		new Grande((GameRondas)	this),
+        		new Chica((GameRondas)	this),
+        		new Pares((GameRondas)	this),
+        		new Juego((GameRondas)	this)};
     }
+    
+    private ArrayList <Jugador> initJugadores(Equipo e1, Equipo e2){
+    	ArrayList<Jugador> jugadores = new ArrayList<Jugador>();
+    	jugadores.add(new Jugador(this, e1, "Juguetito"));
+        jugadores.add(new Jugador(this, e2, "NotaLoca"));
+        jugadores.add(new Jugador(this, e1, "LINDO"));
+        jugadores.add(new Jugador(this, e2, "Serebro"));
+        return jugadores;
+    }
+    
+    
+    
+    //Métodos observadores
     
     public Baraja getBaraja() {
     	return baraja;
@@ -51,22 +139,6 @@ public class Game implements GameRondas{
     public ArrayList <Jugador> getJugadores(){
     	return jugadores;
     }
-    
-    public Jugador getJugadorAt(int pos){
-    	return jugadores.get((pos + pos_mano) % NUM_JUGADORES);
-    }
-	
-	public boolean tienePares(Jugador jugador) {
-		return jugador.tienePares();
-	}
-	
-	public boolean tieneJuego(Jugador jugador) {
-		return jugador.tieneJuego();
-	}
-	
-	public boolean sonPareja(Jugador j1, Jugador j2) {
-		return j1.esParejaDe(j2);
-	}
 	
 	public boolean hayGanador(){
         return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
@@ -77,11 +149,7 @@ public class Game implements GameRondas{
 		System.out.println(equipo2);		
 	}
 	
-	//Métodos mutadores
-	public void addPuntos(Equipo equipo, int puntos) {
-		equipo.addPuntos(puntos);
-	}
-	
+	//Métodos mutadores	
 	private void cambiarMano() {
 		pos_mano = (pos_mano + 1) % NUM_JUGADORES;
 	}
@@ -105,38 +173,6 @@ public class Game implements GameRondas{
 			tirarseTodas(getJugadorAt(j));
     }
     
-    public void repartirCarta(Jugador jugador) throws Exception {
-    	Carta carta = baraja.repartirCarta();
-    	jugador.recibirCarta(carta);
-    }
-    
-    //Métodos para la fase de Mus    
-	public void darseMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException {
-		jugador.darseMus();
-	}
-	
-
-    public int getNumCartas(Jugador jugador) {
-    	return jugador.getNumCartas();
-    }
-    
-    public void tirarseTodas(Jugador jugador) throws CommandExecuteException {
-    	jugador.tirarseTodas();
-    }
-	
-    public void tirarCarta(Carta carta, Jugador jugador) throws Exception, CommandExecuteException{
-    	jugador.tirarCarta(carta);
-    	anyadirMonton(carta);
-    }
-    
-    public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws Exception, CommandExecuteException, OrdagoException{
-    	return jugador.pedirComando(ronda, msg, comandosPosibles);
-    }
-	
-    public void anyadirMonton(Carta carta) {
-    	baraja.anyadirMonton(carta);
-    }
-    
 	public void sumarPuntos() throws Exception{
 		for (Ronda ronda : rondas) {			
         	ronda.sumarPuntos();
@@ -149,10 +185,10 @@ public class Game implements GameRondas{
 	public void jugar() throws Exception{
         while (!hayGanador()) {
         	repartir();
+        	rondas = initRondas();
         	System.out.println("///////////////////////////////////////////");
             System.out.println(this);
             
-            rondas = new Ronda[] {new Mus((GameRondas) this), new Grande(this), new Chica(this), new Pares(this), new Juego(this)};
             for (Ronda ronda : rondas) {
             	try {
                 	ronda.jugar();
@@ -184,20 +220,6 @@ public class Game implements GameRondas{
 				System.out.println(jugador);
 		}
 	}	
-	
-	public Command prompt(String msg, List<Command> availableCommands) throws Exception {
-		try {
-			System.out.println(msg);
-			String line = scanner.nextLine();
-			String[] words = line.toLowerCase().trim().split("\\s+");
-			
-			CommandGenerator cg = new CommandGenerator(availableCommands);
-			return cg.parse(words);
-		} catch(CommandParseException e) {
-			System.out.println(e.getMessage());
-			return prompt(msg, availableCommands);
-		}
-	}
 	
 	public String toString() {
 		StringBuilder game = new StringBuilder();
