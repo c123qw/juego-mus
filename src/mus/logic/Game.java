@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import mus.command.Command;
-import mus.command.CommandGenerator;
+import mus.control.commands.Command;
+import mus.control.commands.CommandGenerator;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
 import mus.exceptions.OrdagoException;

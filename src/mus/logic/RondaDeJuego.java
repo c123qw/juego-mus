@@ -3,12 +3,12 @@ package mus.logic;
 import java.util.Arrays;
 import java.util.List;
 
-import mus.command.Command;
-import mus.command.EnvidarCommand;
-import mus.command.OrdagoCommand;
-import mus.command.PasarCommand;
-import mus.command.SubirCommand;
-import mus.command.VerCommand;
+import mus.control.commands.Command;
+import mus.control.commands.EnvidarCommand;
+import mus.control.commands.OrdagoCommand;
+import mus.control.commands.PasarCommand;
+import mus.control.commands.SubirCommand;
+import mus.control.commands.VerCommand;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
 import mus.gameobjects.Equipo;

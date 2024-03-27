@@ -2,7 +2,7 @@ package mus.gameobjects;
 
 import java.util.List;
 
-import mus.command.Command;
+import mus.control.commands.Command;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
 import mus.logic.Game;

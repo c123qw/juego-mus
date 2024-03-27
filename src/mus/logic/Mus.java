@@ -3,10 +3,10 @@ package mus.logic;
 import java.util.Arrays;
 import java.util.List;
 
-import mus.command.Command;
-import mus.command.CortarCommand;
-import mus.command.MusCommand;
-import mus.command.TirarCartasCommand;
+import mus.control.commands.Command;
+import mus.control.commands.CortarCommand;
+import mus.control.commands.MusCommand;
+import mus.control.commands.TirarCartasCommand;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
 import mus.gameobjects.Jugador;
