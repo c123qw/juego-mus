@@ -20,9 +20,9 @@ public abstract class RondaDeJuego extends Ronda{
 	public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
 	public static final List<Command> commandsRespuestaEnvite = Arrays.asList(new PasarCommand(), new VerCommand(), new SubirCommand(), new OrdagoCommand());
 
-	private Jugador jugadorApuesta;
-	private int apuestaAnterior;
-	private int apuestaActual;
+	protected Jugador jugadorApuesta;
+	protected int apuestaAnterior;
+	protected int apuestaActual;
 	protected boolean hayEnvite;
 	private boolean igualadas;
 	protected boolean robada;
