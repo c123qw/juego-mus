@@ -1,5 +1,7 @@
 package mus.gameobjects;
 
+import java.util.List;
+
 import mus.command.Command;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
@@ -94,6 +96,11 @@ public class Jugador {
 	
 	public boolean respuestaEnvite(RondaDeJuego ronda) throws Exception, CommandExecuteException, OrdagoException {
 		Command c = game.prompt(String.format(Messages.RESPUESTA_ENVITE,  nombre), RondaDeJuego.commandsRespuestaEnvite);
+		return c.execute(game, ronda, this);
+	}
+	
+	public boolean pedirComando(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws Exception, CommandExecuteException, OrdagoException {
+		Command c = game.prompt(String.format(msg,  nombre), comandosPosibles);
 		return c.execute(game, ronda, this);
 	}
 	

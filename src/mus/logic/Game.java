@@ -133,12 +133,8 @@ public class Game {
     	anyadirMonton(carta);
     }
     
-    public boolean enviteInicial(RondaDeJuego ronda, Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
-    	return jugador.enviteInicial(ronda);
-    }
-    
-    public boolean respuestaEnvite(RondaDeJuego ronda, Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
-    	return jugador.respuestaEnvite(ronda);
+    public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws Exception, CommandExecuteException, OrdagoException{
+    	return jugador.pedirComando(ronda, msg, comandosPosibles);
     }
 	
     public void anyadirMonton(Carta carta) {

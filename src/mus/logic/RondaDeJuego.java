@@ -51,7 +51,7 @@ public abstract class RondaDeJuego extends Ronda{
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
-				if(game.enviteInicial(this, jugador))
+				if(game.pedirComando(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial))
 					return true;
 			}
 		}
@@ -64,7 +64,7 @@ public abstract class RondaDeJuego extends Ronda{
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 				Jugador jugador = getJugadorAt(i);
 				if(tieneRonda(jugador) && !game.sonPareja(jugador, jugadorApuesta)) {
-					if(game.respuestaEnvite(this, jugador))
+					if(game.pedirComando(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite))
 						break;
 				}
 			}
@@ -83,6 +83,7 @@ public abstract class RondaDeJuego extends Ronda{
 		igualadas = true;
 		robada = false;
 		apuestaAnterior = apuestaActual;
+		if(hayOrdago)	throw new OrdagoException(String.format(Messages.TIRA_ORDAGO, jugador.getNombre(), nombre));
 		return true;
 	}
 	
@@ -96,10 +97,7 @@ public abstract class RondaDeJuego extends Ronda{
 	}
 	
 	public boolean ordago(Jugador jugador) throws OrdagoException{
-		if(hayOrdago) {
-			ver(jugador);
-			throw new OrdagoException(String.format(Messages.TIRA_ORDAGO, jugador.getNombre(), nombre));
-		}
+		if(hayOrdago)	ver(jugador);
 		hayOrdago = true;
 		if(!hayEnvite)	envidar(jugador, 40);
 		else			subir(jugador, 40);
