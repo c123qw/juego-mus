@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
 import mus.logic.gameobjects.Carta;
+import mus.logic.gameobjects.Mano;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.GameUser;
 import mus.logic.RondaDeJuego;
@@ -48,9 +49,15 @@ public class TirarCartasCommand extends Command{
 	@Override
 	public boolean execute(GameUser game, RondaDeJuego ronda, Jugador jugador) throws Exception, CommandExecuteException{
 		if(numCartas == 4)		game.tirarseTodas(jugador);
-		for (Carta c : cartas)
-			game.tirarCarta(c, jugador);
+		Mano aux = new Mano(jugador.getMano());
+		try {
+			for (Carta c : cartas)
+				game.tirarCarta(c, jugador);
+		} catch(CommandExecuteException cee) {
+			game.setMano(jugador, aux);
+			System.out.println(cee.getMessage());
+			throw new CommandExecuteException();
+		}
 		return true;
 	}
-
 }

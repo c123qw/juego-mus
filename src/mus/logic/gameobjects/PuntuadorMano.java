@@ -9,6 +9,8 @@ public class PuntuadorMano {
 	private int tipoPares;
 	private int[] numPares;
 	
+	
+	//CONSTRUCTOR
 	public PuntuadorMano(Mano mano){
 		cartas = mano.getCartas();
 		suma = mano.getSuma();
@@ -16,14 +18,8 @@ public class PuntuadorMano {
 		numPares = mano.getNumPares();
 	}
 	
-	public boolean tienePares() {
-		return tipoPares > 0;
-	}
 	
-	public boolean tieneJuego() {
-		return suma >= 31;
-	}
-	
+	//MÉTODOS PÚBLICOS
 	public int puntuarGrande() {
 		int p1 = puntuarPrimerDigito(cartas.get(0).getEscalaValor());
 		int p2 = puntuarSegundoDigito(cartas.get(1).getEscalaValor());
@@ -72,6 +68,12 @@ public class PuntuadorMano {
 	
 	public int puntosPares() {
 		return tipoPares;
+	}
+	
+	
+	//MÉTODOS AUXILIARES PRIVADOS
+	private boolean tieneJuego() {
+		return suma >= 31;
 	}
 	
 	private boolean esLaReal() {

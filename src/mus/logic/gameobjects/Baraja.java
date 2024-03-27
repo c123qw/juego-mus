@@ -21,27 +21,9 @@ public class Baraja {
 			}
 		}
 	}
-	
-	 public List<Carta> getBaraja() {
-        return baraja;
-    }
-
-    public List<Carta> getMonton() {
-        return monton;
-    }
     
-    public boolean hayCartas() {
-		return baraja.size() > 0;
-	}
 	
-	public Carta primeraCarta() {
-	    return baraja.get(0);
-	}
-	
-	private void eliminarCarta() {
-	    baraja.remove(0);
-	}
-	
+	// METODOS PÚBLICOS
 	public void barajar() {
 		Collections.shuffle(baraja);
 	}
@@ -75,5 +57,19 @@ public class Baraja {
 			bar.append(c).append("-");
 		
 		return bar.toString() + "\n";
+	}
+	
+	
+	// METODOS AUXILIARES PRIVADOS
+	private boolean hayCartas() {
+		return baraja.size() > 0;
+	}
+	
+    private Carta primeraCarta() {
+	    return baraja.get(0);
+	}
+	
+	private void eliminarCarta() {
+	    baraja.remove(0);
 	}
 }

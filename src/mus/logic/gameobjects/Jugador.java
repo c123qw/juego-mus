@@ -1,14 +1,8 @@
 package mus.logic.gameobjects;
 
-import java.util.List;
 
-import mus.control.commands.Command;
 import mus.exceptions.CommandExecuteException;
-import mus.exceptions.OrdagoException;
 import mus.logic.GameUser;
-import mus.logic.Mus;
-import mus.logic.RondaDeJuego;
-import mus.view.Messages;
 
 public class Jugador {
 	private GameUser game;
@@ -16,6 +10,8 @@ public class Jugador {
 	private Equipo equipo;
 	private String nombre;
 	
+	
+	//  CONSTRUCTOR
 	public Jugador(GameUser game, Equipo equipo, String nombre) {
 		this.game = game;
 		this.mano = new Mano();
@@ -23,6 +19,9 @@ public class Jugador {
 		this.nombre = nombre;
 	}
 
+	
+	
+	//MÉTODOS PÚBLICOS
 	public String getNombre() {
 		return nombre;
 	}
@@ -43,6 +42,10 @@ public class Jugador {
 		return mano;
 	}
 	
+	public void setMano(Mano mano) throws Exception{
+		this.mano = new Mano(mano);
+	}
+	
 	public int getNumCartas() {
 		return mano.getNumCartas();
 	}
@@ -51,7 +54,7 @@ public class Jugador {
 		mano.add(carta);
 	}
 	
-	public void tirarCarta(Carta carta) throws Exception, CommandExecuteException{
+	public void tirarCarta(Carta carta) throws CommandExecuteException{
 		mano.remove(carta);
 	}
 	
@@ -70,24 +73,6 @@ public class Jugador {
 	public boolean tieneJuego(){
    		return mano.tieneJuego();
    	}
-
-	public void darseMus() throws Exception, CommandExecuteException, OrdagoException{
-		Command c = game.prompt(String.format(Messages.TIRAR_CARTAS, nombre), Mus.tirarCartas);
-		Mano aux = new Mano(mano);
-		try {
-			c.execute(game, null, this);
-		} catch(CommandExecuteException cee) {
-			mano = aux;
-			System.out.println(cee.getMessage());
-			darseMus();
-		}
-		
-	}
-	
-	public boolean pedirComando(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws Exception, CommandExecuteException, OrdagoException {
-		Command c = game.prompt(String.format(msg,  nombre), comandosPosibles);
-		return c.execute(game, ronda, this);
-	}
 	
 	public String toString() {
 		StringBuilder j = new StringBuilder();

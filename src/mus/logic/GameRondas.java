@@ -19,7 +19,6 @@ public interface GameRondas {
 	
 	public void addPuntos(Equipo equipo, int puntos);
 	
-	public void darseMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException;
 	public void repartirCarta(Jugador jugador) throws Exception;
 	
 	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws Exception, CommandExecuteException, OrdagoException;	

@@ -10,7 +10,10 @@ public class Carta {
 	private int valor;			//Valor de la carta. Es igual al número menos en los siguientes casos: (num 2 = 3);(num 3 = 10);(figuras=10)
 	private int escalaValor;	//(1 y 2 -> 1); (4 -> 2); (5 -> 3); (6 -> 4); (7 -> 5); (10 -> 6); (11 -> 7); (12 y 3 -> 8) 
 	
-	public Carta(Palo palo, int numero) throws Exception {
+	
+	
+	//	CONSTRUCTORES
+	private Carta(Palo palo, int numero) throws Exception {
 		this.palo = palo;
 		this.numero = numero;
 		valor = valorDe(numero);
@@ -25,6 +28,9 @@ public class Carta {
 		this(Carta.toPalo(palo), Integer.parseInt(numero));
 	}
 	
+	
+	
+	//	MÉTODOS PÚBLICOS
 	public int getNumero() {
 		return numero;
 	}
@@ -37,6 +43,21 @@ public class Carta {
 		return escalaValor;
 	}
 	
+	public String toString() {
+		return Integer.toString(numero) + String.valueOf(palo.name().charAt(0));
+	}
+	
+	public boolean equals(Carta c) {
+		return numero == c.numero && palo.equals(c.palo);
+	}
+	
+	public boolean equalsEscalaValor(Carta c) {
+		return escalaValor == c.escalaValor;
+	}
+	
+	
+	
+	//  MÉTODOS AUXILIARES PRIVADOS Y ESTÁTICOS
 	private static Palo toPalo(String palo) throws Exception{
 		if(palo.toUpperCase().equals("O") || palo.toUpperCase().equals("OROS"))		return Palo.OROS;
 		if(palo.toUpperCase().equals("C") || palo.toUpperCase().equals("COPAS"))		return Palo.COPAS;
@@ -46,7 +67,7 @@ public class Carta {
 		throw new Exception(String.format(Messages.PALO_INEXISTENTE, palo));
 	}
 	
-	public static int valorDe(int numero) throws Exception {
+	private static int valorDe(int numero) throws Exception {
 		if(numero == 2)	return 1;
 		else if(numero == 11 || numero == 12 || numero == 3)	return 10;
 		else if(numero == 8 || numero == 9 || numero < 1 || numero > 12) throw new Exception(String.format(Messages.NUMERO_INEXISTENTE, numero));
@@ -59,17 +80,5 @@ public class Carta {
 		else if(numero >= 4 && numero <= 7) return numero - 2;
 		
 		return numero - 4;
-	}
-	
-	public String toString() {
-		return Integer.toString(numero) + String.valueOf(palo.name().charAt(0));
-	}
-	
-	public boolean equals(Carta c) {
-		return numero == c.numero && palo.equals(c.palo);
-	}
-	
-	public boolean equalsEscalaValor(Carta c) {
-		return escalaValor == c.escalaValor;
 	}
 }

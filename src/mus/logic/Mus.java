@@ -34,17 +34,15 @@ public class Mus extends Ronda {
 	public void sumarPuntos() {}
 	
 	private boolean todosMus() throws Exception, CommandExecuteException, OrdagoException{
-		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = getJugadorAt(i);
-			if(!quiereMus(jugador))
-				return false;
-		}
+		for(int i = 0; i < Game.NUM_JUGADORES; i++)
+			if(!quiereMus(getJugadorAt(i)))		return false;
+		
 		return true;
 	}
 	
 	private void tirarCartas() throws Exception, CommandExecuteException, OrdagoException{
 		for(int i = Game.NUM_JUGADORES - 1; i >= 0; i--)
-			game.darseMus(getJugadorAt(i));
+			darseMus(getJugadorAt(i));
 	}
 	
 	private void repartirTrasMus() throws Exception{
@@ -60,6 +58,10 @@ public class Mus extends Ronda {
 		return game.pedirComando(null, jugador, Messages.MUS, Mus.availableCommands);
 	}
 	
+	private void darseMus(Jugador jugador) throws Exception, CommandExecuteException, OrdagoException{
+		game.pedirComando(null, jugador, Messages.TIRAR_CARTAS, Mus.tirarCartas);
+	}
+	
 	private int getNumCartas(Jugador jugador) {
 		return game.getNumCartas(jugador);
 	}
@@ -67,7 +69,6 @@ public class Mus extends Ronda {
 	private void repartirCarta(Jugador jugador) throws Exception {
 		game.repartirCarta(jugador);
 	}
-
 }
 
 

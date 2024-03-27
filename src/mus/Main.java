@@ -1,12 +1,12 @@
 package mus;
 
-import mus.logic.Game;
+import mus.control.Controller;
 
 public class Main {
 	public static void main(String[] args) {
 		try {
-	        Game game = new Game();
-	        game.jugar();
+	        Controller controller = new Controller();
+	        controller.run();
 		}catch(Exception e) {
 			System.out.println(e.getMessage());
 		}

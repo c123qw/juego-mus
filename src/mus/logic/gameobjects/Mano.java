@@ -15,6 +15,8 @@ public class Mano {
 	private int tipoPares;	//0 (todo son cartas distintas) - 1 (pareja) - 2 (medias) - 3 (duplex)
 	private int[] numPares; //el numero de la pareja, medias o duplex.
 	
+	
+	//  CONSTRUCTORES
 	public Mano() {
 		mano = new ArrayList<Carta>(4);
 		suma = 0;
@@ -29,6 +31,9 @@ public class Mano {
 			this.add(c);
 	}
 	
+	
+	//MÉTODOS PÚBLICOS
+		//OBSERVADORES
 	public ArrayList<Carta> getCartas(){
 		return mano;
 	}
@@ -61,6 +66,7 @@ public class Mano {
 		return suma >= 31;
 	}
 	
+		//MUTADORES
 	public void add(Carta carta) throws Exception {
 		if(!manoLlena()) {
 			actualizarSuma(carta);
@@ -72,7 +78,7 @@ public class Mano {
 		else throw new Exception(Messages.MANO_LLENA);
 	}
 	
-	public void remove(Carta carta) throws Exception, CommandExecuteException{
+	public void remove(Carta carta) throws CommandExecuteException{
 		if(tieneCartas()) {
 			for (Carta c : mano) {
 				if(c.equals(carta)) {
@@ -84,9 +90,19 @@ public class Mano {
 			}
 			throw new CommandExecuteException(String.format(Messages.CARTA_INVALIDA, carta));
 		}
-		else throw new Exception(Messages.NO_TIENE_CARTAS);
+		else throw new CommandExecuteException(Messages.NO_TIENE_CARTAS);
+	}
+	
+		//MOSTRAR POR PANTALLA
+	public String toString() {
+		StringBuilder m = new StringBuilder();
+		for (Carta c : mano)
+			m.append(c).append("-");
+		return m.toString();
 	}
 
+	
+	//MÉTODOS AUXILIARES PRIVADOS
 	private void actualizarParesTirarCarta(Carta carta) {
 		for(int val : numPares) {
 			if(carta.getEscalaValor() == val) {
@@ -149,12 +165,5 @@ public class Mano {
 	
 	private void restarSuma(Carta carta) {
 		suma -= carta.getValor();
-	}
-	
-	public String toString() {
-		StringBuilder m = new StringBuilder();
-		for (Carta c : mano)
-			m.append(c).append("-");
-		return m.toString();
 	}
 }
