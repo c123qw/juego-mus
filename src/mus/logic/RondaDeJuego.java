@@ -9,9 +9,7 @@ import mus.control.commands.OrdagoCommand;
 import mus.control.commands.PasarCommand;
 import mus.control.commands.SubirCommand;
 import mus.control.commands.VerCommand;
-import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
-import mus.exceptions.OtraException;
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.gameobjects.Mano;
@@ -40,7 +38,7 @@ public abstract class RondaDeJuego extends Ronda{
 		hayOrdago = false;
 	}
 	
-	protected void jugarRonda() throws OtraException, CommandExecuteException, OrdagoException {
+	protected void jugarRonda() throws OrdagoException {
 		if (enviteInicial()) {
 			respuestaEnvite();
 			if(robada)
@@ -48,7 +46,7 @@ public abstract class RondaDeJuego extends Ronda{
 		}
 	}
 	
-	private boolean enviteInicial() throws OtraException, CommandExecuteException, OrdagoException {
+	private boolean enviteInicial() throws OrdagoException {
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
 			Jugador jugador = getJugadorAt(i);
 			if(tieneRonda(jugador)) {
@@ -59,7 +57,7 @@ public abstract class RondaDeJuego extends Ronda{
 		return false;
 	}
 	
-	private void respuestaEnvite() throws OtraException, CommandExecuteException, OrdagoException {
+	private void respuestaEnvite() throws OrdagoException {
 		while(!igualadas && !robada) {
 			robada = true;
 			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
@@ -72,11 +70,11 @@ public abstract class RondaDeJuego extends Ronda{
 		}
 	}
 	
-	private boolean enviteInicial(Jugador jugador) throws OtraException, CommandExecuteException, OrdagoException{
+	private boolean enviteInicial(Jugador jugador) throws OrdagoException{
 		return game.pedirComando(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial);
 	}
 	
-	private boolean respuestaEnvite(Jugador jugador) throws OtraException, CommandExecuteException, OrdagoException {
+	private boolean respuestaEnvite(Jugador jugador) throws OrdagoException {
 		return game.pedirComando(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
 	}
 	
@@ -113,7 +111,7 @@ public abstract class RondaDeJuego extends Ronda{
 		return true;
 	}
 	
-	protected void addPuntosJugados() throws OtraException{
+	protected void addPuntosJugados(){
 		Mano mejor_mano = null;
 		Equipo mejor_equipo = null;
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
@@ -139,5 +137,5 @@ public abstract class RondaDeJuego extends Ronda{
 	
 	protected abstract boolean tieneRonda(Jugador jugador);
 	
-	protected abstract boolean greaterThan(Mano m1, Mano m2) throws OtraException;
+	protected abstract boolean greaterThan(Mano m1, Mano m2);
 }

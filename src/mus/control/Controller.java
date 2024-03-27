@@ -5,10 +5,10 @@ import java.util.Scanner;
 
 import mus.control.commands.Command;
 import mus.control.commands.CommandGenerator;
-import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
 import mus.exceptions.OrdagoException;
 import mus.exceptions.OtraException;
+import mus.exceptions.TirarCartaException;
 import mus.logic.Game;
 import mus.logic.GameControl;
 import mus.logic.RondaDeJuego;
@@ -21,7 +21,7 @@ public class Controller {
 	private Scanner scanner;
 	private GamePrinter printer;
 
-	public Controller() throws OtraException{
+	public Controller() {
 		scanner = new Scanner(System.in);
 		Game aux = new Game(this);
 		printer = new BoardPrinter(aux);
@@ -37,7 +37,7 @@ public class Controller {
 	    }
 	}
 	
-	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> availableCommands) throws OtraException, OrdagoException {
+	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> availableCommands) throws OrdagoException {
 		try{
 			String[] words = prompt(String.format(msg, jugador.getNombre()));
 			Command c = new CommandGenerator(availableCommands).parse(words);
@@ -45,7 +45,7 @@ public class Controller {
 		} catch(CommandParseException e) {
 			System.out.println(e.getMessage());
 			return pedirComando(ronda, jugador, msg, availableCommands);
-		} catch(CommandExecuteException cee) {
+		} catch(TirarCartaException cee) {
 			return pedirComando(ronda, jugador, msg, availableCommands);
 		}
 	}

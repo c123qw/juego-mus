@@ -2,10 +2,9 @@ package mus.control.commands;
 
 import java.util.ArrayList;
 
-import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
 import mus.exceptions.CreacionCartaException;
-import mus.exceptions.OtraException;
+import mus.exceptions.TirarCartaException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.GameControl;
@@ -42,7 +41,6 @@ public class TirarCartasCommand extends Command{
 			    			throw new CommandParseException(Messages.WRONG_CARD, cce);
 			    		}
 			    	}
-		    		
 		    	}
 		    	return this;
 		    }
@@ -53,7 +51,7 @@ public class TirarCartasCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador) throws OtraException, CommandExecuteException{
+	public boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador) throws TirarCartaException{
 		return game.darseMus(jugador, numCartas, cartas);
 	}
 }

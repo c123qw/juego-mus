@@ -1,9 +1,10 @@
 package mus.logic.gameobjects;
 
-
-import mus.exceptions.CommandExecuteException;
-import mus.exceptions.OtraException;
+import mus.exceptions.AddCartaManoException;
+import mus.exceptions.RecibirCartaException;
+import mus.exceptions.TirarCartaException;
 import mus.logic.GameUser;
+import mus.view.Messages;
 
 public class Jugador {
 	private GameUser game;
@@ -43,7 +44,7 @@ public class Jugador {
 		return mano;
 	}
 	
-	public void setMano(Mano mano) throws OtraException{
+	public void setMano(Mano mano) {
 		this.mano = new Mano(mano);
 	}
 	
@@ -51,12 +52,21 @@ public class Jugador {
 		return mano.getNumCartas();
 	}
 	
-	public void recibirCarta(Carta carta) throws OtraException {
-		mano.add(carta);
+	public void recibirCarta(Carta carta) throws RecibirCartaException {
+		try{
+			mano.add(carta);
+		}catch(AddCartaManoException acme) {
+			throw new RecibirCartaException(String.format(Messages.ERROR_RECIBIR_CARTA, nombre, mano, carta), acme);
+		}
+		
 	}
 	
-	public void tirarCarta(Carta carta) throws CommandExecuteException{
-		mano.remove(carta);
+	public void tirarCarta(Carta carta) throws TirarCartaException{
+		try{
+			mano.remove(carta);
+		}catch(Exception e) {
+			throw new TirarCartaException(String.format(Messages.ERROR_TIRAR_CARTA, nombre, mano, carta), e);
+		}
 	}
 	
 	public void tirarseTodas() {

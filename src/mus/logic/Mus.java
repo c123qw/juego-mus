@@ -7,9 +7,8 @@ import mus.control.commands.Command;
 import mus.control.commands.CortarCommand;
 import mus.control.commands.MusCommand;
 import mus.control.commands.TirarCartasCommand;
-import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
-import mus.exceptions.OtraException;
+import mus.exceptions.RecibirCartaException;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.gameobjects.Mano;
 import mus.view.Messages;
@@ -22,7 +21,7 @@ public class Mus extends Ronda {
 		super(game, "MUS");
 	}
 	
-	public void jugar() throws OtraException, CommandExecuteException, OrdagoException {
+	public void jugar() {
 		System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
 		while(todosMus()) {
 			System.out.println(Messages.HAY_MUS);
@@ -34,42 +33,49 @@ public class Mus extends Ronda {
 	
 	public void sumarPuntos() {}
 	
-	private boolean todosMus() throws OtraException, CommandExecuteException, OrdagoException{
+	private boolean todosMus(){
 		for(int i = 0; i < Game.NUM_JUGADORES; i++)
 			if(!quiereMus(getJugadorAt(i)))		return false;
 		
 		return true;
 	}
 	
-	private void tirarCartas() throws OtraException, CommandExecuteException, OrdagoException{
+	private void tirarCartas(){
 		for(int i = Game.NUM_JUGADORES - 1; i >= 0; i--)
 			darseMus(getJugadorAt(i));
 	}
 	
-	private void repartirTrasMus() throws OtraException{
-		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jug = getJugadorAt(i);
-			int cartas_a_repartir = Mano.MAX_CARTAS_MANO - getNumCartas(jug);
-    		for (int j = 0; j < cartas_a_repartir; j++)
-    			repartirCarta(jug);
+	private void repartirTrasMus(){
+		try {
+			for(int i = 0; i < Game.NUM_JUGADORES; i++) {
+				Jugador jug = getJugadorAt(i);
+				int cartas_a_repartir = Mano.MAX_CARTAS_MANO - getNumCartas(jug);
+	    		for (int j = 0; j < cartas_a_repartir; j++)
+	    			repartirCarta(jug);
+			}
+		}catch(RecibirCartaException rce) {System.out.println("Error al repartir tras mus" + rce.getMessage() + rce.getCause().getMessage());}
+	}
+	
+	private boolean quiereMus(Jugador jugador){
+		try{
+			return game.pedirComando(null, jugador, Messages.MUS, Mus.availableCommands);
+		}catch(OrdagoException oe) {
+			System.out.println("HA HABIDO ORDAGO EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA");
+			return true;
 		}
 	}
 	
-	private boolean quiereMus(Jugador jugador) throws OtraException, CommandExecuteException, OrdagoException{
-		return game.pedirComando(null, jugador, Messages.MUS, Mus.availableCommands);
-	}
-	
-	private void darseMus(Jugador jugador) throws OtraException, CommandExecuteException, OrdagoException{
-		game.pedirComando(null, jugador, Messages.TIRAR_CARTAS, Mus.tirarCartas);
+	private void darseMus(Jugador jugador){
+		try {
+			game.pedirComando(null, jugador, Messages.TIRAR_CARTAS, Mus.tirarCartas);
+		}catch(OrdagoException oe) {}
 	}
 	
 	private int getNumCartas(Jugador jugador) {
 		return game.getNumCartas(jugador);
 	}
 	
-	private void repartirCarta(Jugador jugador) throws OtraException {
+	private void repartirCarta(Jugador jugador) throws RecibirCartaException {
 		game.repartirCarta(jugador);
 	}
 }
-
-

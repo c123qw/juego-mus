@@ -2,8 +2,6 @@ package mus.logic.gameobjects;
 
 import java.util.ArrayList;
 
-import mus.exceptions.OtraException;
-
 public class PuntuadorMano {
 	public static final int MAX_CARTA = 9;
 	ArrayList<Carta> cartas;
@@ -38,13 +36,12 @@ public class PuntuadorMano {
 		return p1 + p2 + p3 + p4;
 	}
 	
-	public int puntuarPares() throws OtraException{
-		if(tipoPares == 0)		return 0;
+	public int puntuarPares(){
 		if(tipoPares == 1)		return numPares[0];
 		if(tipoPares == 2)		return 8 + numPares[0];
 		if(tipoPares == 3)		return 16 + puntuarTercerDigito(numPares[0]-1) + numPares[1];
 		
-		else throw new OtraException("LOS PARES SE CALCULAN MAL");
+		return 0;
 	}
 	
 	public int puntuarJuego(){

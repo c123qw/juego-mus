@@ -26,6 +26,8 @@ public class Messages {
 	
 	public static final String ERROR_COMANDO = "Error parseando el comando: %s";
 	
+	public static final String ERROR_EJECUTANDO_COMANDO = "Error ejecutando el comando";
+	
 	public static final String MISSING_PARAM = "Se espera un parámetro.";
 	
 	public static final String NO_PARAMS = "El comando %s no espera ningún parametro. ERROR: %s";
@@ -47,4 +49,8 @@ public class Messages {
 	public static final String NO_TIENE_CARTAS = "No se puede eliminar la carta porque no hay cartas en la mano";
 	
 	public static final String MANO_LLENA = "No se puede añadir una carta porque la mano ya está completa";
+	
+	public static final String ERROR_RECIBIR_CARTA = "El jugador %s(MANO:%s) no puede recibir la carta %s";
+	
+	public static final String ERROR_TIRAR_CARTA = "El jugador %s(MANO:%s) no puede tirar la carta %s";
 }

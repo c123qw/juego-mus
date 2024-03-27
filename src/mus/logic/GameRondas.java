@@ -3,9 +3,8 @@ package mus.logic;
 import java.util.List;
 
 import mus.control.commands.Command;
-import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
-import mus.exceptions.OtraException;
+import mus.exceptions.RecibirCartaException;
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
 
@@ -20,7 +19,7 @@ public interface GameRondas {
 	
 	public void addPuntos(Equipo equipo, int puntos);
 	
-	public void repartirCarta(Jugador jugador) throws OtraException;
+	public void repartirCarta(Jugador jugador) throws RecibirCartaException;
 	
-	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OtraException, CommandExecuteException, OrdagoException;	
+	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException;	
 }
