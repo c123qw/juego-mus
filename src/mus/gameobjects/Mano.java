@@ -63,9 +63,9 @@ public class Mano {
 	
 	public void add(Carta carta) throws Exception {
 		if(!manoLlena()) {
-			mano.add(carta);
 			actualizarSuma(carta);
 			actualizarPares(carta);
+			mano.add(carta);
 			if(mano.size() == MAX_CARTAS_MANO)
 				ordenarMano();
 		}
