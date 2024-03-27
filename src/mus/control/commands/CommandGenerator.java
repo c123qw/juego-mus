@@ -12,7 +12,7 @@ public class CommandGenerator {
 		availableCommands = commands;
 	}
 
-	 public Command parse(String[] commandWords) throws Exception, CommandParseException {		
+	 public Command parse(String[] commandWords) throws OtraException, CommandParseException {		
 		Command command = null;
 		for (Command c: availableCommands) {
 			command = c.parse(commandWords);

@@ -7,6 +7,7 @@ import mus.control.Controller;
 import mus.control.commands.Command;
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
+import mus.exceptions.OtraException;
 import mus.logic.gameobjects.*;
 
 public class Game implements GameRondas, GameUser{
@@ -20,8 +21,10 @@ public class Game implements GameRondas, GameUser{
     ArrayList <Jugador> jugadores = new ArrayList<>();
     private int pos_mano;
     private Ronda[] rondas;
-
-    public Game(Controller controller) throws Exception{
+    
+    
+    //CONSTRUCTORES
+    public Game(Controller controller) throws OtraException{
     	this.controller = controller;
         equipo1 = new Equipo("equipo 1 (J-L)");
         equipo2 = new Equipo("equipo 2 (N-S)");
@@ -29,8 +32,10 @@ public class Game implements GameRondas, GameUser{
         baraja = new Baraja();
         pos_mano = 0;
     }
-
-	public void jugar() throws Exception{
+    
+    
+    //MÉTODOS DE LA INTERFAZ GameControl
+	public void jugar() throws OtraException{
         while (!hayGanador()) {
         	repartir();
         	rondas = initRondas();
@@ -53,6 +58,49 @@ public class Game implements GameRondas, GameUser{
         }
     }
     
+	public boolean mus() {
+		return true;
+	}
+	public boolean cortar() {
+		return false;
+	}
+	
+	public boolean darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws OtraException{
+		if(numCartas == 4)		tirarseTodas(jugador);
+		Mano aux = new Mano(jugador.getMano());
+		try {
+			for (Carta c : cartas)
+				tirarCarta(c, jugador);
+		} catch(CommandExecuteException cee) {
+			setMano(jugador, aux);
+			System.out.println(cee.getMessage());
+			//throw new CommandExecuteException();
+		}
+		return true;
+	}
+	
+	public boolean pasar() {
+		return false;
+	}
+	
+	public boolean envidar(RondaDeJuego ronda, Jugador jugador, int envite) {
+		return ronda.envidar(jugador, envite);
+	}
+	
+	public boolean subir(RondaDeJuego ronda, Jugador jugador, int subida) {
+		return ronda.subir(jugador, subida);
+	}
+	
+	public boolean ver(RondaDeJuego ronda, Jugador jugador) throws OrdagoException{
+		return ronda.ver(jugador);
+	}
+	
+	public boolean ordago(RondaDeJuego ronda, Jugador jugador) throws OrdagoException{
+		return ronda.ordago(jugador);
+	}
+	
+	
+	
     // 	MÉTODOS DE LA INTERFAZ GameRondas
     public boolean sonPareja(Jugador j1, Jugador j2) {
 		return j1.esParejaDe(j2);
@@ -82,19 +130,19 @@ public class Game implements GameRondas, GameUser{
 		equipo.addPuntos(puntos);
 	}
 
-	public void repartirCarta(Jugador jugador) throws Exception {
+	public void repartirCarta(Jugador jugador) throws OtraException {
     	Carta carta = baraja.repartirCarta();
     	jugador.recibirCarta(carta);
     }
 	
-	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws Exception, CommandExecuteException, OrdagoException{
+	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OtraException, CommandExecuteException, OrdagoException{
     	return controller.pedirComando(ronda, jugador, msg, comandosPosibles);
     }
     
     
     
 	//  MÉTODOS DE LA INTERFAZ GameUser   
-	public void tirarseTodas(Jugador jugador) throws CommandExecuteException {
+	public void tirarseTodas(Jugador jugador) {
     	jugador.tirarseTodas();
     }
 	
@@ -107,14 +155,14 @@ public class Game implements GameRondas, GameUser{
     	baraja.anyadirMonton(carta);
     }
     
-	public void setMano(Jugador jugador, Mano mano) throws Exception {
+	public void setMano(Jugador jugador, Mano mano) throws OtraException {
 		jugador.setMano(mano);
 	}
     
 	
 	
     //  MÉTODOS INICIALIZADORES AUXILIARES
-    private void initBaraja() throws Exception{
+    private void initBaraja() throws OtraException{
     	baraja = new Baraja();
     }
     
@@ -147,7 +195,7 @@ public class Game implements GameRondas, GameUser{
 		pos_mano = (pos_mano + 1) % NUM_JUGADORES;
 	}
     
-    private void repartir() throws Exception{
+    private void repartir() throws OtraException{
     	tirarseCartas();
     	cambiarMano();
     	initBaraja();
@@ -160,12 +208,12 @@ public class Game implements GameRondas, GameUser{
     	}
     }
     
-    private void tirarseCartas() throws CommandExecuteException{
+    private void tirarseCartas(){
 		for (int j = 0; j < Game.NUM_JUGADORES; j++)
 			tirarseTodas(getJugadorAt(j));
     }
     
-	private void sumarPuntos() throws Exception{
+	private void sumarPuntos() throws OtraException{
 		for (Ronda ronda : rondas) {			
         	ronda.sumarPuntos();
         	mostrarMarcador();

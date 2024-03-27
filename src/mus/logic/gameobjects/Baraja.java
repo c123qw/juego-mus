@@ -1,5 +1,8 @@
 package mus.logic.gameobjects;
 import java.util.List;
+
+import mus.exceptions.CreacionCartaException;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -8,18 +11,20 @@ public class Baraja {
 	private List<Carta> baraja;
 	private List<Carta> monton;
 	
-	public Baraja() throws Exception{
-		baraja = new ArrayList<>();
-		monton = new ArrayList<>();
-		List<String> palos = Arrays.asList("OROS", "COPAS", "ESPADAS", "BASTOS");
-		for (String palo : palos) {
-			for(int j = 1; j <= 12; j++) {
-				if(j != 8 && j != 9) {
-					Carta carta = new Carta(palo, j);
-					baraja.add(carta);
+	public Baraja() {
+		try {
+			baraja = new ArrayList<>();
+			monton = new ArrayList<>();
+			List<String> palos = Arrays.asList("OROS", "COPAS", "ESPADAS", "BASTOS");
+			for (String palo : palos) {
+				for(int j = 1; j <= 12; j++) {
+					if(j != 8 && j != 9) {
+						Carta carta = new Carta(palo, j);
+						baraja.add(carta);
+					}
 				}
 			}
-		}
+		}catch(CreacionCartaException cce) {System.out.println("Error iniciando la baraja" + cce.getMessage());}
 	}
     
 	

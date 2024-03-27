@@ -2,6 +2,7 @@ package mus.logic;
 
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
+import mus.exceptions.OtraException;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.gameobjects.Mano;
 import mus.logic.gameobjects.PuntuadorMano;
@@ -24,11 +25,11 @@ public class Juego extends RondaCondicionada {
 		return (new PuntuadorMano(m1)).puntuarJuego() > (new PuntuadorMano(m2)).puntuarJuego();
 	}
 	
-	protected void sumarPunto() throws Exception{
+	protected void sumarPunto() throws OtraException{
 		punto.sumarPuntos();
 	}
 	
-	protected void jugarPunto() throws Exception, CommandExecuteException, OrdagoException{
+	protected void jugarPunto() throws OtraException, CommandExecuteException, OrdagoException{
 		punto.jugar();
 	}
 	

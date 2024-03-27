@@ -2,7 +2,7 @@ package mus.control.commands;
 
 import mus.exceptions.CommandParseException;
 import mus.logic.gameobjects.Jugador;
-import mus.logic.GameUser;
+import mus.logic.GameControl;
 import mus.logic.RondaDeJuego;
 import mus.view.Messages;
 
@@ -43,7 +43,7 @@ public class EnvidarCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(GameUser game, RondaDeJuego ronda, Jugador jugador){
-		return ronda.envidar(jugador, envite);
+	public boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador){
+		return game.envidar(ronda, jugador, envite);
 	}
 }

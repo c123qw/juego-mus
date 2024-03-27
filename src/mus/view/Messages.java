@@ -24,7 +24,9 @@ public class Messages {
 	
 	public static final String COMANDO_DESCONOCIDO = "Comando desconocido. Introduce un comando válido";
 	
-	public static final String MISSING_PARAM = "El comando %s espera un parámetro.";
+	public static final String ERROR_COMANDO = "Error parseando el comando: %s";
+	
+	public static final String MISSING_PARAM = "Se espera un parámetro.";
 	
 	public static final String NO_PARAMS = "El comando %s no espera ningún parametro. ERROR: %s";
 	
@@ -33,6 +35,10 @@ public class Messages {
 	public static final String EXPECTING_NUMBER = "El comando %s espera un valor numérico como parámetro. ERROR: %s";
 	
 	public static final String MAX_4_CARTAS = "Como máximo se pueden tirar 4 cartas. ERROR: %s";
+	
+	public static final String WRONG_CARD = "Se ha introducido una carta equivocada. ERROR:";
+	
+	public static final String CARTA_INEXISTENTE = "No existe la carta %s. ERROR:";
 	
 	public static final String PALO_INEXISTENTE = "No existe el palo %s";
 	

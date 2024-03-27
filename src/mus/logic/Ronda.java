@@ -2,6 +2,7 @@ package mus.logic;
 
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
+import mus.exceptions.OtraException;
 import mus.logic.gameobjects.Jugador;
 
 public abstract class Ronda {
@@ -21,7 +22,7 @@ public abstract class Ronda {
 		return game.getJugadorAt(pos);
 	}
 	
-	public abstract void jugar() throws Exception, CommandExecuteException, OrdagoException;
+	public abstract void jugar() throws OtraException, CommandExecuteException, OrdagoException;
 	
-	public abstract void sumarPuntos()throws Exception;
+	public abstract void sumarPuntos()throws OtraException;
 }

@@ -2,6 +2,7 @@ package mus.logic;
 
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.OrdagoException;
+import mus.exceptions.OtraException;
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
 import mus.view.Messages;
@@ -18,13 +19,13 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 		seJuegaPunto = false;
 	}
 	
-	public void jugar() throws Exception, CommandExecuteException, OrdagoException {
+	public void jugar() throws OtraException, CommandExecuteException, OrdagoException {
 		System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
 		if(seJuega())		jugarRonda();
 		if(seJuegaPunto)	jugarPunto();
 	}
 	
-	public void sumarPuntos()throws Exception {
+	public void sumarPuntos()throws OtraException {
 		if(seJuega)				addPuntosJugados();		//Se suman los puntos cuando ambas parjeas podían jugar la ronda(envites y puntos de la ronda)
 		else if (seSuman)		addPuntosNoJugados();	//Se suman los puntos cuando solo una pareja podía jugar la ronda(puntos en la mano en esa ronda)
 		else if(seJuegaPunto)	sumarPunto();			//Se suman los puntos cuando ninguna pareja podía jugar la ronda(en pares nada y en juego se suma el punto)
@@ -70,7 +71,7 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 	
 	protected abstract int puntosMano(Jugador jugador);
 	
-	protected abstract void jugarPunto() throws Exception, CommandExecuteException, OrdagoException;
+	protected abstract void jugarPunto() throws OtraException, CommandExecuteException, OrdagoException;
 	
-	protected abstract void sumarPunto() throws Exception;
+	protected abstract void sumarPunto() throws OtraException;
 }

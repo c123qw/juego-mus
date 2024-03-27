@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.Comparator;
 
 import mus.exceptions.CommandExecuteException;
+import mus.exceptions.OtraException;
 import mus.view.Messages;
 
 public class Mano {
@@ -25,7 +26,7 @@ public class Mano {
 		Arrays.fill(numPares, 0);
 	}
 	
-	public Mano(Mano mano) throws Exception{
+	public Mano(Mano mano) throws OtraException{
 		this();
 		for(Carta c : mano.mano)
 			this.add(c);
@@ -67,7 +68,7 @@ public class Mano {
 	}
 	
 		//MUTADORES
-	public void add(Carta carta) throws Exception {
+	public void add(Carta carta) throws OtraException {
 		if(!manoLlena()) {
 			actualizarSuma(carta);
 			actualizarPares(carta);
@@ -75,7 +76,7 @@ public class Mano {
 			if(mano.size() == MAX_CARTAS_MANO)
 				ordenarMano();
 		}
-		else throw new Exception(Messages.MANO_LLENA);
+		else throw new OtraException(Messages.MANO_LLENA);
 	}
 	
 	public void remove(Carta carta) throws CommandExecuteException{

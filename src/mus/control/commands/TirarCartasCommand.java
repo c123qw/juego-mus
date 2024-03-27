@@ -4,10 +4,11 @@ import java.util.ArrayList;
 
 import mus.exceptions.CommandExecuteException;
 import mus.exceptions.CommandParseException;
+import mus.exceptions.CreacionCartaException;
+import mus.exceptions.OtraException;
 import mus.logic.gameobjects.Carta;
-import mus.logic.gameobjects.Mano;
 import mus.logic.gameobjects.Jugador;
-import mus.logic.GameUser;
+import mus.logic.GameControl;
 import mus.logic.RondaDeJuego;
 import mus.view.Messages;
 
@@ -26,7 +27,7 @@ public class TirarCartasCommand extends Command{
 	}
 
 	@Override
-	public Command parse(String[] commandWords) throws Exception, CommandParseException {
+	public Command parse(String[] commandWords) throws CommandParseException {
 		try {
 		    if(matchCommandName(commandWords[0])){
 		    	if(commandWords.length == 1) 		throw new CommandParseException(String.format(Messages.MISSING_PARAM, getName()));
@@ -34,8 +35,13 @@ public class TirarCartasCommand extends Command{
 		    	numCartas = Integer.parseInt(commandWords[1]);
 		    	if(numCartas > 4)	throw new CommandParseException(String.format(Messages.MAX_4_CARTAS, numCartas));
 		    	if(numCartas != 4) {
-			    	for(int i = 0; i < numCartas*2; i+=2)
-			    		cartas.add(new Carta(commandWords[3+i], commandWords[2+i]));
+			    	for(int i = 0; i < numCartas*2; i+=2) {
+			    		try {
+			    			cartas.add(new Carta(commandWords[3+i], commandWords[2+i]));
+			    		} catch(CreacionCartaException cce) {
+			    			throw new CommandParseException(Messages.WRONG_CARD, cce);
+			    		}
+			    	}
 		    		
 		    	}
 		    	return this;
@@ -47,17 +53,7 @@ public class TirarCartasCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(GameUser game, RondaDeJuego ronda, Jugador jugador) throws Exception, CommandExecuteException{
-		if(numCartas == 4)		game.tirarseTodas(jugador);
-		Mano aux = new Mano(jugador.getMano());
-		try {
-			for (Carta c : cartas)
-				game.tirarCarta(c, jugador);
-		} catch(CommandExecuteException cee) {
-			game.setMano(jugador, aux);
-			System.out.println(cee.getMessage());
-			throw new CommandExecuteException();
-		}
-		return true;
+	public boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador) throws OtraException, CommandExecuteException{
+		return game.darseMus(jugador, numCartas, cartas);
 	}
 }

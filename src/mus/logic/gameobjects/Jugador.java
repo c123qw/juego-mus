@@ -2,6 +2,7 @@ package mus.logic.gameobjects;
 
 
 import mus.exceptions.CommandExecuteException;
+import mus.exceptions.OtraException;
 import mus.logic.GameUser;
 
 public class Jugador {
@@ -42,7 +43,7 @@ public class Jugador {
 		return mano;
 	}
 	
-	public void setMano(Mano mano) throws Exception{
+	public void setMano(Mano mano) throws OtraException{
 		this.mano = new Mano(mano);
 	}
 	
@@ -50,7 +51,7 @@ public class Jugador {
 		return mano.getNumCartas();
 	}
 	
-	public void recibirCarta(Carta carta) throws Exception {
+	public void recibirCarta(Carta carta) throws OtraException {
 		mano.add(carta);
 	}
 	
@@ -58,7 +59,7 @@ public class Jugador {
 		mano.remove(carta);
 	}
 	
-	public void tirarseTodas() throws CommandExecuteException{
+	public void tirarseTodas() {
 		for(int i = 0; i < mano.getNumCartas(); i++) {
 			Carta c = mano.getCarta(i);
 			game.anyadirMonton(c);
