@@ -32,6 +32,29 @@ public class Game implements GameRondas, GameUser{
         pos_mano = 0;
     }
     
+    public void jugar() throws Exception{
+        while (!hayGanador()) {
+        	repartir();
+        	rondas = initRondas();
+        	System.out.println("///////////////////////////////////////////");
+            System.out.println(this);
+            
+            for (Ronda ronda : rondas) {
+            	try {
+                	ronda.jugar();
+                	System.out.println(this);
+                    if (hayGanador())
+                        break;
+            	} catch(OrdagoException e) {
+            		ronda.sumarPuntos();
+            		break;
+            	}catch(CommandExecuteException e) {}
+            }
+            if(!hayGanador())
+            	sumarPuntos();
+        }
+    }
+    
     // 	MÉTODOS DE LA INTERFAZ GameRondas
     public boolean sonPareja(Jugador j1, Jugador j2) {
 		return j1.esParejaDe(j2);
@@ -105,6 +128,7 @@ public class Game implements GameRondas, GameUser{
     }
     
     
+    
     //  MÉTODOS INICIALIZADORES AUXILIARES
     private void initBaraja() throws Exception{
     	baraja = new Baraja();
@@ -130,33 +154,17 @@ public class Game implements GameRondas, GameUser{
     
     
     
-    //Métodos observadores
-    
-    public Baraja getBaraja() {
-    	return baraja;
-    }
-    
-    public ArrayList <Jugador> getJugadores(){
-    	return jugadores;
-    }
-	
-	public boolean hayGanador(){
+	//  MÉTODOS AUXILIARES
+	private boolean hayGanador(){
         return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
     }
-	
-	public void mostrarMarcador() {
-		System.out.println(equipo1);
-		System.out.println(equipo2);		
-	}
-	
-	//Métodos mutadores	
+		
 	private void cambiarMano() {
 		pos_mano = (pos_mano + 1) % NUM_JUGADORES;
 	}
     
-    
-    //Métodos para repartir
-    public void repartir() throws Exception{
+    private void repartir() throws Exception{
+    	tirarseCartas();
     	cambiarMano();
     	initBaraja();
     	baraja.barajar();
@@ -168,12 +176,12 @@ public class Game implements GameRondas, GameUser{
     	}
     }
     
-    public void tirarseCartas() throws CommandExecuteException{
+    private void tirarseCartas() throws CommandExecuteException{
 		for (int j = 0; j < Game.NUM_JUGADORES; j++)
 			tirarseTodas(getJugadorAt(j));
     }
     
-	public void sumarPuntos() throws Exception{
+	private void sumarPuntos() throws Exception{
 		for (Ronda ronda : rondas) {			
         	ronda.sumarPuntos();
         	mostrarMarcador();
@@ -182,44 +190,10 @@ public class Game implements GameRondas, GameUser{
 		}
 	}
 	
-	public void jugar() throws Exception{
-        while (!hayGanador()) {
-        	repartir();
-        	rondas = initRondas();
-        	System.out.println("///////////////////////////////////////////");
-            System.out.println(this);
-            
-            for (Ronda ronda : rondas) {
-            	try {
-                	ronda.jugar();
-                	System.out.println(this);
-                    if (hayGanador())
-                        break;
-            	} catch(OrdagoException e) {
-            		ronda.sumarPuntos();
-            		break;
-            	}catch(CommandExecuteException e) {
-            		
-            	}
-            }
-            if(!hayGanador())
-            	sumarPuntos();
-            try {
-            	tirarseCartas();
-            } catch(CommandExecuteException e) {}
-            
-        }
-    }
-	
-	public void mostrarManos() {
-		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = getJugadorAt(i);
-			if(i == 0)
-				System.out.println(String.format("Mano: %s", jugador));
-			else
-				System.out.println(jugador);
-		}
-	}	
+	private void mostrarMarcador() {
+		System.out.println(equipo1);
+		System.out.println(equipo2);		
+	}
 	
 	public String toString() {
 		StringBuilder game = new StringBuilder();
