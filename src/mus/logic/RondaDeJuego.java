@@ -28,7 +28,7 @@ public abstract class RondaDeJuego extends Ronda{
 	protected boolean robada;
 	private boolean hayOrdago;
 	
-	public RondaDeJuego(Game game, String nombre){
+	public RondaDeJuego(GameRondas game, String nombre){
 		super(game, nombre);
 		jugadorApuesta = null;
 		apuestaAnterior = 0;

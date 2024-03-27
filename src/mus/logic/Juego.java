@@ -9,7 +9,7 @@ import mus.logic.gameobjects.PuntuadorMano;
 public class Juego extends RondaCondicionada {
 	private Punto punto;
 	
-	public Juego(Game game){
+	public Juego(GameRondas game){
 		super(game, "JUEGO");
 		punto = new Punto(game);
 	}

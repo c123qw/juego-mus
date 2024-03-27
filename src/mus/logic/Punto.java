@@ -6,7 +6,7 @@ import mus.logic.gameobjects.PuntuadorMano;
 
 public class Punto extends RondaNoCondicionada{
 	public static final int MIEDO = 1;
-	public Punto(Game game){
+	public Punto(GameRondas game){
 		super(game, "PUNTO");
 	}
 	

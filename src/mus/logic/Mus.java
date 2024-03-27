@@ -17,7 +17,7 @@ public class Mus extends Ronda {
 	public static final List<Command> availableCommands = Arrays.asList(new MusCommand(), new CortarCommand());
 	public static final List<Command> tirarCartas = Arrays.asList(new TirarCartasCommand());
 	
-	public Mus(Game game){
+	public Mus(GameRondas game){
 		super(game, "MUS");
 	}
 	

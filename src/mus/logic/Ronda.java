@@ -5,10 +5,10 @@ import mus.exceptions.OrdagoException;
 import mus.logic.gameobjects.Jugador;
 
 public abstract class Ronda {
-	protected Game game;
+	protected GameRondas game;
 	protected String nombre;
 	
-	public Ronda(Game game, String nombre){
+	public Ronda(GameRondas game, String nombre){
 		this.game = game;
 		this.nombre = nombre;
 	}

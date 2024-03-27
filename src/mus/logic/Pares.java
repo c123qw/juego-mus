@@ -5,7 +5,7 @@ import mus.logic.gameobjects.Mano;
 import mus.logic.gameobjects.PuntuadorMano;
 
 public class Pares extends RondaCondicionada {
-	public Pares(Game game){
+	public Pares(GameRondas game){
 		super(game, "PARES");
 	}
 

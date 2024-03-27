@@ -11,7 +11,7 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 	private boolean seJuegaPunto;
 	private boolean seSuman;
 	
-	public RondaCondicionada(Game game, String nombre){
+	public RondaCondicionada(GameRondas game, String nombre){
 		super(game, nombre);
 		seJuega = false;
 		seSuman = false;

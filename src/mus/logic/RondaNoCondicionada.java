@@ -7,7 +7,7 @@ import mus.logic.gameobjects.Jugador;
 import mus.view.Messages;
 
 public abstract class RondaNoCondicionada extends RondaDeJuego{	
-	public RondaNoCondicionada(Game game, String nombre){
+	public RondaNoCondicionada(GameRondas game, String nombre){
 		super(game, nombre);
 	}
 	
