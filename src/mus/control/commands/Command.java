@@ -2,7 +2,7 @@ package mus.control.commands;
 
 import mus.exceptions.CommandParseException;
 import mus.exceptions.OrdagoException;
-import mus.exceptions.TirarCartaException;
+import mus.exceptions.gameObjects.TirarCartaException;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.GameControl;
 import mus.logic.RondaDeJuego;

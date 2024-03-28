@@ -8,7 +8,7 @@ import mus.control.commands.CortarCommand;
 import mus.control.commands.MusCommand;
 import mus.control.commands.TirarCartasCommand;
 import mus.exceptions.OrdagoException;
-import mus.exceptions.RecibirCartaException;
+import mus.exceptions.gameObjects.JugadorException;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.gameobjects.Mano;
 import mus.view.Messages;
@@ -53,7 +53,7 @@ public class Mus extends Ronda {
 	    		for (int j = 0; j < cartas_a_repartir; j++)
 	    			repartirCarta(jug);
 			}
-		}catch(RecibirCartaException rce) {System.out.println("Error al repartir tras mus" + rce.getMessage() + rce.getCause().getMessage());}
+		}catch(JugadorException rce) {System.out.println("Error al repartir tras mus" + rce.getMessage() + rce.getCause().getMessage());}
 	}
 	
 	private boolean quiereMus(Jugador jugador){
@@ -75,7 +75,7 @@ public class Mus extends Ronda {
 		return game.getNumCartas(jugador);
 	}
 	
-	private void repartirCarta(Jugador jugador) throws RecibirCartaException {
+	private void repartirCarta(Jugador jugador) throws JugadorException {
 		game.repartirCarta(jugador);
 	}
 }

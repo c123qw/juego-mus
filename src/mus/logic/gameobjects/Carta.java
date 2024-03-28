@@ -1,18 +1,17 @@
 package mus.logic.gameobjects;
 
-import mus.exceptions.CreacionCartaException;
-import mus.exceptions.NoExisteNumeroException;
-import mus.exceptions.NoExistePaloException;
+import mus.exceptions.gameObjects.CreacionCartaException;
+import mus.exceptions.gameObjects.NoExisteNumeroException;
+import mus.exceptions.gameObjects.NoExistePaloException;
 import mus.view.Messages;
 
 public class Carta {
 	private enum Palo {OROS, COPAS, ESPADAS, BASTOS};
 	
-	private Palo palo;		//Palo de la carta
+	private Palo palo;			//Palo de la carta
 	private int numero;			//Número de la carta
 	private int valor;			//Valor de la carta. Es igual al número menos en los siguientes casos: (num 2 = 3);(num 3 = 10);(figuras=10)
 	private int escalaValor;	//(1 y 2 -> 1); (4 -> 2); (5 -> 3); (6 -> 4); (7 -> 5); (10 -> 6); (11 -> 7); (12 y 3 -> 8) 
-	
 	
 	
 	//	CONSTRUCTORES
@@ -38,8 +37,7 @@ public class Carta {
 		}
 	}
 	
-	
-	//MÉTODO AUXILIAR PARA CONSTRUCTORES
+		//MÉTODO AUXILIAR PARA CONSTRUCTORES
 	private void inicializarCarta(Palo palo, int numero)  throws CreacionCartaException {
 		try {
 			this.palo = palo;
@@ -76,7 +74,7 @@ public class Carta {
 	public boolean equalsEscalaValor(Carta c) {
 		return escalaValor == c.escalaValor;
 	}
-	
+
 	
 	
 	//  MÉTODOS AUXILIARES PRIVADOS Y ESTÁTICOS
@@ -100,7 +98,6 @@ public class Carta {
 		if (numero == 1 || numero == 2)	return 1;
 		else if(numero == 3) return 8;
 		else if(numero >= 4 && numero <= 7) return numero - 2;
-		
 		return numero - 4;
 	}
 }

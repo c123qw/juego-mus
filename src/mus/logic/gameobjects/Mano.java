@@ -5,9 +5,11 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 
-import mus.exceptions.AddCartaManoException;
-import mus.exceptions.CartaInvalidaException;
-import mus.exceptions.NoTieneCartasException;
+import mus.exceptions.gameObjects.AddCartaManoException;
+import mus.exceptions.gameObjects.ManoException;
+import mus.exceptions.gameObjects.ManoVaciaException;
+import mus.exceptions.gameObjects.NoTienesCartaException;
+import mus.exceptions.gameObjects.RemoveCartaManoException;
 import mus.view.Messages;
 
 public class Mano {
@@ -32,7 +34,7 @@ public class Mano {
 		try {
 			for(Carta c : mano.mano)
 				this.add(c);
-		}catch(AddCartaManoException acme) {System.out.println("Error en el contructor de copia de Mano al copiar" + mano);}
+		}catch(ManoException acme) {System.out.println("Error en el contructor de copia de Mano al copiar." + acme);} //Esto no debería suceder nunca
 	}
 	
 	
@@ -79,10 +81,10 @@ public class Mano {
 			if(mano.size() == MAX_CARTAS_MANO)
 				ordenarMano();
 		}
-		else throw new AddCartaManoException(Messages.MANO_LLENA);
+		else throw new AddCartaManoException(String.format(Messages.MANO_LLENA, this));
 	}
 	
-	public void remove(Carta carta) throws NoTieneCartasException, CartaInvalidaException{
+	public void remove(Carta carta) throws RemoveCartaManoException{
 		if(tieneCartas()) {
 			for (Carta c : mano) {
 				if(c.equals(carta)) {
@@ -92,9 +94,9 @@ public class Mano {
 					return;
 				}
 			}
-			throw new CartaInvalidaException(String.format(Messages.CARTA_INVALIDA, carta));
+			throw new NoTienesCartaException(String.format(Messages.NO_TIENES_CARTA, this, carta));
 		}
-		else throw new NoTieneCartasException(Messages.NO_TIENE_CARTAS);
+		else throw new ManoVaciaException(Messages.MANO_VACIA);
 	}
 	
 		//MOSTRAR POR PANTALLA
@@ -102,6 +104,7 @@ public class Mano {
 		StringBuilder m = new StringBuilder();
 		for (Carta c : mano)
 			m.append(c).append("-");
+		m.deleteCharAt(m.length() - 1);
 		return m.toString();
 	}
 

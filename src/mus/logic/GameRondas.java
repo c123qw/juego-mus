@@ -4,7 +4,7 @@ import java.util.List;
 
 import mus.control.commands.Command;
 import mus.exceptions.OrdagoException;
-import mus.exceptions.RecibirCartaException;
+import mus.exceptions.gameObjects.JugadorException;
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
 
@@ -19,7 +19,7 @@ public interface GameRondas {
 	
 	public void addPuntos(Equipo equipo, int puntos);
 	
-	public void repartirCarta(Jugador jugador) throws RecibirCartaException;
+	public void repartirCarta(Jugador jugador) throws JugadorException;
 	
 	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException;	
 }

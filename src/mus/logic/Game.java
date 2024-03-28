@@ -6,8 +6,7 @@ import java.util.List;
 import mus.control.Controller;
 import mus.control.commands.Command;
 import mus.exceptions.OrdagoException;
-import mus.exceptions.RecibirCartaException;
-import mus.exceptions.TirarCartaException;
+import mus.exceptions.gameObjects.JugadorException;
 import mus.logic.gameobjects.*;
 
 public class Game implements GameRondas, GameUser{
@@ -66,13 +65,13 @@ public class Game implements GameRondas, GameUser{
 		return false;
 	}
 	
-	public boolean darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws TirarCartaException{
+	public boolean darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws JugadorException{
 		if(numCartas == 4)		tirarseTodas(jugador);
 		Mano aux = new Mano(jugador.getMano());
 		try {
 			for (Carta c : cartas)
 				tirarCarta(c, jugador);
-		} catch(TirarCartaException tce) {
+		} catch(JugadorException tce) {
 			setMano(jugador, aux);
 			throw tce;
 		}
@@ -130,9 +129,12 @@ public class Game implements GameRondas, GameUser{
 		equipo.addPuntos(puntos);
 	}
 
-	public void repartirCarta(Jugador jugador) throws RecibirCartaException {
-    	Carta carta = baraja.repartirCarta();
-    	jugador.recibirCarta(carta);
+	public void repartirCarta(Jugador jugador) throws JugadorException {
+    	try{
+    		jugador.recibirCarta(baraja.repartirCarta());
+    	}catch(JugadorException je) {
+    		throw je;
+    	}
     }
 	
 	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException{
@@ -146,9 +148,13 @@ public class Game implements GameRondas, GameUser{
     	jugador.tirarseTodas();
     }
 	
-    public void tirarCarta(Carta carta, Jugador jugador) throws TirarCartaException{
-    	jugador.tirarCarta(carta);
-    	anyadirMonton(carta);
+    public void tirarCarta(Carta carta, Jugador jugador) throws JugadorException{
+    	try{
+    		jugador.tirarCarta(carta);
+    		anyadirMonton(carta);
+    	}catch(JugadorException je) {
+    		throw je;
+    	}
     }
 	
     public void anyadirMonton(Carta carta) {
@@ -207,7 +213,7 @@ public class Game implements GameRondas, GameUser{
         			repartirCarta(jugador);
         		}
         	}
-    	}catch(RecibirCartaException rce) {System.out.println("Error al repartir" + rce.getMessage() + rce.getCause().getMessage());}
+    	}catch(JugadorException rce) {System.out.println("Error al repartir" + rce.getMessage() + rce.getCause().getMessage());}
     }
     
     private void tirarseCartas(){

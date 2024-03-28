@@ -1,8 +1,8 @@
 package mus.logic.gameobjects;
 
-import mus.exceptions.AddCartaManoException;
-import mus.exceptions.RecibirCartaException;
-import mus.exceptions.TirarCartaException;
+import mus.exceptions.gameObjects.ManoException;
+import mus.exceptions.gameObjects.RecibirCartaException;
+import mus.exceptions.gameObjects.TirarCartaException;
 import mus.logic.GameUser;
 import mus.view.Messages;
 
@@ -55,25 +55,22 @@ public class Jugador {
 	public void recibirCarta(Carta carta) throws RecibirCartaException {
 		try{
 			mano.add(carta);
-		}catch(AddCartaManoException acme) {
-			throw new RecibirCartaException(String.format(Messages.ERROR_RECIBIR_CARTA, nombre, mano, carta), acme);
+		}catch(ManoException acme) {
+			throw new RecibirCartaException(String.format(Messages.ERROR_RECIBIR_CARTA, nombre, carta), acme);
 		}
-		
 	}
 	
 	public void tirarCarta(Carta carta) throws TirarCartaException{
 		try{
 			mano.remove(carta);
-		}catch(Exception e) {
-			throw new TirarCartaException(String.format(Messages.ERROR_TIRAR_CARTA, nombre, mano, carta), e);
+		}catch(ManoException e) {
+			throw new TirarCartaException(String.format(Messages.ERROR_TIRAR_CARTA, nombre, carta), e);
 		}
 	}
 	
 	public void tirarseTodas() {
-		for(int i = 0; i < mano.getNumCartas(); i++) {
-			Carta c = mano.getCarta(i);
-			game.anyadirMonton(c);
-		}
+		for(int i = 0; i < mano.getNumCartas(); i++)
+			game.anyadirMonton(mano.getCarta(i));
 		mano = new Mano();
 	}
 

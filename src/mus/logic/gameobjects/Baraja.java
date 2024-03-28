@@ -1,7 +1,8 @@
 package mus.logic.gameobjects;
+
 import java.util.List;
 
-import mus.exceptions.CreacionCartaException;
+import mus.exceptions.gameObjects.CreacionCartaException;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,7 +25,7 @@ public class Baraja {
 					}
 				}
 			}
-		}catch(CreacionCartaException cce) {System.out.println("Error iniciando la baraja" + cce.getMessage());}
+		}catch(CreacionCartaException cce) {System.out.println("Error iniciando la baraja" + cce);}	//Esto no debería suceder nunca
 	}
     
 	

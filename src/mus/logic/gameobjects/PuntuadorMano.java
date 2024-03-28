@@ -40,7 +40,6 @@ public class PuntuadorMano {
 		if(tipoPares == 1)		return numPares[0];
 		if(tipoPares == 2)		return 8 + numPares[0];
 		if(tipoPares == 3)		return 16 + puntuarTercerDigito(numPares[0]-1) + numPares[1];
-		
 		return 0;
 	}
 	
@@ -57,12 +56,9 @@ public class PuntuadorMano {
 	}
 	
 	public int puntosJuego() {
-		if(suma == 31)
-			return 3;
-		else if (suma >= 32 && suma <= 40)
-			return 2;
-		
-		return 0;
+		if(suma == 31)							return 3;
+		else if (suma >= 32 && suma <= 40)		return 2;
+		else									return 0;
 	}
 	
 	public int puntosPares() {

@@ -3,8 +3,8 @@ package mus.control.commands;
 import java.util.ArrayList;
 
 import mus.exceptions.CommandParseException;
-import mus.exceptions.CreacionCartaException;
-import mus.exceptions.TirarCartaException;
+import mus.exceptions.gameObjects.CreacionCartaException;
+import mus.exceptions.gameObjects.TirarCartaException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.GameControl;

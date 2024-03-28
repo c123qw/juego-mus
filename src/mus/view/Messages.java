@@ -1,5 +1,6 @@
 package mus.view;
 
+import mus.logic.gameobjects.Mano;
 import mus.view.Messages;
 
 public class Messages {
@@ -9,8 +10,6 @@ public class Messages {
 	public static final String MUS = "%s quieres darte mus? ([M]us/[C]ortar)";
 	
 	public static final String TIRAR_CARTAS = "%s, ¿que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4 O))";
-	
-	public static final String CARTA_INVALIDA = "No tienes la carta %s";
 	
 	public static final String ENVITE_INICIAL = "%s que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago";
 	
@@ -40,17 +39,24 @@ public class Messages {
 	
 	public static final String WRONG_CARD = "Se ha introducido una carta equivocada. ERROR:";
 	
-	public static final String CARTA_INEXISTENTE = "No existe la carta %s. ERROR:";
+	
+	//EXCEPCIONES
+		//CARTA
+	public static final String CARTA_INEXISTENTE = "No existe la carta %s de %s";
 	
 	public static final String PALO_INEXISTENTE = "No existe el palo %s";
 	
-	public static final String NUMERO_INEXISTENTE = "No existe una carta de número %s";
+	public static final String NUMERO_INEXISTENTE = "No existe una carta con el número %s";
 	
-	public static final String NO_TIENE_CARTAS = "No se puede eliminar la carta porque no hay cartas en la mano";
+		//MANO
+	public static final String MANO_LLENA = "No se puede añadir una carta porque la mano (%s) ya tiene" + Mano.MAX_CARTAS_MANO + "cartas";
 	
-	public static final String MANO_LLENA = "No se puede añadir una carta porque la mano ya está completa";
+	public static final String MANO_VACIA = "No se puede eliminar la carta porque la mano está vacía";
 	
-	public static final String ERROR_RECIBIR_CARTA = "El jugador %s(MANO:%s) no puede recibir la carta %s";
+	public static final String NO_TIENES_CARTA = "La mano %s no tienes la carta %s";
 	
-	public static final String ERROR_TIRAR_CARTA = "El jugador %s(MANO:%s) no puede tirar la carta %s";
+		//JUGADOR
+	public static final String ERROR_RECIBIR_CARTA = "El jugador %s no puede recibir la carta %s";
+	
+	public static final String ERROR_TIRAR_CARTA = "El jugador %s no puede tirar la carta %s";
 }

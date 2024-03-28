@@ -3,7 +3,7 @@ package mus.logic;
 import java.util.ArrayList;
 
 import mus.exceptions.OrdagoException;
-import mus.exceptions.TirarCartaException;
+import mus.exceptions.gameObjects.TirarCartaException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
 
