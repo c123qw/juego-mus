@@ -18,6 +18,7 @@ import mus.view.Messages;
 public abstract class RondaDeJuego extends Ronda{
 	public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
 	public static final List<Command> commandsRespuestaEnvite = Arrays.asList(new PasarCommand(), new VerCommand(), new SubirCommand(), new OrdagoCommand());
+	public static final List<Command> commandsRespuestaEnviteOrdago = Arrays.asList(new PasarCommand(), new VerCommand(), new OrdagoCommand());
 
 	protected Jugador jugadorApuesta;
 	protected int apuestaAnterior;
@@ -75,7 +76,8 @@ public abstract class RondaDeJuego extends Ronda{
 	}
 	
 	private boolean respuestaEnvite(Jugador jugador) throws OrdagoException {
-		return game.pedirComando(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
+		if(!hayOrdago)	return game.pedirComando(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
+		else			return game.pedirComando(this, jugador, Messages.RESPUESTA_ENVITE_ORDAGO, RondaDeJuego.commandsRespuestaEnviteOrdago);
 	}
 	
 	public boolean envidar(Jugador jugador, int envite) {

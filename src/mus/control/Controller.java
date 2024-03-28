@@ -23,7 +23,7 @@ public class Controller {
 	}
 	
 	public void run() {
-    	game.jugar();
+		game.jugar();
 	}
 	
 	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> availableCommands) throws OrdagoException {

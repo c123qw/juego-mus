@@ -13,6 +13,8 @@ public class Messages {
 	
 	public static final String RESPUESTA_ENVITE = "%s que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago";
 	
+	public static final String RESPUESTA_ENVITE_ORDAGO = "%s que quieres hacer?([P]asar/[V]er/[O]rdago";
+	
 	// INFO PARTIDA
 	public static final String EMPIEZA_RONDA = "\n###############    COMIENZA LA RONDA DE %s    ###############";
 	
