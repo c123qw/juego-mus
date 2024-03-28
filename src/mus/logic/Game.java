@@ -214,7 +214,8 @@ public class Game implements GameRondas, GameUser{
     }
     
 	private void sumarPuntos() {
-		for (Ronda ronda : rondas) {			
+		for (Ronda ronda : rondas) {
+			System.out.println("\n" + ronda.getNombre());
         	ronda.sumarPuntos();
         	mostrarMarcador();
         	if (hayGanador())

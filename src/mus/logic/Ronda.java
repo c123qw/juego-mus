@@ -12,6 +12,10 @@ public abstract class Ronda {
 		this.nombre = nombre;
 	}
 	
+	public String getNombre() {
+		return nombre;
+	}
+	
 	protected int getMano() {
 		return game.getMano();
 	}
