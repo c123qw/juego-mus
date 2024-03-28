@@ -14,7 +14,7 @@ public abstract class MusGameException extends Exception {
     
     public String toString() {
     	StringBuilder exception = new StringBuilder();
-    	Throwable causa = getCause();
+    	Throwable causa = this;
     	while(causa != null) {
     		exception.append(causa.getMessage()).append("\n");
     		causa = causa.getCause();

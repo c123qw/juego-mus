@@ -29,10 +29,11 @@ public class TirarCartasCommand extends Command{
 	public Command parse(String[] commandWords) throws CommandParseException {
 		try {
 		    if(matchCommandName(commandWords[0])){
-		    	if(commandWords.length == 1) 		throw new CommandParseException(String.format(Messages.MISSING_PARAM, getName()));
+		    	if(commandWords.length == 1) 					throw new CommandParseException(String.format(Messages.MISSING_PARAM, getName()));
 		    	cartas = new ArrayList<>();
 		    	numCartas = Integer.parseInt(commandWords[1]);
-		    	if(numCartas > 4)	throw new CommandParseException(String.format(Messages.MAX_4_CARTAS, numCartas));
+		    	if(numCartas > 4)								throw new CommandParseException(String.format(Messages.MAX_4_CARTAS, numCartas));
+		    	if(commandWords.length - 2 != numCartas * 2) 	throw new CommandParseException(String.format(Messages.NUMERO_CARTAS_INCORRECTO, numCartas));
 		    	if(numCartas != 4) {
 			    	for(int i = 0; i < numCartas*2; i+=2) {
 			    		try {
