@@ -59,4 +59,7 @@ public class Messages {
 	public static final String ERROR_RECIBIR_CARTA = "El jugador %s no puede recibir la carta %s";
 	
 	public static final String ERROR_TIRAR_CARTA = "El jugador %s no puede tirar la carta %s";
+	
+		//GAME
+	public static final String ERROR_REPARTIR_CARTA = "Error repartiendo carta al jugador %s";
 }

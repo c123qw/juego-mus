@@ -6,8 +6,10 @@ import java.util.List;
 import mus.control.Controller;
 import mus.control.commands.Command;
 import mus.exceptions.OrdagoException;
+import mus.exceptions.RepartirCartaException;
 import mus.exceptions.gameObjects.JugadorException;
 import mus.logic.gameobjects.*;
+import mus.view.Messages;
 
 public class Game implements GameRondas, GameUser{
 	public static final int PUNTUACION_VICTORIA = 40;
@@ -129,11 +131,11 @@ public class Game implements GameRondas, GameUser{
 		equipo.addPuntos(puntos);
 	}
 
-	public void repartirCarta(Jugador jugador) throws JugadorException {
+	public void repartirCarta(Jugador jugador) throws RepartirCartaException {
     	try{
     		jugador.recibirCarta(baraja.repartirCarta());
     	}catch(JugadorException je) {
-    		throw je;
+    		throw new RepartirCartaException(String.format(Messages.ERROR_REPARTIR_CARTA, jugador), je);
     	}
     }
 	
@@ -143,27 +145,10 @@ public class Game implements GameRondas, GameUser{
     
     
     
-	//  MÉTODOS DE LA INTERFAZ GameUser   
-	public void tirarseTodas(Jugador jugador) {
-    	jugador.tirarseTodas();
-    }
-	
-    public void tirarCarta(Carta carta, Jugador jugador) throws JugadorException{
-    	try{
-    		jugador.tirarCarta(carta);
-    		anyadirMonton(carta);
-    	}catch(JugadorException je) {
-    		throw je;
-    	}
-    }
-	
+	//  MÉTODOS DE LA INTERFAZ GameUser   	
     public void anyadirMonton(Carta carta) {
     	baraja.anyadirMonton(carta);
     }
-    
-	public void setMano(Jugador jugador, Mano mano) {
-		jugador.setMano(mano);
-	}
     
 	
 	
@@ -208,18 +193,36 @@ public class Game implements GameRondas, GameUser{
     	baraja.barajar();
     	try {
     		for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
-        		for (int j = 0; j < Game.NUM_JUGADORES; j++) {
-        			Jugador jugador = getJugadorAt(j);
-        			repartirCarta(jugador);
-        		}
+        		for (int j = 0; j < Game.NUM_JUGADORES; j++)
+        			repartirCarta(getJugadorAt(j));
         	}
-    	}catch(JugadorException rce) {System.out.println("Error al repartir" + rce.getMessage() + rce.getCause().getMessage());}
+    	}catch(RepartirCartaException rce) {
+    		System.out.println(rce);
+    	}
     }
     
     private void tirarseCartas(){
 		for (int j = 0; j < Game.NUM_JUGADORES; j++)
 			tirarseTodas(getJugadorAt(j));
     }
+    
+    private void tirarseTodas(Jugador jugador) {
+    	jugador.tirarseTodas();
+    }
+	
+    private void tirarCarta(Carta carta, Jugador jugador) throws JugadorException{
+    	try{
+    		jugador.tirarCarta(carta);
+    		anyadirMonton(carta);
+    	}catch(JugadorException je) {
+    		//throw new RepartirCartaException(String.format(Messages.ERROR_REPARTIR_CARTA, jugador), je);
+    		throw je;
+    	}
+    }
+    
+	private void setMano(Jugador jugador, Mano mano) {
+		jugador.setMano(mano);
+	}
     
 	private void sumarPuntos() {
 		for (Ronda ronda : rondas) {			
