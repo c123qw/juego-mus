@@ -97,7 +97,6 @@ public class Game implements GameRondas, GameUser{
 	}
 	
 	
-	
     // 	MÉTODOS DE LA INTERFAZ GameRondas
     public boolean sonPareja(Jugador j1, Jugador j2) {
 		return j1.esParejaDe(j2);
@@ -146,6 +145,8 @@ public class Game implements GameRondas, GameUser{
     	baraja.anyadirMonton(carta);
     }
     
+    
+    //	OTROS MÉTODOS PÚBLICOS
     public String toString() {
 		StringBuilder game = new StringBuilder();
 		game.append(equipo1).append("\n");

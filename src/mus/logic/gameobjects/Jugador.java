@@ -46,10 +46,6 @@ public class Jugador {
 		return mano;
 	}
 	
-	public void setMano(Mano mano) {
-		this.mano = new Mano(mano);
-	}
-	
 	public int getNumCartas() {
 		return mano.getNumCartas();
 	}

@@ -53,14 +53,14 @@ public class Mus extends Ronda {
 	    		for (int j = 0; j < cartas_a_repartir; j++)
 	    			repartirCarta(jug);
 			}
-		}catch(RepartirCartaException rce) {System.out.println("Error al repartir tras mus" + rce.getMessage() + rce.getCause().getMessage());}
+		}catch(RepartirCartaException rce) {System.out.println(rce);}		//Esto no debería pasar nunca
 	}
 	
 	private boolean quiereMus(Jugador jugador){
 		try{
 			return game.pedirComando(null, jugador, Messages.MUS, Mus.availableCommands);
 		}catch(OrdagoException oe) {
-			System.out.println("HA HABIDO ORDAGO EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA");
+			System.out.println("HA HABIDO ORDAGO EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA" + oe);		//Esto no debería pasar nunca
 			return true;
 		}
 	}
@@ -68,7 +68,9 @@ public class Mus extends Ronda {
 	private void darseMus(Jugador jugador){
 		try {
 			game.pedirComando(null, jugador, Messages.TIRAR_CARTAS, Mus.tirarCartas);
-		}catch(OrdagoException oe) {}
+		}catch(OrdagoException oe) {
+			System.out.println("HA HABIDO ORDAGO AL TIRAR CARTAS EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA" + oe);		//Esto no debería pasar nunca
+		}
 	}
 	
 	private int getNumCartas(Jugador jugador) {

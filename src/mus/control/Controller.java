@@ -6,8 +6,8 @@ import java.util.Scanner;
 import mus.control.commands.Command;
 import mus.control.commands.CommandGenerator;
 import mus.exceptions.CommandParseException;
+import mus.exceptions.DarseMusException;
 import mus.exceptions.OrdagoException;
-import mus.exceptions.gameObjects.TirarCartaException;
 import mus.logic.Game;
 import mus.logic.GameControl;
 import mus.logic.RondaDeJuego;
@@ -32,10 +32,10 @@ public class Controller {
 			Command c = new CommandGenerator(availableCommands).parse(words);
 			return c.execute((GameControl) game, ronda, jugador);
 		} catch(CommandParseException cpe) {
-			System.out.println(cpe.getMessage());
+			System.out.println(cpe);
 			return pedirComando(ronda, jugador, msg, availableCommands);
-		} catch(TirarCartaException tce) {
-			System.out.println(tce.getMessage());
+		} catch(DarseMusException tce) {
+			System.out.println(tce);
 			return pedirComando(ronda, jugador, msg, availableCommands);
 		}
 	}

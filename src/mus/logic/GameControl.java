@@ -2,8 +2,8 @@ package mus.logic;
 
 import java.util.ArrayList;
 
+import mus.exceptions.DarseMusException;
 import mus.exceptions.OrdagoException;
-import mus.exceptions.gameObjects.TirarCartaException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
 
@@ -13,7 +13,7 @@ public interface GameControl {
 	public boolean mus();
 	public boolean cortar();
 	
-	public boolean darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws TirarCartaException;
+	public boolean darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws DarseMusException;
 	
 	public boolean pasar();
 	public boolean envidar(RondaDeJuego ronda, Jugador jugador, int envite);

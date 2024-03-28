@@ -3,8 +3,8 @@ package mus.control.commands;
 import java.util.ArrayList;
 
 import mus.exceptions.CommandParseException;
+import mus.exceptions.DarseMusException;
 import mus.exceptions.gameObjects.CreacionCartaException;
-import mus.exceptions.gameObjects.TirarCartaException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.GameControl;
@@ -51,7 +51,7 @@ public class TirarCartasCommand extends Command{
 	}
 
 	@Override
-	public boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador) throws TirarCartaException{
+	public boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador) throws DarseMusException{
 		return game.darseMus(jugador, numCartas, cartas);
 	}
 }
