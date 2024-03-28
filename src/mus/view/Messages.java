@@ -37,9 +37,11 @@ public class Messages {
 	
 	public static final String MAX_4_CARTAS = "Como máximo se pueden tirar 4 cartas. ERROR: %s";
 	
+	public static final String NEG_NUM_CARTAS = "No puedes tirar un numero de cartas negativo. ERROR: %s";
+	
 	public static final String NUMERO_CARTAS_INCORRECTO = "No has introducido el número de cartas que has dicho que querías tirar. Introduce %s cartas";
 	
-	public static final String WRONG_CARD = "Se ha introducido una carta equivocada. ERROR:";
+	public static final String WRONG_CARD = "Se ha introducido una carta equivocada.";
 	
 	
 	//EXCEPCIONES
