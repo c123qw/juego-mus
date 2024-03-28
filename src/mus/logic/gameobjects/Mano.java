@@ -5,11 +5,11 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 
-import mus.exceptions.gameObjects.AddCartaManoException;
-import mus.exceptions.gameObjects.ManoException;
-import mus.exceptions.gameObjects.ManoVaciaException;
-import mus.exceptions.gameObjects.NoTienesCartaException;
-import mus.exceptions.gameObjects.RemoveCartaManoException;
+import mus.exceptions.gameObjectsExceptions.AddCartaManoException;
+import mus.exceptions.gameObjectsExceptions.ManoException;
+import mus.exceptions.gameObjectsExceptions.ManoVaciaException;
+import mus.exceptions.gameObjectsExceptions.NoTienesCartaException;
+import mus.exceptions.gameObjectsExceptions.RemoveCartaManoException;
 import mus.view.Messages;
 
 public class Mano {

@@ -2,7 +2,7 @@ package mus.logic.gameobjects;
 
 import java.util.List;
 
-import mus.exceptions.gameObjects.CreacionCartaException;
+import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
 
 import java.util.ArrayList;
 import java.util.Arrays;

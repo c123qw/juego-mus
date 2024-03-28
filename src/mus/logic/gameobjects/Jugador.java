@@ -2,9 +2,9 @@ package mus.logic.gameobjects;
 
 import java.util.ArrayList;
 
-import mus.exceptions.gameObjects.ManoException;
-import mus.exceptions.gameObjects.RecibirCartaException;
-import mus.exceptions.gameObjects.TirarCartaException;
+import mus.exceptions.gameObjectsExceptions.ManoException;
+import mus.exceptions.gameObjectsExceptions.RecibirCartaException;
+import mus.exceptions.gameObjectsExceptions.TirarCartaException;
 import mus.logic.GameUser;
 import mus.view.Messages;
 

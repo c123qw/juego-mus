@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 import mus.exceptions.CommandParseException;
 import mus.exceptions.DarseMusException;
-import mus.exceptions.gameObjects.CreacionCartaException;
+import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.GameControl;

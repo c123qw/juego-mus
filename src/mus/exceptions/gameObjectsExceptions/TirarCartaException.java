@@ -1,4 +1,4 @@
-package mus.exceptions.gameObjects;
+package mus.exceptions.gameObjectsExceptions;
 
 public class TirarCartaException extends JugadorException {
 	private static final long serialVersionUID = 1L;

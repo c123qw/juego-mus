@@ -8,7 +8,7 @@ import mus.control.commands.Command;
 import mus.exceptions.DarseMusException;
 import mus.exceptions.OrdagoException;
 import mus.exceptions.RepartirCartaException;
-import mus.exceptions.gameObjects.JugadorException;
+import mus.exceptions.gameObjectsExceptions.JugadorException;
 import mus.logic.gameobjects.*;
 import mus.view.Messages;
 

@@ -1,8 +1,8 @@
 package mus.logic.gameobjects;
 
-import mus.exceptions.gameObjects.CreacionCartaException;
-import mus.exceptions.gameObjects.NoExisteNumeroException;
-import mus.exceptions.gameObjects.NoExistePaloException;
+import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
+import mus.exceptions.gameObjectsExceptions.NoExisteNumeroException;
+import mus.exceptions.gameObjectsExceptions.NoExistePaloException;
 import mus.view.Messages;
 
 public class Carta {
