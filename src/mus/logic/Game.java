@@ -5,6 +5,7 @@ import java.util.List;
 
 import mus.control.Controller;
 import mus.control.commands.Command;
+import mus.exceptions.DarseMusException;
 import mus.exceptions.OrdagoException;
 import mus.exceptions.RepartirCartaException;
 import mus.exceptions.gameObjects.JugadorException;
@@ -67,17 +68,12 @@ public class Game implements GameRondas, GameUser{
 		return false;
 	}
 	
-	public boolean darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws JugadorException{
-		if(numCartas == 4)		tirarseTodas(jugador);
-		Mano aux = new Mano(jugador.getMano());
-		try {
-			for (Carta c : cartas)
-				tirarCarta(c, jugador);
-		} catch(JugadorException tce) {
-			setMano(jugador, aux);
-			throw tce;
+	public boolean darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws DarseMusException{
+		try{
+			return jugador.darseMus(numCartas, cartas);
+		}catch(JugadorException je) {
+			throw new DarseMusException(String.format(Messages.ERROR_DARSE_MUS, jugador), je);
 		}
-		return true;
 	}
 	
 	public boolean pasar() {
@@ -150,6 +146,17 @@ public class Game implements GameRondas, GameUser{
     	baraja.anyadirMonton(carta);
     }
     
+    public String toString() {
+		StringBuilder game = new StringBuilder();
+		game.append(equipo1).append("\n");
+		game.append(equipo2).append("\n");
+		game.append("                  ºº").append(getJugadorAt(0));
+		game.append("                  \n\n\n").append(getJugadorAt(1));
+		game.append("                  ").append(getJugadorAt(3)).append("\n\n\n");
+		game.append("                  ").append(getJugadorAt(2)).append("\n\n\n");
+				
+		return game.toString();
+	}
 	
 	
     //  MÉTODOS INICIALIZADORES AUXILIARES
@@ -176,7 +183,6 @@ public class Game implements GameRondas, GameUser{
     }
     
     
-    
 	//  MÉTODOS AUXILIARES
 	private boolean hayGanador(){
         return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
@@ -196,9 +202,7 @@ public class Game implements GameRondas, GameUser{
         		for (int j = 0; j < Game.NUM_JUGADORES; j++)
         			repartirCarta(getJugadorAt(j));
         	}
-    	}catch(RepartirCartaException rce) {
-    		System.out.println(rce);
-    	}
+    	}catch(RepartirCartaException rce) {System.out.println(rce);}	//Esto no debería pasar nunca
     }
     
     private void tirarseCartas(){
@@ -209,20 +213,6 @@ public class Game implements GameRondas, GameUser{
     private void tirarseTodas(Jugador jugador) {
     	jugador.tirarseTodas();
     }
-	
-    private void tirarCarta(Carta carta, Jugador jugador) throws JugadorException{
-    	try{
-    		jugador.tirarCarta(carta);
-    		anyadirMonton(carta);
-    	}catch(JugadorException je) {
-    		//throw new RepartirCartaException(String.format(Messages.ERROR_REPARTIR_CARTA, jugador), je);
-    		throw je;
-    	}
-    }
-    
-	private void setMano(Jugador jugador, Mano mano) {
-		jugador.setMano(mano);
-	}
     
 	private void sumarPuntos() {
 		for (Ronda ronda : rondas) {			
@@ -236,17 +226,5 @@ public class Game implements GameRondas, GameUser{
 	private void mostrarMarcador() {
 		System.out.println(equipo1);
 		System.out.println(equipo2);		
-	}
-	
-	public String toString() {
-		StringBuilder game = new StringBuilder();
-		game.append(equipo1).append("\n");
-		game.append(equipo2).append("\n");
-		game.append("                  ºº").append(getJugadorAt(0));
-		game.append("                  \n\n\n").append(getJugadorAt(1));
-		game.append("                  ").append(getJugadorAt(3)).append("\n\n\n");
-		game.append("                  ").append(getJugadorAt(2)).append("\n\n\n");
-				
-		return game.toString();
 	}
 }

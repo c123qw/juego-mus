@@ -62,4 +62,6 @@ public class Messages {
 	
 		//GAME
 	public static final String ERROR_REPARTIR_CARTA = "Error repartiendo carta al jugador %s";
+	
+	public static final String ERROR_DARSE_MUS = "El jugador %s no ha podido darse Mus";
 }

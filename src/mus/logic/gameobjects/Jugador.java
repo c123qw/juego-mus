@@ -1,5 +1,7 @@
 package mus.logic.gameobjects;
 
+import java.util.ArrayList;
+
 import mus.exceptions.gameObjects.ManoException;
 import mus.exceptions.gameObjects.RecibirCartaException;
 import mus.exceptions.gameObjects.TirarCartaException;
@@ -50,6 +52,19 @@ public class Jugador {
 	
 	public int getNumCartas() {
 		return mano.getNumCartas();
+	}
+	
+	public boolean darseMus(int numCartas, ArrayList<Carta> cartas)  throws TirarCartaException{
+		if(numCartas == 4)		tirarseTodas();
+		Mano aux = new Mano(mano);
+		try {
+			for (Carta c : cartas)
+				tirarCarta(c);
+		} catch(TirarCartaException tce) {
+			mano = aux;
+			throw tce;
+		}
+		return true;
 	}
 	
 	public void recibirCarta(Carta carta) throws RecibirCartaException {
