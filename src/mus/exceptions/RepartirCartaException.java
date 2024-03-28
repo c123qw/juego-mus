@@ -1,6 +1,6 @@
 package mus.exceptions;
 
-public class RepartirCartaException extends Exception {
+public class RepartirCartaException extends CommandExecuteException {
 	private static final long serialVersionUID = 1L;
 	public RepartirCartaException() {
 		super(); 

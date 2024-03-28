@@ -1,6 +1,6 @@
 package mus.exceptions;
 
-public class DarseMusException extends Exception {
+public class DarseMusException extends CommandExecuteException {
 	private static final long serialVersionUID = 1L;
 	public DarseMusException() {
 		super(); 

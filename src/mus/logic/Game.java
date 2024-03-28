@@ -41,9 +41,7 @@ public class Game implements GameRondas, GameUser{
         while (!hayGanador()) {
         	repartir();
         	rondas = initRondas();
-        	System.out.println("///////////////////////////////////////////");
             System.out.println(this);
-            
             for (Ronda ronda : rondas) {
             	try {
                 	ronda.jugar();

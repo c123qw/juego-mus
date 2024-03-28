@@ -1,9 +1,6 @@
 package mus.exceptions;
 
-public class CommandExecuteException extends Exception {
-	/**
-	 * 
-	 */
+public abstract class CommandExecuteException extends MusGameException {
 	private static final long serialVersionUID = 1L;
 	public CommandExecuteException() {
 		super(); 
@@ -13,12 +10,5 @@ public class CommandExecuteException extends Exception {
     }
     public CommandExecuteException(String message, Throwable cause){
     super(message, cause);
-    }
-    public CommandExecuteException(Throwable cause){ 
-    	super(cause); 
-    }
-    CommandExecuteException(String message, Throwable cause,
-    boolean enableSuppression, boolean writableStackTrace){
-    super(message, cause, enableSuppression, writableStackTrace);
     }
 }

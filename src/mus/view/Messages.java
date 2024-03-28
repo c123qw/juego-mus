@@ -4,9 +4,7 @@ import mus.logic.gameobjects.Mano;
 import mus.view.Messages;
 
 public class Messages {
-	
-	public static final String EMPIEZA_RONDA = "\n###############    COMIENZA LA RONDA DE %s    ###############";
-	
+	//  PROMPTS	
 	public static final String MUS = "%s quieres darte mus? ([M]us/[C]ortar)";
 	
 	public static final String TIRAR_CARTAS = "%s, ¿que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4 O))";
@@ -15,21 +13,21 @@ public class Messages {
 	
 	public static final String RESPUESTA_ENVITE = "%s que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago";
 	
+	// INFO PARTIDA
+	public static final String EMPIEZA_RONDA = "\n###############    COMIENZA LA RONDA DE %s    ###############";
+	
+	public static final String HAY_MUS = "######   HAY MUS   ######";
+	
 	public static final String TIRA_ORDAGO = "%s se tira ordago en %s";
 	
 	public static final String TIENE_RONDA = "%s %s tiene %s";
 	
-	public static final String HAY_MUS = "######   HAY MUS   ######";
-	
+	// EXCEPCIONES PARSEO COMANDOS
 	public static final String COMANDO_DESCONOCIDO = "Comando desconocido. Introduce un comando válido";
 	
-	public static final String ERROR_COMANDO = "Error parseando el comando: %s";
-	
-	public static final String ERROR_EJECUTANDO_COMANDO = "Error ejecutando el comando";
+	public static final String NO_PARAMS = "El comando %s no espera ningún parametro. ERROR: %s";
 	
 	public static final String MISSING_PARAM = "Se espera un parámetro.";
-	
-	public static final String NO_PARAMS = "El comando %s no espera ningún parametro. ERROR: %s";
 	
 	public static final String JUST_ONE_PARAM = "El comando %s espera un solo parametro. ERROR: %s";
 	

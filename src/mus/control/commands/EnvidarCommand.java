@@ -7,7 +7,8 @@ import mus.logic.RondaDeJuego;
 import mus.view.Messages;
 
 public class EnvidarCommand extends Command{
-	private static final int ENVITE_POR_DEFECTO= 2;
+	private static final int ENVITE_POR_DEFECTO = 2;
+	
 	public int envite;
 	
 	public EnvidarCommand() {}
