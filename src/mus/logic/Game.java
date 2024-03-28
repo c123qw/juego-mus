@@ -12,7 +12,7 @@ import mus.exceptions.gameObjectsExceptions.JugadorException;
 import mus.logic.gameobjects.*;
 import mus.view.Messages;
 
-public class Game implements GameRondas, GameUser{
+public class Game implements GameControl, GameRondas, GameUser{
 	public static final int PUNTUACION_VICTORIA = 40;
 	public static final int NUM_JUGADORES = 4;
 	
