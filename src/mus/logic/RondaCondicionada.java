@@ -24,6 +24,7 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 	}
 	
 	public void sumarPuntos() {
+		System.out.println("\n" + nombre);
 		if(seJuega)				addPuntosJugados();		//Se suman los puntos cuando ambas parjeas podían jugar la ronda(envites y puntos de la ronda)
 		else if (seSuman)		addPuntosNoJugados();	//Se suman los puntos cuando solo una pareja podía jugar la ronda(puntos en la mano en esa ronda)
 		else if(seJuegaPunto)	sumarPunto();			//Se suman los puntos cuando ninguna pareja podía jugar la ronda(en pares nada y en juego se suma el punto)

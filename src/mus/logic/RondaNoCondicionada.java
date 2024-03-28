@@ -16,6 +16,7 @@ public abstract class RondaNoCondicionada extends RondaDeJuego{
 	}
 	
 	public void sumarPuntos() {
+		System.out.println("\n" + nombre);
 		addPuntosJugados();
 	}
 	
