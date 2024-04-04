@@ -5,6 +5,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
 public class ControladorEquipos {
@@ -12,6 +15,15 @@ public class ControladorEquipos {
 	private Button btnAtras;
 	@FXML
 	private Button btnListoEquipos;
+	@FXML
+	private TextField txt_eq1jug1;
+	@FXML
+	private TextField txt_eq1jug2;
+	@FXML
+	private TextField txt_eq2jug1;
+	@FXML
+	private TextField txt_eq2jug2;
+	
 
     @FXML
     private void atrasButtonClicked() {
@@ -36,6 +48,7 @@ public class ControladorEquipos {
     @FXML
     private void listoButtonClicked() {
     	try {
+    		leerNombresJugadores();
             // Cargar la segunda escena desde el archivo FXML
             Parent root = FXMLLoader.load(getClass().getResource("mesa.fxml"));
 
@@ -51,5 +64,15 @@ public class ControladorEquipos {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    
+    private void leerNombresJugadores() {
+    	String eq1jug1 = txt_eq1jug1.getText();
+    	String eq1jug2 = txt_eq1jug2.getText();
+    	String eq2jug1 = txt_eq2jug1.getText();
+    	String eq2jug2 = txt_eq2jug2.getText();
+    	
+    	System.out.println("Texto guardado: " + eq1jug1);
+    	System.out.println("Texto guardado: " + eq1jug2);
     }
 }
