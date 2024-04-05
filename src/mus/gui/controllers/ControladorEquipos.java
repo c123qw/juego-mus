@@ -11,6 +11,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+import mus.logic.Game;
+import mus.gui.Gui;
 
 public class ControladorEquipos {
 	@FXML
@@ -25,6 +27,8 @@ public class ControladorEquipos {
 	private TextField txt_eq2jug1;
 	@FXML
 	private TextField txt_eq2jug2;
+	
+	private Game game = Gui.game;
 	
 
     @FXML
@@ -50,7 +54,7 @@ public class ControladorEquipos {
     @FXML
     private void listoButtonClicked() {
     	try {
-    		leerNombresJugadores();
+    		game.setNombreJugadores(txt_eq1jug1.getText(), txt_eq1jug2.getText(), txt_eq2jug1.getText(), txt_eq2jug2.getText());
             // Cargar la segunda escena desde el archivo FXML
             Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/mesa.fxml").toURI().toURL());
 
@@ -67,14 +71,6 @@ public class ControladorEquipos {
             e.printStackTrace();
         }
     }
-    
-    private void leerNombresJugadores() {
-    	String eq1jug1 = txt_eq1jug1.getText();
-    	String eq1jug2 = txt_eq1jug2.getText();
-    	String eq2jug1 = txt_eq2jug1.getText();
-    	String eq2jug2 = txt_eq2jug2.getText();
-    	
-    	System.out.println("Texto guardado: " + eq1jug1);
-    	System.out.println("Texto guardado: " + eq1jug2);
-    }
+
+
 }

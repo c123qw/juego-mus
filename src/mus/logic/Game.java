@@ -112,6 +112,10 @@ public class Game implements GameControl, GameRondas, GameUser{
     	return jugador.getNumCartas();
     }
     
+    public Controller getController() {
+    	return controller;
+    }
+    
     public boolean tienePares(Jugador jugador) {
 		return jugador.tienePares();
 	}
@@ -135,6 +139,21 @@ public class Game implements GameControl, GameRondas, GameUser{
 	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException{
     	return controller.pedirComando(ronda, jugador, msg, comandosPosibles);
     }
+	
+	public void setNombreJugadores(String eq1jug1, String eq1jug2, String eq2jug1, String eq2jug2) {
+		getJugadorAt(0).setNombre(eq1jug1);
+		getJugadorAt(1).setNombre(eq2jug1);
+		getJugadorAt(2).setNombre(eq1jug2);
+		getJugadorAt(3).setNombre(eq2jug2);
+	}
+	
+	public int getPuntuacionEquipo1() {
+		return equipo1.getPuntuacion();
+	}
+	
+	public int getPuntuacionEquipo2() {
+		return equipo2.getPuntuacion();
+	}
     
     
     
@@ -174,10 +193,10 @@ public class Game implements GameControl, GameRondas, GameUser{
     
     private ArrayList <Jugador> initJugadores(Equipo e1, Equipo e2){
     	ArrayList<Jugador> jugadores = new ArrayList<Jugador>();
-    	jugadores.add(new Jugador(this, e1, "Juguetito"));
-        jugadores.add(new Jugador(this, e2, "NotaLoca"));
-        jugadores.add(new Jugador(this, e1, "LINDO"));
-        jugadores.add(new Jugador(this, e2, "Serebro"));
+    	jugadores.add(new Jugador(this, e1, "eq1jug1"));
+        jugadores.add(new Jugador(this, e2, "eq2jug1"));
+        jugadores.add(new Jugador(this, e1, "eq1jug2"));
+        jugadores.add(new Jugador(this, e2, "eq2jug2"));
         return jugadores;
     }
     
@@ -191,7 +210,7 @@ public class Game implements GameControl, GameRondas, GameUser{
 		pos_mano = (pos_mano + 1) % NUM_JUGADORES;
 	}
     
-    private void repartir(){
+    public void repartir(){
     	tirarseCartas();
     	cambiarMano();
     	initBaraja();
