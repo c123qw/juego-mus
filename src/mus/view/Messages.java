@@ -4,6 +4,8 @@ import mus.logic.gameobjects.Mano;
 import mus.view.Messages;
 
 public class Messages {
+	//GUI
+	public static final String GUI_MUS = "%s quieres darte mus?";
 	//  PROMPTS	
 	public static final String MUS = "%s quieres darte mus? ([M]us/[C]ortar)";
 	

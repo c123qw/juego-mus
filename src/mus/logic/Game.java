@@ -141,10 +141,10 @@ public class Game implements GameControl, GameRondas, GameUser{
     }
 	
 	public void setNombreJugadores(String eq1jug1, String eq1jug2, String eq2jug1, String eq2jug2) {
-		getJugadorAt(0).setNombre(eq1jug1);
-		getJugadorAt(1).setNombre(eq2jug1);
-		getJugadorAt(2).setNombre(eq1jug2);
-		getJugadorAt(3).setNombre(eq2jug2);
+		getJugadorAt(1).setNombre(eq1jug1);
+		getJugadorAt(2).setNombre(eq2jug1);
+		getJugadorAt(3).setNombre(eq1jug2);
+		getJugadorAt(0).setNombre(eq2jug2);
 	}
 	
 	public int getPuntuacionEquipo1() {
@@ -182,7 +182,7 @@ public class Game implements GameControl, GameRondas, GameUser{
     	baraja = new Baraja();
     }
     
-    private Ronda[] initRondas() {
+    public Ronda[] initRondas() {
     	return new Ronda[] {
         		new Mus((GameRondas)	this),
         		new Grande((GameRondas)	this),
@@ -202,7 +202,7 @@ public class Game implements GameControl, GameRondas, GameUser{
     
     
 	//  MÉTODOS AUXILIARES
-	private boolean hayGanador(){
+	public boolean hayGanador(){
         return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
     }
 		
@@ -232,7 +232,7 @@ public class Game implements GameControl, GameRondas, GameUser{
     	jugador.tirarseTodas();
     }
     
-	private void sumarPuntos() {
+	public void sumarPuntos() {
 		for (Ronda ronda : rondas) {
         	ronda.sumarPuntos();
         	mostrarMarcador();
