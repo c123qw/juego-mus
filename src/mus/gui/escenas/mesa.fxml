@@ -84,7 +84,12 @@
                </font>
             </Button>
             <Label fx:id="label_mus" layoutX="3.0" prefHeight="27.0" prefWidth="146.0" text="Label" />
+            <Button fx:id="btn_listo" layoutX="13.0" layoutY="14.0" mnemonicParsing="false" prefHeight="57.0" prefWidth="127.0" text="¡LISTO!" />
          </children>
       </Pane>
+      <CheckBox fx:id="c4" layoutX="472.0" layoutY="264.0" mnemonicParsing="false" />
+      <CheckBox fx:id="c2" layoutX="252.0" layoutY="264.0" mnemonicParsing="false" />
+      <CheckBox fx:id="c1" layoutX="145.0" layoutY="264.0" mnemonicParsing="false" />
+      <CheckBox fx:id="c3" layoutX="365.0" layoutY="264.0" mnemonicParsing="false" />
    </children>
 </AnchorPane>

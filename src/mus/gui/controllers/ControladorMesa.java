@@ -23,7 +23,17 @@ import mus.logic.Ronda;
 import mus.view.Messages;
 
 public class ControladorMesa {
-
+	
+	@FXML
+	private Button btn_listo;
+	@FXML
+	private CheckBox c1;
+	@FXML
+	private CheckBox c2;
+	@FXML
+	private CheckBox c3;
+	@FXML
+	private CheckBox c4;
 	@FXML
 	private Button btnAtras;
 	@FXML
@@ -105,14 +115,20 @@ public class ControladorMesa {
 		asignarNombresJugadores();
 		mostrarPuntuacion();
 		panel_mus.setVisible(false);
+		c1.setVisible(false);
+		c2.setVisible(false);
+		c3.setVisible(false);
+		c4.setVisible(false);
+		
 	}
 	@FXML
 	private void btn_empezar_clicked() {
-		game.repartir();
-		mostrarPartida();
 		btn_empezar.setVisible(false);
+		game.repartir();
+		mostrarPartida();	
 		panel_mus.setVisible(true);
 		mostrarLabelMus(0);
+		btn_listo.setVisible(false);
 	}
 	
 	@FXML
@@ -122,28 +138,15 @@ public class ControladorMesa {
 	
 	@FXML
 	private void btn_mus_clicked() {
-		try {
-	        // Cargar la segunda escena desde el archivo FXML
-	        //Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/menu.fxml").toURI().toURL());
-			Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/mesa - mus.fxml").toURI().toURL());
-
-	        // Crear una nueva escena con la segunda escena
-	        Scene newScene = new Scene(root);
-
-	        // Obtener el Stage actual
-	        Stage stage = (Stage) btn_mus.getScene().getWindow();
-
-	        // Establecer la nueva escena en el Stage
-	        stage.setScene(newScene);
-			stage.show();
-			mostrarPartida();
-			btn_empezar.setVisible(false);
-			panel_mus.setVisible(true);
-			mostrarLabelMus(0);
-
-	    } catch (Exception e) {
-	        e.printStackTrace();
-	    }
+		btn_cortar.setVisible(false);
+		btn_mus.setVisible(false);
+		label_mus.setVisible(false);
+		btn_listo.setVisible(true);
+		c1.setVisible(true);
+		c2.setVisible(true);
+		c3.setVisible(true);
+		c4.setVisible(true);
+		
 	}
 	
 	@FXML
@@ -277,4 +280,19 @@ public class ControladorMesa {
             e.printStackTrace();
         }
     }
+	private void checkBox1() {
+		
+	}
+	
+	private void checkBox2() {
+		
+	}
+	
+	private void checkBox3() {
+		
+	}
+	
+	private void checkBox4() {
+		
+	}
 }
