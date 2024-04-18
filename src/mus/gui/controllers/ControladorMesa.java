@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -22,6 +23,7 @@ import mus.logic.Ronda;
 import mus.view.Messages;
 
 public class ControladorMesa {
+
 	@FXML
 	private Button btnAtras;
 	@FXML
@@ -120,7 +122,28 @@ public class ControladorMesa {
 	
 	@FXML
 	private void btn_mus_clicked() {
-		
+		try {
+	        // Cargar la segunda escena desde el archivo FXML
+	        //Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/menu.fxml").toURI().toURL());
+			Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/mesa - mus.fxml").toURI().toURL());
+
+	        // Crear una nueva escena con la segunda escena
+	        Scene newScene = new Scene(root);
+
+	        // Obtener el Stage actual
+	        Stage stage = (Stage) btn_mus.getScene().getWindow();
+
+	        // Establecer la nueva escena en el Stage
+	        stage.setScene(newScene);
+			stage.show();
+			mostrarPartida();
+			btn_empezar.setVisible(false);
+			panel_mus.setVisible(true);
+			mostrarLabelMus(0);
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
 	}
 	
 	@FXML
@@ -146,8 +169,9 @@ public class ControladorMesa {
 	 @FXML
 	 public void mostrarCarta() {
 		
-		String ruta = "C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/resources/";
-		 
+		// String ruta = "C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/resources/";
+		String ruta = "src/mus/gui/resources/";
+
 		ArrayList<Carta> cartas = game.getJugadorAt(1).getMano().getCartas();
 		
 		File file1 = new File(ruta + cartas.get(0).toString() + ".jpg");
@@ -166,6 +190,8 @@ public class ControladorMesa {
 		eq1_jug1_carta4.setImage(imagen4);
 		
 		cartas = game.getJugadorAt(3).getMano().getCartas();
+		//file1 = new File(ruta + "TraseraC.png");
+		//imagen1 = new Image(file1.toURI().toString());
 		
 		file1 = new File(ruta + cartas.get(0).toString() + ".jpg");
 		file2 = new File(ruta + cartas.get(1).toString() + ".jpg");
@@ -235,7 +261,8 @@ public class ControladorMesa {
     private void atrasButtonClicked() {
     	try {
             // Cargar la segunda escena desde el archivo FXML
-            Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/equipos.fxml").toURI().toURL());
+            // Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/equipos.fxml").toURI().toURL());
+            Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/equipos.fxml").toURI().toURL());
 
             // Crear una nueva escena con la segunda escena
             Scene newScene = new Scene(root);

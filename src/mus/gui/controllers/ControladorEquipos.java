@@ -35,7 +35,8 @@ public class ControladorEquipos {
     private void atrasButtonClicked() {
     	try {
             // Cargar la segunda escena desde el archivo FXML
-            Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/menu.fxml").toURI().toURL());
+            //Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/menu.fxml").toURI().toURL());
+    		Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/menu.fxml").toURI().toURL());
 
             // Crear una nueva escena con la segunda escena
             Scene newScene = new Scene(root);
@@ -56,8 +57,8 @@ public class ControladorEquipos {
     	try {
     		game.setNombreJugadores(txt_eq1jug1.getText(), txt_eq1jug2.getText(), txt_eq2jug1.getText(), txt_eq2jug2.getText());
             // Cargar la segunda escena desde el archivo FXML
-            Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/mesa.fxml").toURI().toURL());
-
+            // Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/mesa.fxml").toURI().toURL());
+    		Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/mesa.fxml").toURI().toURL());
             // Crear una nueva escena con la segunda escena
             Scene newScene = new Scene(root);
 
