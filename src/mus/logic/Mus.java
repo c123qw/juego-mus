@@ -33,7 +33,7 @@ public class Mus extends Ronda {
 	
 	public void sumarPuntos() {}
 	
-	private boolean todosMus(){
+	public boolean todosMus(){
 		for(int i = 0; i < Game.NUM_JUGADORES; i++)
 			if(!quiereMus(getJugadorAt(i)))		return false;
 		

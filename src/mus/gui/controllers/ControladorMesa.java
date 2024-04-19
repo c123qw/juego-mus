@@ -15,15 +15,19 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import javafx.scene.layout.Pane;
 import mus.exceptions.OrdagoException;
+import mus.exceptions.RepartirCartaException;
+import mus.exceptions.gameObjectsExceptions.RemoveCartaManoException;
 import mus.gui.Gui;
 import mus.logic.Game;
 import mus.logic.Ronda;
 import mus.logic.gameobjects.Carta;
 import mus.logic.Ronda;
+import javafx.event.ActionEvent;
 import mus.view.Messages;
 
 public class ControladorMesa {
 	
+	private int contadorMus = 0;
 	@FXML
 	private Button btn_listo;
 	@FXML
@@ -127,8 +131,9 @@ public class ControladorMesa {
 		game.repartir();
 		mostrarPartida();	
 		panel_mus.setVisible(true);
-		mostrarLabelMus(0);
+		mostrarLabelMus(contadorMus);
 		btn_listo.setVisible(false);
+		
 	}
 	
 	@FXML
@@ -136,18 +141,72 @@ public class ControladorMesa {
 		label_mus.setText(String.format(Messages.MUS, game.getJugadorAt(jug).getNombre()));
 	}
 	
+	
+	
 	@FXML
 	private void btn_mus_clicked() {
-		btn_cortar.setVisible(false);
-		btn_mus.setVisible(false);
-		label_mus.setVisible(false);
-		btn_listo.setVisible(true);
-		c1.setVisible(true);
-		c2.setVisible(true);
-		c3.setVisible(true);
-		c4.setVisible(true);
+		contadorMus++;
+		mostrarLabelMus(contadorMus);
+        // Verifica si todos los jugadores han hecho clic en el botón
+        if (contadorMus == Game.NUM_JUGADORES) {
+        	contadorMus = 0;
+        	c1.setVisible(true);
+    		c2.setVisible(true);
+    		c3.setVisible(true);
+    		c4.setVisible(true);
+    		label_mus.setVisible(false);
+    		btn_mus.setVisible(false);
+    		btn_cortar.setVisible(false);
+    		btn_listo.setVisible(true);
+    		btn_listo.setOnAction(arg0 -> {
+				try {
+					accionBotonListo(arg0);
+				} catch (RemoveCartaManoException | RepartirCartaException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			});
+            // Realiza la acción deseada si todos los jugadores han hecho clic en el botón "mus"
+            System.out.println("Todos los jugadores han hecho clic en 'mus'.");
+            // Aquí puedes agregar la lógica que quieras ejecutar cuando todos los jugadores hayan hecho clic en el botón "mus"
+        }
+		
+		
+		
 		
 	}
+	
+	private void accionBotonListo(ActionEvent event) throws RemoveCartaManoException, RepartirCartaException {
+        // Verifica los estados de los CheckBox
+        boolean seleccionadoC1 = c1.isSelected();
+        if(seleccionadoC1) {
+        	game.getJugadorAt(game.pos_mano).getMano().remove(game.getJugadorAt(game.pos_mano).getMano().getCarta(0));
+        	game.repartirCarta(game.getJugadorAt(game.pos_mano));     	
+        }
+        boolean seleccionadoC2 = c2.isSelected();
+        if(seleccionadoC2) {
+        	game.getJugadorAt(game.pos_mano).getMano().remove(game.getJugadorAt(game.pos_mano).getMano().getCarta(1));
+        	game.repartirCarta(game.getJugadorAt(game.pos_mano));
+        }
+        boolean seleccionadoC3 = c3.isSelected();
+        if(seleccionadoC3) {
+        	game.getJugadorAt(game.pos_mano).getMano().remove(game.getJugadorAt(game.pos_mano).getMano().getCarta(2));
+        	game.repartirCarta(game.getJugadorAt(game.pos_mano));
+        }
+        boolean seleccionadoC4 = c4.isSelected();
+        if(seleccionadoC4) {
+        	game.getJugadorAt(game.pos_mano).getMano().remove(game.getJugadorAt(game.pos_mano).getMano().getCarta(3));
+        	game.repartirCarta(game.getJugadorAt(game.pos_mano));
+        }
+        mostrarCarta();
+        c1.setVisible(false);
+		c2.setVisible(false);
+		c3.setVisible(false);
+		c4.setVisible(false);
+		btn_listo.setVisible(false);
+
+        // Puedes agregar más condiciones o acciones según tus necesidades
+    }
 	
 	@FXML
 	private void btn_cortar_clicked() {
@@ -246,6 +305,7 @@ public class ControladorMesa {
 		eq2_jug2_carta4.setImage(imagen4);
 		
 	}
+	 
 	 
 	 private void asignarNombresJugadores() {
 		 label_eq1_jug1.setText(game.getJugadorAt(0).getNombre());

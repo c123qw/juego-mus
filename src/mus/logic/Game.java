@@ -21,7 +21,7 @@ public class Game implements GameControl, GameRondas, GameUser{
     private Equipo equipo2;
     private Baraja baraja;
     ArrayList <Jugador> jugadores = new ArrayList<>();
-    private int pos_mano;
+    public int pos_mano;
     private Ronda[] rondas;
     
     
@@ -39,7 +39,7 @@ public class Game implements GameControl, GameRondas, GameUser{
     //MÉTODOS DE LA INTERFAZ GameControl
 	public void jugar() {
         while (!hayGanador()) {
-        	//repartir();
+        	repartir();
         	rondas = initRondas();
             System.out.println(this);
             for (Ronda ronda : rondas) {

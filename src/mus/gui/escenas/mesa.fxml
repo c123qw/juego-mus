@@ -23,22 +23,22 @@
       <ImageView fx:id="eq1_jug1_carta2" fitHeight="150.0" fitWidth="111.0" layoutX="208.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="eq1_jug1_carta3" fitHeight="150.0" fitWidth="111.0" layoutX="320.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="eq1_jug1_carta4" fitHeight="150.0" fitWidth="111.0" layoutX="426.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="label_eq1_jug2" layoutX="273.0" layoutY="63.0" text="Label" textFill="#fcfcfc">
+      <Label fx:id="label_eq2_jug2" layoutX="273.0" layoutY="63.0" text="Label" textFill="#fcfcfc">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <Label fx:id="label_eq2_jug2" layoutX="537.0" layoutY="145.0" text="Label" textFill="#fcfcfc">
+      <Label fx:id="label_eq1_jug2" layoutX="537.0" layoutY="145.0" text="Label" textFill="#fcfcfc">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <Label fx:id="label_eq2_jug1" layoutX="6.0" layoutY="145.0" text="Label" textFill="#fcfcfc">
+      <Label fx:id="label_eq1_jug1" layoutX="6.0" layoutY="145.0" text="Label" textFill="#fcfcfc">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <Label fx:id="label_eq1_jug1" layoutX="277.0" layoutY="251.0" text="Label" textFill="#fcfcfc">
+      <Label fx:id="label_eq2_jug1" layoutX="277.0" layoutY="251.0" text="Label" textFill="#fcfcfc">
          <font>
             <Font size="24.0" />
          </font>

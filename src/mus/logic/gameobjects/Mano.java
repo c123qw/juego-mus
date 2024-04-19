@@ -72,6 +72,7 @@ public class Mano {
 		return suma >= 31;
 	}
 	
+	
 		//MUTADORES
 	public void add(Carta carta) throws AddCartaManoException {
 		if(!manoLlena()) {
