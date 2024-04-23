@@ -14,7 +14,7 @@ import mus.view.Messages;
 
 public class Jugador {
 	protected GameUser game;
-	private Mano mano;
+	protected Mano mano;
 	private Equipo equipo;
 	private String nombre;
 	
