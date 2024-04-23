@@ -14,7 +14,6 @@ public class Bot extends Jugador {
 	//public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
 	//public static final List<Command> commandsRespuestaEnvite = Arrays.asList(new PasarCommand(), new VerCommand(), new SubirCommand(), new OrdagoCommand());
 	//public static final List<Command> commandsRespuestaEnviteOrdago = Arrays.asList(new PasarCommand(), new VerCommand(), new OrdagoCommand());
-	
 	private int farolero;
 	private int negrero;
 	public Bot(GameUser game, Equipo equipo, String nombre, int farolero, int negrero) {
