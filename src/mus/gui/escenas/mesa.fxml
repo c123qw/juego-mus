@@ -85,15 +85,21 @@
             </Button>
             <Label fx:id="label_mus" layoutX="3.0" prefHeight="27.0" prefWidth="146.0" text="Label" />
             <Button fx:id="btn_listo" layoutX="13.0" layoutY="14.0" mnemonicParsing="false" prefHeight="57.0" prefWidth="127.0" text="¡LISTO!" />
-            <Button fx:id="btn_envidar" layoutX="7.0" layoutY="9.0" mnemonicParsing="false" onAction="#btn_envidar_clicked" text="Envidar" />
+            <Button fx:id="btn_envidar" layoutX="74.0" layoutY="9.0" mnemonicParsing="false" onAction="#btn_envidar_clicked" text="Envidar" />
             <Button fx:id="btn_pasar" layoutX="7.0" layoutY="48.0" mnemonicParsing="false" onAction="#btn_pasar_clicked" text="Pasar" />
             <Button fx:id="btn_envidar_mas" layoutX="68.0" layoutY="48.0" mnemonicParsing="false" onAction="#btn_envidar_mas_clicked" prefHeight="27.0" prefWidth="79.0" text="Envidar+" />
             <TextField fx:id="numero_envite" layoutX="57.0" layoutY="27.0" prefHeight="21.0" prefWidth="28.0" />
+            <Button fx:id="btn_ver" layoutX="92.0" layoutY="9.0" mnemonicParsing="false" onAction="#btn_ver_clicked" text="Ver" />
          </children>
       </Pane>
       <CheckBox fx:id="c4" layoutX="472.0" layoutY="264.0" mnemonicParsing="false" />
       <CheckBox fx:id="c2" layoutX="252.0" layoutY="264.0" mnemonicParsing="false" />
       <CheckBox fx:id="c1" layoutX="145.0" layoutY="264.0" mnemonicParsing="false" />
       <CheckBox fx:id="c3" layoutX="365.0" layoutY="264.0" mnemonicParsing="false" />
+      <Label fx:id="label_ronda" layoutX="292.0" layoutY="6.0" text="M">
+         <font>
+            <Font size="27.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

@@ -39,7 +39,17 @@ public class ControladorMesa {
 	
 	private RondaDeJuego ronda;
 	
+	private int cont_ronda = 0;
+	
+	String[] rondas = {"M","G", "C", "P", "J"};
+	
+	@FXML
+	private Label label_ronda;
+	@FXML
+	private Button btn_ver;
+	
 	private Button ultimoBotonClickeado = null;
+	private Button penultimoBotonClickeado = null;
 	@FXML
 	private TextField numero_envite;
 	@FXML
@@ -117,7 +127,7 @@ public class ControladorMesa {
 	
 	
 	Game game = Gui.game;
-	private Ronda[] rondas;
+
 	
 	
 	/*
@@ -137,6 +147,7 @@ public class ControladorMesa {
 	@FXML
     private void initialize() {
 		pos_actual = game.pos_mano;
+		
 		asignarNombresJugadores();
 		mostrarPuntuacion();
 		panel_mus.setVisible(false);
@@ -144,6 +155,7 @@ public class ControladorMesa {
 		c2.setVisible(false);
 		c3.setVisible(false);
 		c4.setVisible(false);
+		label_ronda.setVisible(false);
 		
 	}
 	@FXML
@@ -159,21 +171,22 @@ public class ControladorMesa {
 		btn_envidar_mas.setVisible(false);
 		btn_pasar.setVisible(false);
 		numero_envite.setVisible(false);
+		btn_ver.setVisible(false);
+		label_ronda.setVisible(true);
 		
 	}
 	
 	@FXML
 	public void mostrarLabelMus(int jug) {
-		label_mus.setText(String.format(Messages.MUS, game.getJugadorAt(jug).getNombre()));
+		label_mus.setText("Turno: " + game.getJugadorAt(jug).getNombre());
 	}
 	
 	
 	
 	@FXML
 	private void btn_mus_clicked() {
+		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_mus;
-		System.out.println(game.pos_mano);
-		System.out.println(pos_actual);
 		pos_actual++;
 		mostrarLabelMus(pos_actual);	
         // Verifica si todos los jugadores han hecho clic en el botón
@@ -194,30 +207,28 @@ public class ControladorMesa {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-			});
-            // Realiza la acción deseada si todos los jugadores han hecho clic en el botón "mus"
-            
-            // Aquí puedes agregar la lógica que quieras ejecutar cuando todos los jugadores hayan hecho clic en el botón "mus"
+			});		
         }
-		
-		
-		
-		
+	
 	}
 	
 	private void accionBotonListo(ActionEvent event) throws RemoveCartaManoException, RepartirCartaException {
         // Verifica los estados de los CheckBox
 		if (ultimoBotonClickeado == btn_mus) {
 	        after_mus();
+	        cont_ronda++;
+	        label_ronda.setText(rondas[cont_ronda]);
+	        
 		}
 
-        // Puedes agregar más condiciones o acciones según tus necesidades
+        
     }
 	
 	@FXML
 	private void btn_cortar_clicked() throws OrdagoException {
+		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_cortar;
-		label_mus.setVisible(false);
+		pos_actual = 0;
 		btn_mus.setVisible(false);
 		btn_cortar.setVisible(false);
 		btn_listo.setVisible(false);
@@ -225,15 +236,25 @@ public class ControladorMesa {
 		btn_envidar_mas.setVisible(true);
 		btn_pasar.setVisible(true);
 		ronda = new Grande((GameRondas)	game);
+		btn_ver.setVisible(false);
+		mostrarLabelMus(pos_actual);
+		cont_ronda++;
+        label_ronda.setText(rondas[cont_ronda]);
 	}
 	
 	@FXML
 	private void btn_envidar_clicked() {
+		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_envidar;
+		pos_actual++;
+		mostrarLabelMus(pos_actual);
+		btn_envidar.setVisible(false);
+		btn_ver.setVisible(true);
 	}
 	
 	@FXML
 	private void btn_envidar_mas_clicked() {
+		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_envidar_mas;
 		btn_envidar.setVisible(false);
 		btn_envidar_mas.setVisible(false);
@@ -245,15 +266,80 @@ public class ControladorMesa {
 		        // Realiza la acción deseada
 		    	numero_envite.setVisible(false);
 		    	game.envidar(ronda, game.getJugadorAt(pos_actual), Integer.parseInt(numero_envite.getText()));
+		    	btn_ver.setVisible(true);
+				btn_envidar_mas.setVisible(true);
+				btn_pasar.setVisible(true);
+				if(pos_actual == 0) {
+					pos_actual++;
+					mostrarLabelMus(pos_actual);
+				}
+				else{
+					pos_actual--;
+					mostrarLabelMus(pos_actual);
+				}
+				
 		    }
 		});
+		
+		
 	}
 	
 	@FXML
 	private void btn_pasar_clicked() {
+		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_pasar;
+		if (((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (penultimoBotonClickeado.getId() == btn_envidar.getId())) || ((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (penultimoBotonClickeado.getId() == btn_envidar_mas.getId()))) {
+			pos_actual += 2;
+	        mostrarLabelMus(pos_actual);
+		}
+		else {
+	        pos_actual++;
+	        mostrarLabelMus(pos_actual);
+	        if(pos_actual == Game.NUM_JUGADORES) {
+	        	pos_actual = 0;
+	        	btn_envidar.setVisible(true);
+	    		btn_envidar_mas.setVisible(true);
+	    		btn_pasar.setVisible(true);
+	    		btn_ver.setVisible(false);
+	    		cont_ronda++;
+	    		if(cont_ronda == rondas.length) {
+	    			cont_ronda = 0;
+	    			btn_cortar.setVisible(true);
+	    			btn_mus.setVisible(true);
+	    			btn_listo.setVisible(false);
+	    			btn_envidar.setVisible(false);
+	    			btn_envidar_mas.setVisible(false);
+	    			btn_pasar.setVisible(false);
+	    			btn_ver.setVisible(false);
+	    		}
+	    		label_ronda.setText(rondas[cont_ronda]);
+	    		
+	        }
+		}
+		
+		
 	}
 	
+	@FXML
+	private void btn_ver_clicked() {
+		btn_ver.setVisible(false);
+		btn_envidar.setVisible(true);
+		cont_ronda++;
+		if(cont_ronda == rondas.length) {
+			cont_ronda = 0;
+			btn_cortar.setVisible(true);
+			btn_mus.setVisible(true);
+			btn_listo.setVisible(false);
+			btn_envidar.setVisible(false);
+			btn_envidar_mas.setVisible(false);
+			btn_pasar.setVisible(false);
+			btn_ver.setVisible(false);
+		}
+        label_ronda.setText(rondas[cont_ronda]);
+        pos_actual = 0;
+        mostrarLabelMus(pos_actual);
+	}
+/*
 	 private void jugarRondas() {
 		 for(Ronda ronda : rondas) {
 			 try {
@@ -265,7 +351,7 @@ public class ControladorMesa {
 			 }
 		 }
 	 }
-	 
+*/	 
 	 private void mostrarPartida() {
 		 mostrarCarta();
 	 }
