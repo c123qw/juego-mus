@@ -15,13 +15,17 @@ public class Bot extends Jugador {
 	//public static final List<Command> commandsRespuestaEnvite = Arrays.asList(new PasarCommand(), new VerCommand(), new SubirCommand(), new OrdagoCommand());
 	//public static final List<Command> commandsRespuestaEnviteOrdago = Arrays.asList(new PasarCommand(), new VerCommand(), new OrdagoCommand());
 	
-	
-	public Bot(GameUser game, Equipo equipo, String nombre) {
+	private int farolero;
+	private int negrero;
+	public Bot(GameUser game, Equipo equipo, String nombre, int farolero, int negrero) {
 		super(game, equipo, nombre);
+		this.farolero = farolero;
+		this.negrero = negrero;
 	}
 	
 	@Override
 	public boolean quiereMus(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
+		System.out.println(msg);
 		double prob = new Random(System.currentTimeMillis()).nextDouble();
 		if(prob < 0.5)	return game.cortar();
 		else	return game.mus();
@@ -29,6 +33,7 @@ public class Bot extends Jugador {
 	
 	@Override
 	public void tirarCartas(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
+		System.out.println(msg);
 		try{
 			game.darseMus(this, 4, null);
 		}catch(DarseMusException dme) {
@@ -38,6 +43,7 @@ public class Bot extends Jugador {
 	
 	@Override
 	public boolean enviteInicial(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{
+		System.out.println(msg);
 		if (ronda.getNombre().equals("GRANDE"))
 			return true;
 		else if (ronda.getNombre().equals("CHICA"))
@@ -46,14 +52,14 @@ public class Bot extends Jugador {
 			return true;
 		else if (ronda.getNombre().equals("JUEGO"))
 			return true;
-		else if (ronda.getNombre().equals("PUNTO"))
-			return true;
 		
-		throw new Exception();
+		return true; //PUNTO
+		
 	}
 	
 	@Override
 	public boolean respuestaEnvite(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{
+		System.out.println(msg);
 		if (ronda.getNombre().equals("GRANDE"))
 			return true;
 		else if (ronda.getNombre().equals("CHICA"))
@@ -62,9 +68,11 @@ public class Bot extends Jugador {
 			return true;
 		else if (ronda.getNombre().equals("JUEGO"))
 			return true;
-		else if (ronda.getNombre().equals("PUNTO"))
-			return true;
+		return true;	//PUNTO
+	}
+	
+	private void enviteInicialGrande(List<Command> comandosPosibles) {
+		int puntos = new PuntuadorMano(mano).puntuarGrande();
 		
-		throw new Exception();
 	}
 }
