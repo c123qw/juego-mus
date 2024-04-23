@@ -72,12 +72,12 @@ public abstract class RondaDeJuego extends Ronda{
 	}
 	
 	private boolean enviteInicial(Jugador jugador) throws OrdagoException{
-		return game.pedirComando(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial);
+		return game.enviteInicial(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial);
 	}
 	
 	private boolean respuestaEnvite(Jugador jugador) throws OrdagoException {
-		if(!hayOrdago)	return game.pedirComando(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
-		else			return game.pedirComando(this, jugador, Messages.RESPUESTA_ENVITE_ORDAGO, RondaDeJuego.commandsRespuestaEnviteOrdago);
+		if(!hayOrdago)	return game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
+		else			return game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE_ORDAGO, RondaDeJuego.commandsRespuestaEnviteOrdago);
 	}
 	
 	public boolean envidar(Jugador jugador, int envite) {

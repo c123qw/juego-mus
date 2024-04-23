@@ -1,15 +1,19 @@
 package mus.logic.gameobjects;
 
 import java.util.ArrayList;
+import java.util.List;
 
+import mus.control.commands.Command;
+import mus.exceptions.OrdagoException;
 import mus.exceptions.gameObjectsExceptions.ManoException;
 import mus.exceptions.gameObjectsExceptions.RecibirCartaException;
 import mus.exceptions.gameObjectsExceptions.TirarCartaException;
 import mus.logic.GameUser;
+import mus.logic.RondaDeJuego;
 import mus.view.Messages;
 
 public class Jugador {
-	private GameUser game;
+	protected GameUser game;
 	private Mano mano;
 	private Equipo equipo;
 	private String nombre;
@@ -96,6 +100,31 @@ public class Jugador {
 	public boolean tieneJuego(){
    		return mano.tieneJuego();
    	}
+	
+	public boolean quiereMus(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
+		try{
+			return game.pedirComando(null, this, msg, comandosPosibles);
+		} catch (OrdagoException oe) {
+			System.out.println("HA HABIDO ORDAGO EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA" + oe);		//Esto no debería pasar nunca
+			return true;
+		}
+	}
+	
+	public void tirarCartas(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
+		try{
+			game.pedirComando(null, this, msg, comandosPosibles);
+		} catch (OrdagoException oe) {
+			System.out.println("HA HABIDO ORDAGO EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA" + oe);		//Esto no debería pasar nunca
+		}
+	}
+	
+	public boolean enviteInicial(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{
+		return game.pedirComando(ronda, this, msg, comandosPosibles);
+	}
+	
+	public boolean respuestaEnvite(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{
+		return game.pedirComando(ronda, this, msg, comandosPosibles);
+	}
 	
 	public String toString() {
 		StringBuilder j = new StringBuilder();

@@ -7,14 +7,13 @@ import mus.control.commands.Command;
 import mus.control.commands.CortarCommand;
 import mus.control.commands.MusCommand;
 import mus.control.commands.TirarCartasCommand;
-import mus.exceptions.OrdagoException;
 import mus.exceptions.RepartirCartaException;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.gameobjects.Mano;
 import mus.view.Messages;
 
 public class Mus extends Ronda {
-	public static final List<Command> availableCommands = Arrays.asList(new MusCommand(), new CortarCommand());
+	public static final List<Command> quiereMus = Arrays.asList(new MusCommand(), new CortarCommand());
 	public static final List<Command> tirarCartas = Arrays.asList(new TirarCartasCommand());
 	
 	public Mus(GameRondas game){
@@ -57,20 +56,11 @@ public class Mus extends Ronda {
 	}
 	
 	private boolean quiereMus(Jugador jugador){
-		try{
-			return game.pedirComando(null, jugador, Messages.MUS, Mus.availableCommands);
-		}catch(OrdagoException oe) {
-			System.out.println("HA HABIDO ORDAGO EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA" + oe);		//Esto no debería pasar nunca
-			return true;
-		}
+		return game.quiereMus(null, jugador, Messages.MUS, Mus.quiereMus);
 	}
 	
 	private void darseMus(Jugador jugador){
-		try {
-			game.pedirComando(null, jugador, Messages.TIRAR_CARTAS, Mus.tirarCartas);
-		}catch(OrdagoException oe) {
-			System.out.println("HA HABIDO ORDAGO AL TIRAR CARTAS EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA" + oe);		//Esto no debería pasar nunca
-		}
+		game.tirarCartas(null, jugador, Messages.TIRAR_CARTAS, Mus.tirarCartas);
 	}
 	
 	private int getNumCartas(Jugador jugador) {

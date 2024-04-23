@@ -21,5 +21,8 @@ public interface GameRondas {
 	
 	public void repartirCarta(Jugador jugador) throws RepartirCartaException;
 	
-	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException;	
+	public boolean quiereMus(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
+	public void tirarCartas(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
+	public boolean enviteInicial(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException;
+	public boolean respuestaEnvite(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException;
 }

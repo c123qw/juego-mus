@@ -136,6 +136,22 @@ public class Game implements GameControl, GameRondas, GameUser{
     	}
     }
 	
+	public boolean quiereMus(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles){
+		return jugador.quiereMus(ronda, msg, comandosPosibles);
+	}
+	
+	public void tirarCartas(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles){
+		jugador.tirarCartas(ronda, msg, comandosPosibles);
+	}
+	
+	public boolean enviteInicial(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException{
+		return jugador.enviteInicial(ronda, msg, comandosPosibles);
+	}
+	
+	public boolean respuestaEnvite(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException{
+		return jugador.respuestaEnvite(ronda, msg, comandosPosibles);
+	}
+	
 	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles) throws OrdagoException{
     	return controller.pedirComando(ronda, jugador, msg, comandosPosibles);
     }
