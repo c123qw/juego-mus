@@ -78,13 +78,17 @@
                   <Font size="12.0" />
                </font>
             </Button>
-            <Button fx:id="btn_cortar" layoutX="81.0" layoutY="35.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="65.0" text="CORTAR">
+            <Button fx:id="btn_cortar" layoutX="81.0" layoutY="35.0" mnemonicParsing="false" onAction="#btn_cortar_clicked" prefHeight="35.0" prefWidth="65.0" text="CORTAR">
                <font>
                   <Font size="12.0" />
                </font>
             </Button>
             <Label fx:id="label_mus" layoutX="3.0" prefHeight="27.0" prefWidth="146.0" text="Label" />
             <Button fx:id="btn_listo" layoutX="13.0" layoutY="14.0" mnemonicParsing="false" prefHeight="57.0" prefWidth="127.0" text="¡LISTO!" />
+            <Button fx:id="btn_envidar" layoutX="7.0" layoutY="9.0" mnemonicParsing="false" onAction="#btn_envidar_clicked" text="Envidar" />
+            <Button fx:id="btn_pasar" layoutX="7.0" layoutY="48.0" mnemonicParsing="false" onAction="#btn_pasar_clicked" text="Pasar" />
+            <Button fx:id="btn_envidar_mas" layoutX="68.0" layoutY="48.0" mnemonicParsing="false" onAction="#btn_envidar_mas_clicked" prefHeight="27.0" prefWidth="79.0" text="Envidar+" />
+            <TextField fx:id="numero_envite" layoutX="57.0" layoutY="27.0" prefHeight="21.0" prefWidth="28.0" />
          </children>
       </Pane>
       <CheckBox fx:id="c4" layoutX="472.0" layoutY="264.0" mnemonicParsing="false" />

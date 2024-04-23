@@ -10,8 +10,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.scene.layout.Pane;
 import mus.exceptions.OrdagoException;
@@ -19,7 +21,11 @@ import mus.exceptions.RepartirCartaException;
 import mus.exceptions.gameObjectsExceptions.RemoveCartaManoException;
 import mus.gui.Gui;
 import mus.logic.Game;
+import mus.logic.GameRondas;
+import mus.logic.Grande;
+import mus.logic.Mus;
 import mus.logic.Ronda;
+import mus.logic.RondaDeJuego;
 import mus.logic.gameobjects.Carta;
 import mus.logic.Ronda;
 import javafx.event.ActionEvent;
@@ -28,6 +34,20 @@ import mus.view.Messages;
 public class ControladorMesa {
 	
 	private int contadorMus = 0;
+	
+	private int pos_actual;
+	
+	private RondaDeJuego ronda;
+	
+	private Button ultimoBotonClickeado = null;
+	@FXML
+	private TextField numero_envite;
+	@FXML
+	private Button btn_envidar;
+	@FXML
+	private Button btn_envidar_mas;
+	@FXML
+	private Button btn_pasar;
 	@FXML
 	private Button btn_listo;
 	@FXML
@@ -116,6 +136,7 @@ public class ControladorMesa {
 	
 	@FXML
     private void initialize() {
+		pos_actual = game.pos_mano;
 		asignarNombresJugadores();
 		mostrarPuntuacion();
 		panel_mus.setVisible(false);
@@ -127,12 +148,17 @@ public class ControladorMesa {
 	}
 	@FXML
 	private void btn_empezar_clicked() {
+		ultimoBotonClickeado = btn_empezar;
 		btn_empezar.setVisible(false);
 		game.repartir();
 		mostrarPartida();	
 		panel_mus.setVisible(true);
-		mostrarLabelMus(contadorMus);
+		mostrarLabelMus(pos_actual);
 		btn_listo.setVisible(false);
+		btn_envidar.setVisible(false);
+		btn_envidar_mas.setVisible(false);
+		btn_pasar.setVisible(false);
+		numero_envite.setVisible(false);
 		
 	}
 	
@@ -145,11 +171,14 @@ public class ControladorMesa {
 	
 	@FXML
 	private void btn_mus_clicked() {
-		contadorMus++;
-		mostrarLabelMus(contadorMus);
+		ultimoBotonClickeado = btn_mus;
+		System.out.println(game.pos_mano);
+		System.out.println(pos_actual);
+		pos_actual++;
+		mostrarLabelMus(pos_actual);	
         // Verifica si todos los jugadores han hecho clic en el botón
-        if (contadorMus == Game.NUM_JUGADORES) {
-        	contadorMus = 0;
+        if (pos_actual == Game.NUM_JUGADORES) {
+        	pos_actual = 0;
         	c1.setVisible(true);
     		c2.setVisible(true);
     		c3.setVisible(true);
@@ -167,7 +196,7 @@ public class ControladorMesa {
 				}
 			});
             // Realiza la acción deseada si todos los jugadores han hecho clic en el botón "mus"
-            System.out.println("Todos los jugadores han hecho clic en 'mus'.");
+            
             // Aquí puedes agregar la lógica que quieras ejecutar cuando todos los jugadores hayan hecho clic en el botón "mus"
         }
 		
@@ -178,39 +207,51 @@ public class ControladorMesa {
 	
 	private void accionBotonListo(ActionEvent event) throws RemoveCartaManoException, RepartirCartaException {
         // Verifica los estados de los CheckBox
-        boolean seleccionadoC1 = c1.isSelected();
-        if(seleccionadoC1) {
-        	game.getJugadorAt(game.pos_mano).getMano().remove(game.getJugadorAt(game.pos_mano).getMano().getCarta(0));
-        	game.repartirCarta(game.getJugadorAt(game.pos_mano));     	
-        }
-        boolean seleccionadoC2 = c2.isSelected();
-        if(seleccionadoC2) {
-        	game.getJugadorAt(game.pos_mano).getMano().remove(game.getJugadorAt(game.pos_mano).getMano().getCarta(1));
-        	game.repartirCarta(game.getJugadorAt(game.pos_mano));
-        }
-        boolean seleccionadoC3 = c3.isSelected();
-        if(seleccionadoC3) {
-        	game.getJugadorAt(game.pos_mano).getMano().remove(game.getJugadorAt(game.pos_mano).getMano().getCarta(2));
-        	game.repartirCarta(game.getJugadorAt(game.pos_mano));
-        }
-        boolean seleccionadoC4 = c4.isSelected();
-        if(seleccionadoC4) {
-        	game.getJugadorAt(game.pos_mano).getMano().remove(game.getJugadorAt(game.pos_mano).getMano().getCarta(3));
-        	game.repartirCarta(game.getJugadorAt(game.pos_mano));
-        }
-        mostrarCarta();
-        c1.setVisible(false);
-		c2.setVisible(false);
-		c3.setVisible(false);
-		c4.setVisible(false);
-		btn_listo.setVisible(false);
+		if (ultimoBotonClickeado == btn_mus) {
+	        after_mus();
+		}
 
         // Puedes agregar más condiciones o acciones según tus necesidades
     }
 	
 	@FXML
-	private void btn_cortar_clicked() {
-		
+	private void btn_cortar_clicked() throws OrdagoException {
+		ultimoBotonClickeado = btn_cortar;
+		label_mus.setVisible(false);
+		btn_mus.setVisible(false);
+		btn_cortar.setVisible(false);
+		btn_listo.setVisible(false);
+		btn_envidar.setVisible(true);
+		btn_envidar_mas.setVisible(true);
+		btn_pasar.setVisible(true);
+		ronda = new Grande((GameRondas)	game);
+	}
+	
+	@FXML
+	private void btn_envidar_clicked() {
+		ultimoBotonClickeado = btn_envidar;
+	}
+	
+	@FXML
+	private void btn_envidar_mas_clicked() {
+		ultimoBotonClickeado = btn_envidar_mas;
+		btn_envidar.setVisible(false);
+		btn_envidar_mas.setVisible(false);
+		btn_pasar.setVisible(false);
+		numero_envite.setVisible(true);
+		numero_envite.setOnKeyPressed(event -> {
+		    // Verifica si la tecla presionada es Enter
+		    if (event.getCode() == KeyCode.ENTER) {
+		        // Realiza la acción deseada
+		    	numero_envite.setVisible(false);
+		    	game.envidar(ronda, game.getJugadorAt(pos_actual), Integer.parseInt(numero_envite.getText()));
+		    }
+		});
+	}
+	
+	@FXML
+	private void btn_pasar_clicked() {
+		ultimoBotonClickeado = btn_pasar;
 	}
 	
 	 private void jugarRondas() {
@@ -340,19 +381,39 @@ public class ControladorMesa {
             e.printStackTrace();
         }
     }
-	private void checkBox1() {
-		
-	}
-	
-	private void checkBox2() {
-		
-	}
-	
-	private void checkBox3() {
-		
-	}
-	
-	private void checkBox4() {
-		
+	private void after_mus() throws RemoveCartaManoException, RepartirCartaException {
+		boolean seleccionadoC1 = c1.isSelected();
+        if(seleccionadoC1) {
+        	game.getJugadorAt(pos_actual+1).getMano().remove(game.getJugadorAt(pos_actual+1).getMano().getCarta(0));
+        	game.repartirCarta(game.getJugadorAt(pos_actual+1));     	
+        }
+        boolean seleccionadoC2 = c2.isSelected();
+        if(seleccionadoC2) {
+        	game.getJugadorAt(pos_actual+1).getMano().remove(game.getJugadorAt(pos_actual+1).getMano().getCarta(1));
+        	game.repartirCarta(game.getJugadorAt(pos_actual+1));
+        }
+        boolean seleccionadoC3 = c3.isSelected();
+        if(seleccionadoC3) {
+        	game.getJugadorAt(pos_actual+1).getMano().remove(game.getJugadorAt(pos_actual+1).getMano().getCarta(2));
+        	game.repartirCarta(game.getJugadorAt(pos_actual+1));
+        }
+        boolean seleccionadoC4 = c4.isSelected();
+        if(seleccionadoC4) {
+        	game.getJugadorAt(pos_actual+1).getMano().remove(game.getJugadorAt(pos_actual+1).getMano().getCarta(3));
+        	game.repartirCarta(game.getJugadorAt(pos_actual+1));
+        }
+        mostrarCarta();
+        c1.setSelected(false);
+		c2.setSelected(false);
+		c3.setSelected(false);
+		c4.setSelected(false);
+        c1.setVisible(false);
+		c2.setVisible(false);
+		c3.setVisible(false);
+		c4.setVisible(false);
+		btn_listo.setVisible(false);
+		label_mus.setVisible(true);
+		btn_mus.setVisible(true);
+		btn_cortar.setVisible(true);
 	}
 }

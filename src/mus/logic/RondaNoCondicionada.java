@@ -11,7 +11,7 @@ public abstract class RondaNoCondicionada extends RondaDeJuego{
 	}
 	
 	public void jugar() throws OrdagoException {
-		System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
+		//System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
 		jugarRonda();
 	}
 	
