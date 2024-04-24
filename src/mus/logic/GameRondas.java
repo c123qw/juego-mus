@@ -12,6 +12,8 @@ public interface GameRondas {
 	public boolean sonPareja(Jugador j1, Jugador j2);
 	public int getMano();
 	public Jugador getJugadorAt(int pos);
+	public Jugador getJugador(int pos);
+
 
 	public int getNumCartas(Jugador jugador);
 	public boolean tienePares(Jugador jugador);

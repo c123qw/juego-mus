@@ -2,6 +2,8 @@ package mus.gui.controllers;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -23,8 +25,11 @@ import mus.gui.Gui;
 import mus.logic.Game;
 import mus.logic.GameRondas;
 import mus.logic.Grande;
+import mus.logic.Juego;
 import mus.logic.Mus;
+import mus.logic.Pares;
 import mus.logic.Ronda;
+import mus.logic.RondaCondicionada;
 import mus.logic.RondaDeJuego;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
@@ -38,10 +43,16 @@ public class ControladorMesa {
 	
 	private int pos_actual;
 	
+	private boolean se_juega_pares = false;
+	
+	private boolean paresJugado;
+	private boolean juegoJugado;
+	
 	private int mano_anterior = 0;
 	private int nueva_mano = 1;
 	
 	private RondaDeJuego ronda;
+	private RondaCondicionada ronda_condicionada;
 	
 	private int cont_ronda = 0;
 	
@@ -260,6 +271,8 @@ public class ControladorMesa {
 		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_cortar;
 		pos_actual = mano_anterior;
+		paresJugado = false;
+		juegoJugado = false;
 		btn_mus.setVisible(false);
 		btn_cortar.setVisible(false);
 		btn_listo.setVisible(false);
@@ -280,7 +293,6 @@ public class ControladorMesa {
 		ultimoBotonClickeado = btn_envidar;
 		btn_envidar.setVisible(false);
 		btn_ver.setVisible(true);
-		System.out.println(pos_actual);
 		if(pos_actual == mano_anterior) {
 			pos_actual++;
 			mostrarLabelMus(pos_actual);
@@ -295,16 +307,10 @@ public class ControladorMesa {
 			mostrarLabelMus(pos_actual);
 		}
 		mostrarLabelMus(pos_actual);
-		if(rondas[cont_ronda] == "P") {
-			if(!game.getJugadorAt(pos_actual).tienePares()) {
-				mostrarPares(pos_actual);
-			}
-		}
-		if(rondas[cont_ronda] == "J") {
-			if(!game.getJugadorAt(pos_actual).tieneJuego()) {
-				mostrarJuego(pos_actual);
-			}
-		}
+		
+		
+		tenerPares();
+		tenerJuego();
 	}
 	
 	@FXML
@@ -343,16 +349,8 @@ public class ControladorMesa {
 		    }
 		});
 		
-		if(rondas[cont_ronda] == "P") {
-			if(!game.getJugadorAt(pos_actual).tienePares()) {
-				mostrarPares(pos_actual);
-			}
-		}
-		if(rondas[cont_ronda] == "J") {
-			if(!game.getJugadorAt(pos_actual).tieneJuego()) {
-				mostrarJuego(pos_actual);
-			}
-		}
+		tenerPares();
+		tenerJuego();
 		
 	}
 	
@@ -361,96 +359,25 @@ public class ControladorMesa {
 		antepenultimoBotonClickeado = penultimoBotonClickeado;
 		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_pasar;
+		
 		if (((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (penultimoBotonClickeado.getId() == btn_envidar.getId())) || ((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (penultimoBotonClickeado.getId() == btn_envidar_mas.getId()))) {
-			System.out.println(cont_ronda);
 			pos_actual += 2;
 	        mostrarLabelMus(pos_actual);
 
 		}
-		/*
-		else if (((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (antepenultimoBotonClickeado.getId() == btn_envidar.getId()) && (penultimoBotonClickeado.getId() == btn_pasar.getId())) || ((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (penultimoBotonClickeado.getId() == btn_pasar.getId()) && (antepenultimoBotonClickeado.getId() == btn_envidar_mas.getId()))) {
-			pos_actual = mano_anterior;
-			if((pos_actual - mano_anterior) == Game.NUM_JUGADORES ) {
-	        	pos_actual = mano_anterior;
-	        	btn_envidar.setVisible(true);
-	    		btn_envidar_mas.setVisible(true);
-	    		btn_pasar.setVisible(true);
-	    		btn_ver.setVisible(false);
-	    		cont_ronda++;
-	    		if(cont_ronda == rondas.length) {
-		        	pos_actual = nueva_mano;
-		        	mano_anterior = nueva_mano;
-		        	nueva_mano++;
-		        	if(nueva_mano == Game.NUM_JUGADORES) {
-		        		nueva_mano = 0;
-		        		pos_actual = nueva_mano;
-		        	}
-	    			cont_ronda = 0;
-	    			btn_cortar.setVisible(true);
-	    			btn_mus.setVisible(true);
-	    			btn_listo.setVisible(false);
-	    			btn_envidar.setVisible(false);
-	    			btn_envidar_mas.setVisible(false);
-	    			btn_pasar.setVisible(false);
-	    			btn_ver.setVisible(false);
-	    		}
-	    		mostrarLabelMus(pos_actual);
-	    		label_ronda.setText(rondas[cont_ronda]);
-	    		
-	        }
-		}
-		*/
 		else {
 	        pos_actual++;
 	        mostrarLabelMus(pos_actual);
-	        System.out.println(cont_ronda);
 	        if((pos_actual - mano_anterior) == Game.NUM_JUGADORES ) {
-	        	
-	        	pos_actual = mano_anterior;
 	        	btn_envidar.setVisible(true);
 	    		btn_envidar_mas.setVisible(true);
 	    		btn_pasar.setVisible(true);
 	    		btn_ver.setVisible(false);
-	    		cont_ronda++;
-	    		if(cont_ronda == rondas.length) {
-		        	pos_actual = nueva_mano;
-		        	mano_anterior = nueva_mano;
-		        	nueva_mano++;
-		        	if(nueva_mano == Game.NUM_JUGADORES) {
-		        		nueva_mano = 0;
-		        		pos_actual = nueva_mano;
-		        	}
-	    			cont_ronda = 0;
-	    			btn_cortar.setVisible(true);
-	    			btn_mus.setVisible(true);
-	    			btn_listo.setVisible(false);
-	    			btn_envidar.setVisible(false);
-	    			btn_envidar_mas.setVisible(false);
-	    			btn_pasar.setVisible(false);
-	    			btn_ver.setVisible(false);
-	    		}
-	    		mostrarLabelMus(pos_actual);
-	    		label_ronda.setText(rondas[cont_ronda]);
-	    		
+	    		aumentar_ronda();
 	        }
 		}
-		
-		if(rondas[cont_ronda] == "P") {
-			Jugador h0 = game.getJugadorAt(0);
-			Jugador h1 = game.getJugadorAt(1);
-			Jugador h2 = game.getJugadorAt(2);
-			Jugador h3 = game.getJugadorAt(3);
-			System.out.println(pos_actual);
-			
-			if(!game.getJugadorAt(pos_actual).tienePares()) {
-				mostrarPares(pos_actual);
-			}
-		}
-		if(rondas[cont_ronda] == "J") {
-			if(!game.getJugadorAt(pos_actual+1).tieneJuego()) {
-				mostrarJuego(pos_actual+1);
-			}
-		}
+		tenerPares();
+		tenerJuego();
 	}
 	
 	@FXML
@@ -460,32 +387,10 @@ public class ControladorMesa {
 		ultimoBotonClickeado = btn_ver;
 		btn_ver.setVisible(false);
 		btn_envidar.setVisible(true);
-		cont_ronda++;
-		pos_actual = mano_anterior;
-		if(cont_ronda == rondas.length) {
-			cont_ronda = 0;
-			btn_cortar.setVisible(true);
-			btn_mus.setVisible(true);
-			btn_listo.setVisible(false);
-			btn_envidar.setVisible(false);
-			btn_envidar_mas.setVisible(false);
-			btn_pasar.setVisible(false);
-			btn_ver.setVisible(false);
-			pos_actual = nueva_mano;
-		}
-        label_ronda.setText(rondas[cont_ronda]);
-        mostrarLabelMus(pos_actual);
+		aumentar_ronda();
         
-        if(rondas[cont_ronda] == "P") {
-			if(!game.getJugadorAt(pos_actual).tienePares()) {
-				mostrarPares(pos_actual);
-			}
-		}
-		if(rondas[cont_ronda] == "J") {
-			if(!game.getJugadorAt(pos_actual).tieneJuego()) {
-				mostrarJuego(pos_actual);
-			}
-		}
+        tenerPares();
+		tenerJuego();
 	}
 /*
 	 private void jugarRondas() {
@@ -618,23 +523,23 @@ public class ControladorMesa {
 	private void after_mus() throws RemoveCartaManoException, RepartirCartaException {
 		boolean seleccionadoC1 = c1.isSelected();
         if(seleccionadoC1) {
-        	game.getJugadorAt(pos_actual+1).getMano().remove(game.getJugadorAt(pos_actual+1).getMano().getCarta(0));
-        	game.repartirCarta(game.getJugadorAt(pos_actual+1));     	
+        	game.getJugador(pos_actual).getMano().remove(game.getJugador(pos_actual).getMano().getCarta(0));
+        	game.repartirCarta(game.getJugador(pos_actual));     	
         }
         boolean seleccionadoC2 = c2.isSelected();
         if(seleccionadoC2) {
-        	game.getJugadorAt(pos_actual+1).getMano().remove(game.getJugadorAt(pos_actual+1).getMano().getCarta(1));
-        	game.repartirCarta(game.getJugadorAt(pos_actual+1));
+        	game.getJugador(pos_actual).getMano().remove(game.getJugador(pos_actual).getMano().getCarta(1));
+        	game.repartirCarta(game.getJugador(pos_actual));
         }
         boolean seleccionadoC3 = c3.isSelected();
         if(seleccionadoC3) {
-        	game.getJugadorAt(pos_actual+1).getMano().remove(game.getJugadorAt(pos_actual+1).getMano().getCarta(2));
-        	game.repartirCarta(game.getJugadorAt(pos_actual+1));
+        	game.getJugador(pos_actual).getMano().remove(game.getJugador(pos_actual).getMano().getCarta(2));
+        	game.repartirCarta(game.getJugador(pos_actual));
         }
         boolean seleccionadoC4 = c4.isSelected();
         if(seleccionadoC4) {
-        	game.getJugadorAt(pos_actual+1).getMano().remove(game.getJugadorAt(pos_actual+1).getMano().getCarta(3));
-        	game.repartirCarta(game.getJugadorAt(pos_actual+1));
+        	game.getJugador(pos_actual).getMano().remove(game.getJugador(pos_actual).getMano().getCarta(3));
+        	game.repartirCarta(game.getJugador(pos_actual));
         }
         mostrarCarta();
         c1.setSelected(false);
@@ -652,28 +557,112 @@ public class ControladorMesa {
 	}
 	
 	private void mostrarPares(int pos) {
+
 		if(pos == 0)
-			label_sin_pares_11.setVisible(true);
-		if(pos == 1)
-			label_sin_pares_12.setVisible(true);
-		if(pos == 2)
+			label_sin_pares_11.setVisible(true);			
+		else if(pos == 1)			
 			label_sin_pares_21.setVisible(true);
+		else if(pos == 2)			
+			label_sin_pares_12.setVisible(true);
 		else
 			label_sin_pares_22.setVisible(true);
 		
-		
-		label_sin_juego_22.setVisible(false);
 	}
 	
 	private void mostrarJuego(int pos) {
+		label_sin_pares_11.setVisible(false);						
+		label_sin_pares_22.setVisible(false);		
+		label_sin_pares_12.setVisible(false);
+		label_sin_pares_21.setVisible(false);
 		if(pos == 0)
 			label_sin_juego_11.setVisible(true);
-		if(pos == 1)
-			label_sin_juego_12.setVisible(true);
-		if(pos == 2)
+		else if(pos == 1)
 			label_sin_juego_21.setVisible(true);
-		else
-			label_sin_pares_22.setVisible(true);
+		else if(pos == 2)
+			label_sin_juego_12.setVisible(true);			
+		else			
+			label_sin_juego_22.setVisible(true);
+		
+	}
+	
+	private void tenerPares(){
+		if(rondas[cont_ronda] == "P" && !paresJugado) {
+			paresJugado = true;
+			ronda_condicionada = new Pares((GameRondas)	game);
+			int aux = 0;
+			if (ronda_condicionada.seJuega()) {
+				for(int i = 0;i < game.NUM_JUGADORES;i++) {
+					if(!game.getJugador(i).tienePares()) {
+						mostrarPares(i);
+						if (i == aux) {
+							aux++;
+							pos_actual++;
+						}
+						
+					}			
+				}	
+			}
+			else {
+				for(int i = 0;i < game.NUM_JUGADORES;i++) {
+					if(!game.getJugador(i).tienePares())
+						mostrarPares(i);
+				}
+				aumentar_ronda();
+			}
+		}
+	}
+	private void tenerJuego() {
+		if(rondas[cont_ronda] == "J" && !juegoJugado) {
+			juegoJugado = true;
+			ronda_condicionada = new Juego((GameRondas)	game);
+			int aux = 0;
+			if (ronda_condicionada.seJuega()) {
+				for(int i = 0;i < game.NUM_JUGADORES;i++) {
+					if(!game.getJugador(i).tieneJuego()) {
+						mostrarJuego(i);
+						if (i == aux) {
+							aux++;
+							pos_actual++;
+						}
+						
+					}			
+				}	
+			}
+			else {
+				for(int i = 0;i < game.NUM_JUGADORES;i++) {
+					if(!game.getJugador(i).tieneJuego())
+						mostrarJuego(i);
+				}
+				aumentar_ronda();
+			}
+		}
+	}
+	private void aumentar_ronda() {
+		cont_ronda++;
+		pos_actual = mano_anterior;
+		if(cont_ronda == rondas.length) {
+        	pos_actual = nueva_mano;
+        	mano_anterior = nueva_mano;
+        	if(nueva_mano == Game.NUM_JUGADORES) {
+        		nueva_mano = 0;
+        		pos_actual = nueva_mano;
+        	}
+        	nueva_mano++;
+			cont_ronda = 0;
+			btn_cortar.setVisible(true);
+			btn_mus.setVisible(true);
+			btn_listo.setVisible(false);
+			btn_envidar.setVisible(false);
+			btn_envidar_mas.setVisible(false);
+			btn_pasar.setVisible(false);
+			btn_ver.setVisible(false);
+			label_sin_juego_11.setVisible(false);						
+			label_sin_juego_21.setVisible(false);		
+			label_sin_juego_12.setVisible(false);
+			label_sin_juego_22.setVisible(false);
+		}
+		mostrarLabelMus(pos_actual);
+		label_ronda.setText(rondas[cont_ronda]);
 		
 	}
 }
