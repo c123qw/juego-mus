@@ -18,7 +18,7 @@
 
 ## INTRUCCIONES DE TRABAJO
 
-  El lenguaje de programación en el que se elaborará el proyecto será Java, por lo que para poder ejecutarlo y modificarlo se recomienda utilizar la aplicación de Eclipse (Java).
+  El lenguaje de programación en el que se elaborará el proyecto será Java, por lo que para poder ejecutarlo y modificarlo se recomienda utilizar la aplicación de Eclipse (Java). Asimismo, para la implementación de la parte gráfica del proyecto, será necesario el uso del paquete de JavaFX.
 
 
 ## ESTRUCTURA DEL PROYECTO
