@@ -15,4 +15,9 @@ public interface GameUser {
     public boolean cortar();
     public boolean mus();
     public boolean darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws DarseMusException;
+    public boolean pasar();
+	public boolean envidar(RondaDeJuego ronda, Jugador jugador, int envite);
+	public boolean subir(RondaDeJuego ronda, Jugador jugador, int subida);
+	public boolean ver(RondaDeJuego ronda, Jugador jugador) throws OrdagoException;
+	public boolean ordago(RondaDeJuego ronda, Jugador jugador) throws OrdagoException;
 }

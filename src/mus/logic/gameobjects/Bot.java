@@ -10,24 +10,45 @@ import mus.logic.GameUser;
 import mus.logic.RondaDeJuego;
 
 public class Bot extends Jugador {
-	
 	//public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
 	//public static final List<Command> commandsRespuestaEnvite = Arrays.asList(new PasarCommand(), new VerCommand(), new SubirCommand(), new OrdagoCommand());
 	//public static final List<Command> commandsRespuestaEnviteOrdago = Arrays.asList(new PasarCommand(), new VerCommand(), new OrdagoCommand());
+	private int exigencia_cortar;	//Mucha exigencia corta poco
 	private int farolero;
-	private int negrero;
-	public Bot(GameUser game, Equipo equipo, String nombre, int farolero, int negrero) {
+	private int negrero;	//Porcentaje de probabilidad de darse mus negro
+	private int pGrande;
+	private int pChica;
+	private int pPares;
+	private int pJuego;
+	private int pPunto;
+	private PuntuadorMano pm;
+	public Bot(GameUser game, Equipo equipo, String nombre, int farolero, int negrero, int pGrande, int pChica, int pPares, int pJuego, int pPunto) {
 		super(game, equipo, nombre);
 		this.farolero = farolero;
 		this.negrero = negrero;
+		this.pGrande = pGrande;
+		this.pChica = pChica;
+		this.pPares = pPares;
+		this.pJuego = pJuego;
+		this.pPunto = pPunto;
+		pm = new PuntuadorMano(mano);
 	}
 	
 	@Override
 	public boolean quiereMus(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
 		System.out.println(msg);
-		double prob = new Random(System.currentTimeMillis()).nextDouble();
-		if(prob < 0.5)	return game.cortar();
-		else	return game.mus();
+		int puntuacion = pGrande * (pm.puntuarGrande()/493) + 
+				pChica * (pm.puntuarChica()/493) + 
+				pPares * (pm.puntuarPares()/52) + 
+				pJuego * (pm.puntuarJuego()/11) + 
+				pPunto * (pm.puntuarPunto()/30);
+		
+		
+		
+		if(puntuacion > exigencia_cortar && new Random(System.currentTimeMillis()).nextDouble() > negrero)
+			return game.cortar();
+		else
+			return game.mus();
 	}
 	
 	@Override
@@ -44,14 +65,20 @@ public class Bot extends Jugador {
 	public boolean enviteInicial(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{
 		System.out.println(msg);
 		if (ronda.getNombre().equals("GRANDE"))
-			return true;
+			if(pm.puntuarGrande() / 493 > 0.5) {
+				return game.envidar(ronda, this, 2);
+			}
+			else {
+				return game.pasar();
+			}
 		else if (ronda.getNombre().equals("CHICA"))
-			return true;
+			if(pm.puntuarChica() / 493 > 0.5) return game.envidar(ronda, this, 2);
 		else if (ronda.getNombre().equals("PARES"))
-			return true;
+			if(pm.puntuarPares() / 52 > 0.5) return game.envidar(ronda, this, 2);
 		else if (ronda.getNombre().equals("JUEGO"))
-			return true;
+			if(pm.puntuarJuego() / 11 > 0.5) return game.envidar(ronda, this, 2);
 		
+		if(pm.puntuarPunto() / 30 > 0.5) return game.envidar(ronda, this, 2);
 		return true; //PUNTO
 		
 	}
@@ -68,10 +95,5 @@ public class Bot extends Jugador {
 		else if (ronda.getNombre().equals("JUEGO"))
 			return true;
 		return true;	//PUNTO
-	}
-	
-	private void enviteInicialGrande(List<Command> comandosPosibles) {
-		int puntos = new PuntuadorMano(mano).puntuarGrande();
-		
 	}
 }

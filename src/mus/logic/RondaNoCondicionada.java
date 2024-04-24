@@ -3,7 +3,6 @@ package mus.logic;
 import mus.exceptions.OrdagoException;
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
-import mus.view.Messages;
 
 public abstract class RondaNoCondicionada extends RondaDeJuego{	
 	public RondaNoCondicionada(GameRondas game, String nombre){

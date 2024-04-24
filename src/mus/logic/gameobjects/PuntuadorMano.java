@@ -88,7 +88,7 @@ public class PuntuadorMano {
 		int c2 = 0;
 		int suma = 1;
 		int x;
-		for (int i = 2; i < d; i++) {
+		for (int i = 2; i <= d; i++) {
 			x = c1 + (c1 - c2) + i;
 			suma += x;
 			c2 = c1;
@@ -101,7 +101,7 @@ public class PuntuadorMano {
 		int c1 = 1;
 		int suma = 1;
 		int x;
-		for (int i = 2; i < d; i++) {
+		for (int i = 2; i <= d; i++) {
 			x = c1 + i;
 			suma += x;
 			c1 = x;
@@ -111,7 +111,7 @@ public class PuntuadorMano {
 	
 	private int puntuarTercerDigito(int d) {
 		int suma = 0;
-		for (int i = 0; i < d; i++)
+		for (int i = 0; i <= d; i++)
 			suma += i;
 		return suma;
 	}

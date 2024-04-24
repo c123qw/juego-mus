@@ -1,7 +1,6 @@
 package mus.gui;
 
 import javafx.application.Application;
-import mus.gui.controllers.ControladorInicio;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
