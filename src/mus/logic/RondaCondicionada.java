@@ -30,11 +30,12 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 		else if(seJuegaPunto)	sumarPunto();			//Se suman los puntos cuando ninguna pareja podía jugar la ronda(en pares nada y en juego se suma el punto)
 	}
 	
-	protected boolean seJuega(){
+	public boolean seJuega(){
 		boolean equipo1 = false;
 		boolean equipo2 = false;
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = getJugadorAt(i);
+			//Jugador jugador = getJugadorAt(i);
+			Jugador jugador = game.getJugador(i);
 			boolean tieneRonda = tieneRonda(jugador);
 			System.out.println(String.format(Messages.TIENE_RONDA, jugador.getNombre(), (tieneRonda ? " " : "no "), nombre));
 			if(i % 2 == 0) equipo1 = tieneRonda | equipo1;

@@ -108,6 +108,15 @@ public class Game implements GameControl, GameRondas, GameUser{
     	return jugadores.get((pos + pos_mano) % NUM_JUGADORES);
     }
     
+    public Jugador getJugador(int pos) {
+    	if (pos == 0) {
+            pos = 2;  // Si pos es 1, cámbialo a 3
+        } else if (pos == 2) {
+            pos = 0;  // Si pos es 3, cámbialo a 1
+        }
+    	return jugadores.get(pos);
+    }
+    
     public int getNumCartas(Jugador jugador) {
     	return jugador.getNumCartas();
     }
@@ -234,7 +243,7 @@ public class Game implements GameControl, GameRondas, GameUser{
     	try {
     		for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
         		for (int j = 0; j < Game.NUM_JUGADORES; j++)
-        			repartirCarta(getJugadorAt(j));
+        			repartirCarta(getJugador(j));
         	}
     	}catch(RepartirCartaException rce) {System.out.println(rce);}	//Esto no deberÃ­a pasar nunca
     }

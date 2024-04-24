@@ -23,7 +23,7 @@
       <ImageView fx:id="eq1_jug1_carta2" fitHeight="150.0" fitWidth="111.0" layoutX="208.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="eq1_jug1_carta3" fitHeight="150.0" fitWidth="111.0" layoutX="320.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="eq1_jug1_carta4" fitHeight="150.0" fitWidth="111.0" layoutX="426.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="label_eq2_jug2" layoutX="273.0" layoutY="63.0" text="Label" textFill="#fcfcfc">
+      <Label fx:id="label_eq2_jug2" layoutX="273.0" layoutY="69.0" text="Label" textFill="#fcfcfc">
          <font>
             <Font size="24.0" />
          </font>
@@ -38,7 +38,7 @@
             <Font size="24.0" />
          </font>
       </Label>
-      <Label fx:id="label_eq2_jug1" layoutX="277.0" layoutY="251.0" text="Label" textFill="#fcfcfc">
+      <Label fx:id="label_eq2_jug1" layoutX="277.0" layoutY="258.0" text="Label" textFill="#fcfcfc">
          <font>
             <Font size="24.0" />
          </font>
@@ -101,5 +101,13 @@
             <Font size="27.0" />
          </font>
       </Label>
+      <Label fx:id="label_sin_pares_22" layoutX="4.0" layoutY="128.0" text="Sin pares" textFill="WHITE" />
+      <Label fx:id="label_sin_pares_11" layoutX="275.0" layoutY="248.0" text="Sin pares" textFill="WHITE" />
+      <Label fx:id="label_sin_pares_21" layoutX="535.0" layoutY="128.0" text="Sin pares" textFill="WHITE" />
+      <Label fx:id="label_sin_pares_12" layoutX="273.0" layoutY="59.0" text="Sin pares" textFill="WHITE" />
+      <Label fx:id="label_sin_juego_22" layoutX="3.0" layoutY="128.0" text="Sin juego" textFill="WHITE" />
+      <Label fx:id="label_sin_juego_21" layoutX="534.0" layoutY="128.0" text="Sin juego" textFill="WHITE" />
+      <Label fx:id="label_sin_juego_11" layoutX="274.0" layoutY="248.0" text="Sin juego" textFill="WHITE" />
+      <Label fx:id="label_sin_juego_12" layoutX="274.0" layoutY="59.0" text="Sin juego" textFill="WHITE" />
    </children>
 </AnchorPane>
