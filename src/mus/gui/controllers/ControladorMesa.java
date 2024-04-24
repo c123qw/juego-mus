@@ -2,8 +2,10 @@ package mus.gui.controllers;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
+
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -377,6 +379,11 @@ public class ControladorMesa {
 	        }
 		}
 		tenerPares();
+		try {
+		    Thread.sleep(5000); // Espera 5 segundos
+		} catch (InterruptedException e) {
+		    e.printStackTrace();
+		}
 		tenerJuego();
 	}
 	
@@ -589,51 +596,49 @@ public class ControladorMesa {
 		if(rondas[cont_ronda] == "P" && !paresJugado) {
 			paresJugado = true;
 			ronda_condicionada = new Pares((GameRondas)	game);
-			int aux = 0;
 			if (ronda_condicionada.seJuega()) {
-				for(int i = 0;i < game.NUM_JUGADORES;i++) {
-					if(!game.getJugador(i).tienePares()) {
-						mostrarPares(i);
-						if (i == aux) {
-							aux++;
-							pos_actual++;
-						}
-						
-					}			
-				}	
+				siguienteJugadorConPares(0);
 			}
 			else {
 				for(int i = 0;i < game.NUM_JUGADORES;i++) {
-					if(!game.getJugador(i).tienePares())
-						mostrarPares(i);
+					if(!game.getJugador(i).tienePares()){
+				        mostrarPares(i);  
+				    }
 				}
-				aumentar_ronda();
-			}
+				
+				// Crea una Timeline con un KeyFrame que espera 5 segundos
+				Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+				    // Después de 5 segundos, ejecuta aumentar_ronda()
+				    aumentar_ronda();
+				}));
+
+				// Ejecuta la Timeline
+				timeline.play();
+		        }
+				
 		}
 	}
 	private void tenerJuego() {
 		if(rondas[cont_ronda] == "J" && !juegoJugado) {
 			juegoJugado = true;
 			ronda_condicionada = new Juego((GameRondas)	game);
-			int aux = 0;
 			if (ronda_condicionada.seJuega()) {
-				for(int i = 0;i < game.NUM_JUGADORES;i++) {
-					if(!game.getJugador(i).tieneJuego()) {
-						mostrarJuego(i);
-						if (i == aux) {
-							aux++;
-							pos_actual++;
-						}
-						
-					}			
-				}	
+				siguienteJugadorConJuego(0);
 			}
 			else {
-				for(int i = 0;i < game.NUM_JUGADORES;i++) {
-					if(!game.getJugador(i).tieneJuego())
-						mostrarJuego(i);
+				for (int i = 0; i < game.NUM_JUGADORES; i++) {
+				    if (!game.getJugador(i).tieneJuego()) {
+				        mostrarJuego(i);
+				    }
 				}
-				aumentar_ronda();
+
+				Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+				    // Después de 5 segundos, ejecuta aumentar_ronda()
+				    aumentar_ronda();
+				}));
+
+				// Ejecuta la Timeline
+				timeline.play();
 			}
 		}
 	}
@@ -656,6 +661,10 @@ public class ControladorMesa {
 			btn_envidar_mas.setVisible(false);
 			btn_pasar.setVisible(false);
 			btn_ver.setVisible(false);
+			label_sin_pares_11.setVisible(false);						
+			label_sin_pares_22.setVisible(false);		
+			label_sin_pares_12.setVisible(false);
+			label_sin_pares_21.setVisible(false);
 			label_sin_juego_11.setVisible(false);						
 			label_sin_juego_21.setVisible(false);		
 			label_sin_juego_12.setVisible(false);
@@ -664,5 +673,34 @@ public class ControladorMesa {
 		mostrarLabelMus(pos_actual);
 		label_ronda.setText(rondas[cont_ronda]);
 		
+	}
+	
+	private void siguienteJugadorConPares(int pos) {
+		int aux = pos;
+		for(int i = pos;i < game.NUM_JUGADORES;i++) {
+			if(!game.getJugador(i).tienePares()) {
+				mostrarPares(i);
+				if (i == aux) {
+					aux++;
+					pos_actual++;
+				}				
+			}			
+		}	
+		System.out.println(pos_actual);
+	}
+	
+	private void siguienteJugadorConJuego(int pos) {
+		int aux = pos;
+		for(int i = pos;i < game.NUM_JUGADORES;i++) {
+			if(!game.getJugador(i).tieneJuego()) {
+				mostrarJuego(i);
+				if (i == aux) {
+					aux++;
+					pos_actual++;
+				}
+				
+			}			
+		}	
+		System.out.println(pos_actual);
 	}
 }
