@@ -234,7 +234,7 @@ public class ControladorMesa {
 		ultimoBotonClickeado = btn_mus;
 		pos_actual++;
 		mostrarLabelMus(pos_actual);	
-        // Verifica si todos los jugadores han hecho clic en el botón
+        // Verifica si todos los jugadores han hecho clic en el botï¿½n
         if (pos_actual == Game.NUM_JUGADORES) {
         	pos_actual = mano_anterior;
         	c1.setVisible(true);
@@ -328,7 +328,7 @@ public class ControladorMesa {
 		numero_envite.setOnKeyPressed(event -> {
 		    // Verifica si la tecla presionada es Enter
 		    if (event.getCode() == KeyCode.ENTER) {
-		        // Realiza la acción deseada
+		        // Realiza la acciï¿½n deseada
 		    	numero_envite.setText("");
 		    	numero_envite.setVisible(false);
 		    	//game.envidar(ronda, game.getJugadorAt(pos_actual), Integer.parseInt(numero_envite.getText()));
@@ -419,7 +419,7 @@ public class ControladorMesa {
 	 public void mostrarCarta() {
 		
 		// String ruta = "C:/Users/dalon/Desktop/UCM/2Âº/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/resources/";
-		String ruta = "src/mus/gui/resources/";
+		String ruta = "mus/gui/resources/";
 
 		ArrayList<Carta> cartas = game.getJugadorAt(1).getMano().getCartas();
 		
@@ -512,7 +512,7 @@ public class ControladorMesa {
     	try {
             // Cargar la segunda escena desde el archivo FXML
             // Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2Âº/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/equipos.fxml").toURI().toURL());
-            Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/equipos.fxml").toURI().toURL());
+            Parent root = FXMLLoader.load(new File("mus/gui/escenas/equipos.fxml").toURI().toURL());
 
             // Crear una nueva escena con la segunda escena
             Scene newScene = new Scene(root);
@@ -608,7 +608,7 @@ public class ControladorMesa {
 				
 				// Crea una Timeline con un KeyFrame que espera 5 segundos
 				Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
-				    // Después de 5 segundos, ejecuta aumentar_ronda()
+				    // Despuï¿½s de 5 segundos, ejecuta aumentar_ronda()
 				    aumentar_ronda();
 				}));
 
@@ -633,7 +633,7 @@ public class ControladorMesa {
 				}
 
 				Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
-				    // Después de 5 segundos, ejecuta aumentar_ronda()
+				    // Despuï¿½s de 5 segundos, ejecuta aumentar_ronda()
 				    aumentar_ronda();
 				}));
 

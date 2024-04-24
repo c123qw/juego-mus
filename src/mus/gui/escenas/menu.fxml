@@ -29,7 +29,7 @@
             <Font name="Arial Rounded MT Bold" size="18.0" />
          </font>
       </Button>
-      <Button fx:id="btnReglas" layoutX="217.0" layoutY="295.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="168.0" text="Reglas del Juego">
+      <Button fx:id="btnReglas" layoutX="217.0" layoutY="295.0" mnemonicParsing="false" onAction = "#reglasButtonClicked" prefHeight="39.0" prefWidth="168.0" text="Reglas del Juego">
          <font>
             <Font name="Arial" size="18.0" />
          </font>
