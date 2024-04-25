@@ -166,10 +166,10 @@ public class Game implements GameControl, GameRondas, GameUser{
     }
 	
 	public void setNombreJugadores(String eq1jug1, String eq1jug2, String eq2jug1, String eq2jug2) {
-		getJugadorAt(1).setNombre(eq1jug1);
-		getJugadorAt(2).setNombre(eq2jug1);
-		getJugadorAt(3).setNombre(eq1jug2);
-		getJugadorAt(0).setNombre(eq2jug2);
+		getJugador(0).setNombre(eq1jug1);
+		getJugador(1).setNombre(eq2jug1);
+		getJugador(2).setNombre(eq1jug2);
+		getJugador(3).setNombre(eq2jug2);
 	}
 	
 	public int getPuntuacionEquipo1() {
@@ -237,7 +237,7 @@ public class Game implements GameControl, GameRondas, GameUser{
     
     public void repartir(){
     	tirarseCartas();
-    	cambiarMano();
+    	//cambiarMano();
     	initBaraja();
     	baraja.barajar();
     	try {

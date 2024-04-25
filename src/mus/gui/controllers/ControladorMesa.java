@@ -41,11 +41,7 @@ import mus.view.Messages;
 
 public class ControladorMesa {
 	
-	private int contadorMus = 0;
-	
 	private int pos_actual;
-	
-	private boolean se_juega_pares = false;
 	
 	private boolean paresJugado;
 	private boolean juegoJugado;
@@ -182,7 +178,7 @@ public class ControladorMesa {
 	
 	@FXML
     private void initialize() {
-		pos_actual = game.pos_mano;
+		pos_actual = 0;
 		
 		asignarNombresJugadores();
 		mostrarPuntuacion();
@@ -222,7 +218,7 @@ public class ControladorMesa {
 	
 	@FXML
 	public void mostrarLabelMus(int jug) {
-		label_mus.setText("Turno: " + game.getJugadorAt(jug).getNombre());
+		label_mus.setText("Turno: " + game.getJugador(jug).getNombre());
 	}
 	
 	
@@ -232,11 +228,12 @@ public class ControladorMesa {
 		antepenultimoBotonClickeado = penultimoBotonClickeado;
 		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_mus;
-		pos_actual++;
-		mostrarLabelMus(pos_actual);	
+		pos_actual++;	
+		if(pos_actual == Game.NUM_JUGADORES)
+			pos_actual = 0;
+		mostrarLabelMus(pos_actual);
         // Verifica si todos los jugadores han hecho clic en el bot�n
-        if (pos_actual == Game.NUM_JUGADORES) {
-        	pos_actual = mano_anterior;
+        if (pos_actual == mano_anterior) {
         	c1.setVisible(true);
     		c2.setVisible(true);
     		c3.setVisible(true);
@@ -369,20 +366,23 @@ public class ControladorMesa {
 
 		}
 		else {
-	        pos_actual++;
+	        pos_actual++;	        
 	        if(rondas[cont_ronda] == "J") 
 				siguienteJugadorConJuego(pos_actual);
 	        else if (rondas[cont_ronda] == "P")
 	        	siguienteJugadorConPares(pos_actual);
-	        	
+	        
+	        if(pos_actual == Game.NUM_JUGADORES)
+				pos_actual = 0;
 	        mostrarLabelMus(pos_actual);
-	        if((pos_actual - mano_anterior) == Game.NUM_JUGADORES ) {
+	        if(pos_actual == mano_anterior) {
 	        	btn_envidar.setVisible(true);
 	    		btn_envidar_mas.setVisible(true);
 	    		btn_pasar.setVisible(true);
 	    		btn_ver.setVisible(false);
 	    		aumentar_ronda();
 	        }
+	        
 		}
 		if(!noPares())
 			tenerJuego();
@@ -414,15 +414,15 @@ public class ControladorMesa {
 	 }
 */	 
 	 private void mostrarPartida() {
-		 mostrarCarta();
+		 mostrarCartas();
 	 }
 	 @FXML
-	 public void mostrarCarta() {
+	 public void mostrarCartas() {
 		
 		// String ruta = "C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/resources/";
 		String ruta = "src/mus/gui/resources/";
 
-		ArrayList<Carta> cartas = game.getJugadorAt(1).getMano().getCartas();
+		ArrayList<Carta> cartas = game.getJugador(0).getMano().getCartas();
 		
 		File file1 = new File(ruta + cartas.get(0).toString() + ".jpg");
 		File file2 = new File(ruta + cartas.get(1).toString() + ".jpg");
@@ -439,7 +439,7 @@ public class ControladorMesa {
 		eq1_jug1_carta3.setImage(imagen3);
 		eq1_jug1_carta4.setImage(imagen4);
 		
-		cartas = game.getJugadorAt(3).getMano().getCartas();
+		cartas = game.getJugador(2).getMano().getCartas();
 		//file1 = new File(ruta + "TraseraC.png");
 		//imagen1 = new Image(file1.toURI().toString());
 		
@@ -458,7 +458,7 @@ public class ControladorMesa {
 		eq1_jug2_carta3.setImage(imagen3);
 		eq1_jug2_carta4.setImage(imagen4);
 		
-		cartas = game.getJugadorAt(2).getMano().getCartas();
+		cartas = game.getJugador(1).getMano().getCartas();
 		
 		file1 = new File(ruta + cartas.get(0).toString() + ".jpg");
 		file2 = new File(ruta + cartas.get(1).toString() + ".jpg");
@@ -475,7 +475,7 @@ public class ControladorMesa {
 		eq2_jug1_carta3.setImage(imagen3);
 		eq2_jug1_carta4.setImage(imagen4);
 		
-		cartas = game.getJugadorAt(0).getMano().getCartas();
+		cartas = game.getJugador(3).getMano().getCartas();
 		
 		file1 = new File(ruta + cartas.get(0).toString() + ".jpg");
 		file2 = new File(ruta + cartas.get(1).toString() + ".jpg");
@@ -496,10 +496,10 @@ public class ControladorMesa {
 	 
 	 
 	 private void asignarNombresJugadores() {
-		 label_eq1_jug1.setText(game.getJugadorAt(0).getNombre());
-		 label_eq2_jug1.setText(game.getJugadorAt(1).getNombre());
-		 label_eq1_jug2.setText(game.getJugadorAt(2).getNombre());
-		 label_eq2_jug2.setText(game.getJugadorAt(3).getNombre());
+		 label_eq1_jug1.setText(game.getJugador(0).getNombre());
+		 label_eq2_jug1.setText(game.getJugador(1).getNombre());
+		 label_eq1_jug2.setText(game.getJugador(2).getNombre());
+		 label_eq2_jug2.setText(game.getJugador(3).getNombre());
 	 }
 	 
 	 public void mostrarPuntuacion() {
@@ -549,7 +549,7 @@ public class ControladorMesa {
         	game.getJugador(pos_actual).getMano().remove(game.getJugador(pos_actual).getMano().getCarta(3));
         	game.repartirCarta(game.getJugador(pos_actual));
         }
-        mostrarCarta();
+        mostrarCartas();
         c1.setSelected(false);
 		c2.setSelected(false);
 		c3.setSelected(false);
@@ -565,6 +565,8 @@ public class ControladorMesa {
 	}
 	
 	private void mostrarPares(int pos) {
+		pos = Math.abs(mano_anterior - pos);// corregir esto para que cuando mano_anterior sea 1 y pos sea 0 pos=3
+		
 
 		if(pos == 0)
 			label_sin_pares_11.setVisible(true);			
@@ -660,6 +662,8 @@ public class ControladorMesa {
         	}
         	nueva_mano++;
 			cont_ronda = 0;
+			game.repartir();
+			mostrarCartas();
 			btn_cortar.setVisible(true);
 			btn_mus.setVisible(true);
 			btn_listo.setVisible(false);
