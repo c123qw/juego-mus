@@ -20,7 +20,7 @@ public class ControladorInicio {
     private void jugarButtonClicked() {
     	try {
             // Cargar la segunda escena desde el archivo FXML
-    		Parent root = FXMLLoader.load(new File("mus/gui/escenas/equipos.fxml").toURI().toURL());
+    		Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/equipos.fxml").toURI().toURL());
     		
             // Crear una nueva escena con la segunda escena
             Scene secondScene = new Scene(root);
@@ -40,7 +40,7 @@ public class ControladorInicio {
     private void reglasButtonClicked() {
     	try {
             // Cargar la segunda escena desde el archivo FXML
-    		Parent root = FXMLLoader.load(new File("mus/gui/escenas/creditos.fxml").toURI().toURL());
+    		Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/creditos.fxml").toURI().toURL());
     		
             // Crear una nueva escena con la segunda escena
             Scene secondScene = new Scene(root);

@@ -419,7 +419,7 @@ public class ControladorMesa {
 	 public void mostrarCarta() {
 		
 		// String ruta = "C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/resources/";
-		String ruta = "mus/gui/resources/";
+		String ruta = "src/mus/gui/resources/";
 
 		ArrayList<Carta> cartas = game.getJugadorAt(1).getMano().getCartas();
 		
