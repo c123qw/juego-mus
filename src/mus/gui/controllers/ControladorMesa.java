@@ -20,6 +20,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.Rectangle;
 import mus.exceptions.OrdagoException;
 import mus.exceptions.RepartirCartaException;
 import mus.exceptions.gameObjectsExceptions.RemoveCartaManoException;
@@ -86,6 +87,19 @@ public class ControladorMesa {
 	private Button antepenultimoBotonClickeado = null;
 	private Button ultimoBotonClickeado = null;
 	private Button penultimoBotonClickeado = null;
+	@FXML
+	private Label label_grande;
+	@FXML
+	private Label label_chica;
+	@FXML
+	private Label label_pares;
+	@FXML
+	private Label label_juego_punto;
+	
+	@FXML
+	private Label label_punuacion_ronda;
+	@FXML
+	private Rectangle cuadro_puntuaciones;
 	@FXML
 	private TextField numero_envite;
 	@FXML
@@ -225,6 +239,12 @@ public class ControladorMesa {
 		numero_envite.setVisible(false);
 		btn_ver.setVisible(false);
 		label_ronda.setVisible(true);
+		label_grande.setVisible(false);
+		label_chica.setVisible(false);
+		label_pares.setVisible(false);
+		label_juego_punto.setVisible(false);
+		label_punuacion_ronda.setVisible(false);
+		cuadro_puntuaciones.setVisible(false);
 		
 	}
 	
@@ -613,34 +633,37 @@ public class ControladorMesa {
 	}
 	
 	private boolean noPares() throws OrdagoException{
-		if(rondas[cont_ronda] == "P" && !paresComprobado) {
-			paresComprobado = true;
-			if (ronda_pares.seJuega()) {
-				siguienteJugadorConPares(mano_anterior);
-				mostrarLabelMus(pos_actual);
-				return false;
-			}
-			else {
-				panel_mus.setVisible(false);
-				for(int i = 0;i < game.NUM_JUGADORES;i++) {
-					if(!game.getJugador(i).tienePares()){
-				        mostrarPares(i);  
-				    }
+		if(cont_ronda < rondas.length) {
+			if(rondas[cont_ronda] == "P" && !paresComprobado) {
+				paresComprobado = true;
+				if (ronda_pares.seJuega()) {
+					siguienteJugadorConPares(mano_anterior);
+					mostrarLabelMus(pos_actual);
+					return false;
 				}
-				
-				// Crea una Timeline con un KeyFrame que espera 5 segundos
-				Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
-				    // Despu�s de 5 segundos, ejecuta aumentar_ronda()
-					aumentar_ronda();
-				    panel_mus.setVisible(true);
-				    tenerJuego();
-				}));
-
-				// Ejecuta la Timeline
-				timeline.play();
-				return true;
-		   }
-				
+				else {
+					panel_mus.setVisible(false);
+					for(int i = 0;i < game.NUM_JUGADORES;i++) {
+						if(!game.getJugador(i).tienePares()){
+					        mostrarPares(i);  
+					    }
+					}
+					
+					// Crea una Timeline con un KeyFrame que espera 5 segundos
+					Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+					    // Despu�s de 5 segundos, ejecuta aumentar_ronda()
+						aumentar_ronda();
+					    panel_mus.setVisible(true);
+					    tenerJuego();
+					}));
+	
+					// Ejecuta la Timeline
+					timeline.play();
+					return true;
+			   }
+					
+			}
+			return false;
 		}
 		return false;
 	}
@@ -685,34 +708,52 @@ public class ControladorMesa {
 		pos_actual = mano_anterior;
 		if(cont_ronda == rondas.length) {
 			actualizarPuntuaciones();
-        	pos_actual = nueva_mano;
-        	mano_anterior = nueva_mano;
-        	if(nueva_mano == Game.NUM_JUGADORES) {
-        		nueva_mano = 0;
-        		pos_actual = nueva_mano;
-        	}
-        	nueva_mano++;
-			cont_ronda = 0;
-			game.repartir();
-			mostrarCartas();
-			btn_cortar.setVisible(true);
-			btn_mus.setVisible(true);
-			btn_listo.setVisible(false);
-			btn_envidar.setVisible(false);
-			btn_envidar_mas.setVisible(false);
-			btn_pasar.setVisible(false);
-			btn_ver.setVisible(false);
-			label_sin_pares_11.setVisible(false);						
-			label_sin_pares_22.setVisible(false);		
-			label_sin_pares_12.setVisible(false);
-			label_sin_pares_21.setVisible(false);
-			label_sin_juego_11.setVisible(false);						
-			label_sin_juego_21.setVisible(false);		
-			label_sin_juego_12.setVisible(false);
-			label_sin_juego_22.setVisible(false);
+			Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+				label_grande.setVisible(false);
+				label_chica.setVisible(false);
+				label_pares.setVisible(false);
+				label_juego_punto.setVisible(false);
+				label_punuacion_ronda.setVisible(false);
+				cuadro_puntuaciones.setVisible(false);
+				pos_actual = nueva_mano;
+	        	mano_anterior = nueva_mano;
+	        	if(nueva_mano == Game.NUM_JUGADORES) {
+	        		nueva_mano = 0;
+	        		pos_actual = nueva_mano;
+	        	}
+	        	nueva_mano++;
+				cont_ronda = 0;
+				game.repartir();
+				mostrarCartas();
+				btn_cortar.setVisible(true);
+				btn_mus.setVisible(true);
+				btn_listo.setVisible(false);
+				btn_envidar.setVisible(false);
+				btn_envidar_mas.setVisible(false);
+				btn_pasar.setVisible(false);
+				btn_ver.setVisible(false);
+				label_sin_pares_11.setVisible(false);						
+				label_sin_pares_22.setVisible(false);		
+				label_sin_pares_12.setVisible(false);
+				label_sin_pares_21.setVisible(false);
+				label_sin_juego_11.setVisible(false);						
+				label_sin_juego_21.setVisible(false);		
+				label_sin_juego_12.setVisible(false);
+				label_sin_juego_22.setVisible(false);
+				mostrarLabelMus(pos_actual);
+				label_ronda.setText(rondas[cont_ronda]);
+			    
+			}));
+
+			// Ejecuta la Timeline
+			timeline.play();
+        	
 		}
-		mostrarLabelMus(pos_actual);
-		label_ronda.setText(rondas[cont_ronda]);
+		else {
+			mostrarLabelMus(pos_actual);
+			label_ronda.setText(rondas[cont_ronda]);
+		}
+		
 		
 	}
 	
@@ -834,11 +875,41 @@ public class ControladorMesa {
 	}
 	
 	void actualizarPuntuaciones() {
+		label_grande.setVisible(true);
+		label_chica.setVisible(true);
+		label_pares.setVisible(true);
+		label_juego_punto.setVisible(true);
+		label_punuacion_ronda.setVisible(true);
+		cuadro_puntuaciones.setVisible(true);
+		int p1_inicial = game.getPuntuacionEquipo1();
+		int p2_inicial = game.getPuntuacionEquipo2();
 		ronda_grande.addPuntosJugados();
-		ronda_chica.addPuntosJugados();
+		puntosRonda(p1_inicial,p2_inicial, label_grande);
+		p1_inicial = game.getPuntuacionEquipo1();
+		p2_inicial = game.getPuntuacionEquipo2();
+		ronda_chica.addPuntosJugados();	
+		puntosRonda(p1_inicial,p2_inicial, label_chica);
+		p1_inicial = game.getPuntuacionEquipo1();
+		p2_inicial = game.getPuntuacionEquipo2();
 		ronda_pares.addPuntosJugados();
+		puntosRonda(p1_inicial,p2_inicial, label_pares);
+		p1_inicial = game.getPuntuacionEquipo1();
+		p2_inicial = game.getPuntuacionEquipo2();
 		ronda_juego.addPuntosJugados();
 		ronda_punto.addPuntosJugados();
+		puntosRonda(p1_inicial,p2_inicial, label_juego_punto);
 		mostrarPuntuacion();
 	}
+	private void puntosRonda(int p1_inicial, int p2_inicial, Label label) {
+        int puntosRonda1 = game.getPuntuacionEquipo1() - p1_inicial;
+        int puntosRonda2 = game.getPuntuacionEquipo2() - p2_inicial;
+
+        String textoActual = label.getText();
+
+        // Concatenar los valores enteros al texto actual.
+        String nuevoTexto = textoActual + " " + puntosRonda1 + " " + puntosRonda2;
+
+        // Establecer el nuevo texto en el Label.
+        label.setText(nuevoTexto);
+    }
 }
