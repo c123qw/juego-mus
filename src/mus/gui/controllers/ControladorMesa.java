@@ -24,12 +24,14 @@ import mus.exceptions.OrdagoException;
 import mus.exceptions.RepartirCartaException;
 import mus.exceptions.gameObjectsExceptions.RemoveCartaManoException;
 import mus.gui.Gui;
+import mus.logic.Chica;
 import mus.logic.Game;
 import mus.logic.GameRondas;
 import mus.logic.Grande;
 import mus.logic.Juego;
 import mus.logic.Mus;
 import mus.logic.Pares;
+import mus.logic.Punto;
 import mus.logic.Ronda;
 import mus.logic.RondaCondicionada;
 import mus.logic.RondaDeJuego;
@@ -43,18 +45,20 @@ public class ControladorMesa {
 	
 	private int pos_actual;
 	
-	private boolean paresJugado;
-	private boolean juegoJugado;
+	private boolean paresComprobado;
+	private boolean juegoComprobado;
+	private boolean seJuegaPunto;
+	private static final int ENVITE_POR_DEFECTO = 2;
 	
 	private int mano_anterior = 0;
 	private int nueva_mano = 1;
 	
 	private RondaDeJuego ronda;
-	private RondaCondicionada ronda_condicionada;
+	private RondaCondicionada ronda_pares, ronda_juego;
 	
 	private int cont_ronda = 0;
 	
-	String[] rondas = {"M","G", "C", "P", "J"};
+	String[] rondas = {"M","G", "C","P", "J","PT"};
 	
 	@FXML
 	private Label label_sin_juego_11;
@@ -159,6 +163,14 @@ public class ControladorMesa {
 	
 	
 	Game game = Gui.game;
+
+	private RondaDeJuego ronda_grande;
+
+	private RondaDeJuego ronda_chica;
+
+	private RondaDeJuego ronda_punto;
+
+
 
 	
 	
@@ -270,15 +282,19 @@ public class ControladorMesa {
 		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_cortar;
 		pos_actual = mano_anterior;
-		paresJugado = false;
-		juegoJugado = false;
+		paresComprobado = false;
+		juegoComprobado = false;
 		btn_mus.setVisible(false);
 		btn_cortar.setVisible(false);
 		btn_listo.setVisible(false);
 		btn_envidar.setVisible(true);
 		btn_envidar_mas.setVisible(true);
 		btn_pasar.setVisible(true);
-		ronda = new Grande((GameRondas)	game);
+		ronda_grande = new Grande((GameRondas)	game);
+		ronda_chica = new Chica((GameRondas)	game);
+		ronda_pares = new Pares((GameRondas)	game);
+		ronda_juego = new Juego((GameRondas)	game);
+		ronda_punto = new Punto((GameRondas)	game);
 		btn_ver.setVisible(false);
 		mostrarLabelMus(pos_actual);
 		cont_ronda++;
@@ -286,10 +302,11 @@ public class ControladorMesa {
 	}
 	
 	@FXML
-	private void btn_envidar_clicked() {
+	private void btn_envidar_clicked() throws OrdagoException {
 		antepenultimoBotonClickeado = penultimoBotonClickeado;
 		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_envidar;
+		jugarRonda();
 		btn_envidar.setVisible(false);
 		btn_ver.setVisible(true);
 		if(pos_actual == mano_anterior) {
@@ -313,7 +330,7 @@ public class ControladorMesa {
 	}
 	
 	@FXML
-	private void btn_envidar_mas_clicked() {
+	private void btn_envidar_mas_clicked() throws OrdagoException {
 		antepenultimoBotonClickeado = penultimoBotonClickeado;
 		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_envidar_mas;
@@ -354,12 +371,12 @@ public class ControladorMesa {
 	}
 	
 	@FXML
-	private void btn_pasar_clicked() {
+	private void btn_pasar_clicked() throws OrdagoException {
 		antepenultimoBotonClickeado = penultimoBotonClickeado;
 		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_pasar;
 		
-		
+		jugarRonda();
 		if (((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (penultimoBotonClickeado.getId() == btn_envidar.getId())) || ((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (penultimoBotonClickeado.getId() == btn_envidar_mas.getId()))) {
 			pos_actual += 2;
 	        mostrarLabelMus(pos_actual);
@@ -384,15 +401,17 @@ public class ControladorMesa {
 	        }
 	        
 		}
+		
 		if(!noPares())
 			tenerJuego();
 	}
 	
 	@FXML
-	private void btn_ver_clicked() {
+	private void btn_ver_clicked() throws OrdagoException {
 		antepenultimoBotonClickeado = penultimoBotonClickeado;
 		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_ver;
+		jugarRonda();
 		btn_ver.setVisible(false);
 		btn_envidar.setVisible(true);
 		aumentar_ronda();
@@ -565,9 +584,7 @@ public class ControladorMesa {
 	}
 	
 	private void mostrarPares(int pos) {
-		pos = Math.abs(mano_anterior - pos);// corregir esto para que cuando mano_anterior sea 1 y pos sea 0 pos=3
-		
-
+		//pos = Math.abs(mano_anterior - pos);// corregir esto para que cuando mano_anterior sea 1 y pos sea 0 pos=3
 		if(pos == 0)
 			label_sin_pares_11.setVisible(true);			
 		else if(pos == 1)			
@@ -595,15 +612,16 @@ public class ControladorMesa {
 		
 	}
 	
-	private boolean noPares(){
-		if(rondas[cont_ronda] == "P" && !paresJugado) {
-			paresJugado = true;
-			ronda_condicionada = new Pares((GameRondas)	game);
-			if (ronda_condicionada.seJuega()) {
-				siguienteJugadorConPares(0);
+	private boolean noPares() throws OrdagoException{
+		if(rondas[cont_ronda] == "P" && !paresComprobado) {
+			paresComprobado = true;
+			if (ronda_pares.seJuega()) {
+				siguienteJugadorConPares(mano_anterior);
+				mostrarLabelMus(pos_actual);
 				return false;
 			}
 			else {
+				panel_mus.setVisible(false);
 				for(int i = 0;i < game.NUM_JUGADORES;i++) {
 					if(!game.getJugador(i).tienePares()){
 				        mostrarPares(i);  
@@ -613,7 +631,8 @@ public class ControladorMesa {
 				// Crea una Timeline con un KeyFrame que espera 5 segundos
 				Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
 				    // Despu�s de 5 segundos, ejecuta aumentar_ronda()
-				    aumentar_ronda();
+					aumentar_ronda();
+				    panel_mus.setVisible(true);
 				    tenerJuego();
 				}));
 
@@ -626,13 +645,14 @@ public class ControladorMesa {
 		return false;
 	}
 	private void tenerJuego() {
-		if(rondas[cont_ronda] == "J" && !juegoJugado) {
-			juegoJugado = true;
-			ronda_condicionada = new Juego((GameRondas)	game);
-			if (ronda_condicionada.seJuega()) {
-				siguienteJugadorConJuego(0);
+		if(rondas[cont_ronda] == "J" && !juegoComprobado) {
+			juegoComprobado = true;
+			if (ronda_juego.seJuega()) {
+				siguienteJugadorConJuego(mano_anterior);
+				mostrarLabelMus(pos_actual);
 			}
 			else {
+		        panel_mus.setVisible(false);
 				for (int i = 0; i < game.NUM_JUGADORES; i++) {
 				    if (!game.getJugador(i).tieneJuego()) {
 				        mostrarJuego(i);
@@ -641,7 +661,14 @@ public class ControladorMesa {
 
 				Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
 				    // Despu�s de 5 segundos, ejecuta aumentar_ronda()
-				    aumentar_ronda();
+					seJuegaPunto = ronda_juego.seJuegaPunto;
+					aumentar_ronda();
+				    panel_mus.setVisible(true);
+				    label_sin_juego_11.setVisible(false);						
+					label_sin_juego_21.setVisible(false);		
+					label_sin_juego_12.setVisible(false);
+					label_sin_juego_22.setVisible(false);
+				    
 				    
 				}));
 
@@ -651,9 +678,13 @@ public class ControladorMesa {
 		}
 	}
 	private void aumentar_ronda() {
-		cont_ronda++;
+		if(rondas[cont_ronda] == "J" && !seJuegaPunto)
+			cont_ronda += 2;
+		else
+			cont_ronda++;
 		pos_actual = mano_anterior;
 		if(cont_ronda == rondas.length) {
+			actualizarPuntuaciones();
         	pos_actual = nueva_mano;
         	mano_anterior = nueva_mano;
         	if(nueva_mano == Game.NUM_JUGADORES) {
@@ -687,30 +718,127 @@ public class ControladorMesa {
 	
 	private void siguienteJugadorConPares(int pos) {
 		int aux = pos;
-		for(int i = pos;i < game.NUM_JUGADORES;i++) {
-			if(!game.getJugador(i).tienePares()) {
+		int cont = 0;
+		if(pos == game.NUM_JUGADORES) {
+			pos = 0;
+			pos_actual = 0;
+		}
+		
+		for(int i = pos;cont < game.NUM_JUGADORES ;cont++) {
+			if(i == game.NUM_JUGADORES)
+				i = 0;
+			if (i == 1) i = 3;  
+	        else if (i == 3)  i = 1;
+			Jugador j = game.getJugador(i);
+			System.out.println(j);
+			if (i == 1) i = 3;  
+	        else if (i == 3)  i = 1;
+			if(!j.tienePares()) {
 				mostrarPares(i);
 				if (i == aux) {
 					aux++;
+					System.out.println(pos_actual);
 					pos_actual++;
+					if(pos_actual == game.NUM_JUGADORES)
+						pos_actual = 0;
 				}				
 			}			
+			i++;
 		}	
 		System.out.println(pos_actual);
 	}
 	
 	private void siguienteJugadorConJuego(int pos) {
 		int aux = pos;
-		for(int i = pos;i < game.NUM_JUGADORES;i++) {
-			if(!game.getJugador(i).tieneJuego()) {
+		int cont = 0;
+		if(pos == game.NUM_JUGADORES) {
+			pos = 0;
+			pos_actual = 0;
+		}
+		
+		for(int i = pos;cont < game.NUM_JUGADORES ;cont++) {
+			if(i == game.NUM_JUGADORES)
+				i = 0;
+			if (i == 1) i = 3;  
+	        else if (i == 3)  i = 1;
+			Jugador j = game.getJugador(i);
+			System.out.println(j);
+			if (i == 1) i = 3;  
+	        else if (i == 3)  i = 1;
+			if(!j.tieneJuego()) {
 				mostrarJuego(i);
 				if (i == aux) {
 					aux++;
+					System.out.println(pos_actual);
 					pos_actual++;
-				}
-				
+					if(pos_actual == game.NUM_JUGADORES)
+						pos_actual = 0;
+				}				
 			}			
+			i++;
 		}	
 		System.out.println(pos_actual);
+	}
+	
+	void jugarPares() throws OrdagoException {
+		if(rondas[cont_ronda] == "P" && paresComprobado) {
+			System.out.println("Dentro");
+			if(ultimoBotonClickeado == btn_envidar) 
+				ronda_pares.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
+			else if(ultimoBotonClickeado == btn_ver)
+				ronda_pares.ver(game.getJugador(pos_actual));
+		}
+	}
+	void jugarJuego() throws OrdagoException {
+		if(rondas[cont_ronda] == "J" && paresComprobado) {
+			System.out.println("Dentro");
+			if(ultimoBotonClickeado == btn_envidar) 
+				ronda_juego.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
+			else if(ultimoBotonClickeado == btn_ver)
+				ronda_pares.ver(game.getJugador(pos_actual));
+		}
+	}
+	void jugarGrande() throws OrdagoException {
+		if(rondas[cont_ronda] == "G") {
+			System.out.println("Dentro");
+			if(ultimoBotonClickeado == btn_envidar) 
+				ronda_grande.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
+			else if(ultimoBotonClickeado == btn_ver)
+				ronda_grande.ver(game.getJugador(pos_actual));
+		}
+	}
+	void jugarChica() throws OrdagoException {
+		if(rondas[cont_ronda] == "C") {
+			System.out.println("Dentro");
+			if(ultimoBotonClickeado == btn_envidar) 
+				ronda_chica.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
+			else if(ultimoBotonClickeado == btn_ver)
+				ronda_chica.ver(game.getJugador(pos_actual));
+		}
+	}
+	void jugarPunto() throws OrdagoException {
+		if(rondas[cont_ronda] == "PT") {
+			System.out.println("Dentro");
+			if(ultimoBotonClickeado == btn_envidar) 
+				ronda_punto.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
+			else if(ultimoBotonClickeado == btn_ver)
+				ronda_punto.ver(game.getJugador(pos_actual));
+		}
+	}
+	void jugarRonda() throws OrdagoException {
+		jugarGrande();
+		jugarChica();
+		jugarPares();
+		jugarJuego();
+		jugarPunto();
+	}
+	
+	void actualizarPuntuaciones() {
+		ronda_grande.addPuntosJugados();
+		ronda_chica.addPuntosJugados();
+		ronda_pares.addPuntosJugados();
+		ronda_juego.addPuntosJugados();
+		ronda_punto.addPuntosJugados();
+		mostrarPuntuacion();
 	}
 }

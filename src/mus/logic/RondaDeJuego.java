@@ -39,7 +39,7 @@ public abstract class RondaDeJuego extends Ronda{
 		hayOrdago = false;
 	}
 	
-	protected void jugarRonda() throws OrdagoException {
+	public void jugarRonda() throws OrdagoException {
 		if (enviteInicial()) {
 			respuestaEnvite();
 			if(robada)
@@ -71,11 +71,11 @@ public abstract class RondaDeJuego extends Ronda{
 		}
 	}
 	
-	private boolean enviteInicial(Jugador jugador) throws OrdagoException{
+	public boolean enviteInicial(Jugador jugador) throws OrdagoException{
 		return game.enviteInicial(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial);
 	}
 	
-	private boolean respuestaEnvite(Jugador jugador) throws OrdagoException {
+	public boolean respuestaEnvite(Jugador jugador) throws OrdagoException {
 		if(!hayOrdago)	return game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
 		else			return game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE_ORDAGO, RondaDeJuego.commandsRespuestaEnviteOrdago);
 	}
@@ -113,11 +113,12 @@ public abstract class RondaDeJuego extends Ronda{
 		return true;
 	}
 	
-	protected void addPuntosJugados(){
+	public void addPuntosJugados(){
 		Mano mejor_mano = null;
 		Equipo mejor_equipo = null;
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = getJugadorAt(i);
+			//Jugador jugador = getJugadorAt(i);
+			Jugador jugador = game.getJugador(i);
 			if(greaterThan(jugador.getMano(), mejor_mano)) {
 				mejor_mano = jugador.getMano();
 				mejor_equipo = jugador.getEquipo();

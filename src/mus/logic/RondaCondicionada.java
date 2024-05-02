@@ -7,7 +7,7 @@ import mus.view.Messages;
 
 public abstract class RondaCondicionada extends RondaDeJuego {
 	private boolean seJuega;
-	private boolean seJuegaPunto;
+	public boolean seJuegaPunto;
 	private boolean seSuman;
 	
 	public RondaCondicionada(GameRondas game, String nombre){
