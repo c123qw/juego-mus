@@ -50,7 +50,8 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 	private void addPuntosNoJugados() {
 		Equipo mejor_equipo = null;
 		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = getJugadorAt(i);
+			//Jugador jugador = getJugadorAt(i);
+			Jugador jugador = game.getJugador(i);
 			if(tieneRonda(jugador)) {
 				mejor_equipo = jugador.getEquipo();
 				break;
@@ -62,7 +63,8 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 	protected void addPuntosEnPaso(Equipo equipo) {
 		int puntos = 0;
 		for(int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = getJugadorAt(i);
+			//Jugador jugador = getJugadorAt(i);
+			Jugador jugador = game.getJugador(i);
 			if(jugador.esDe(equipo))
 				puntos += puntosMano(jugador);
 		}

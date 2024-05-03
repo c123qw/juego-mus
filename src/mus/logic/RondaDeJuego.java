@@ -82,6 +82,7 @@ public abstract class RondaDeJuego extends Ronda{
 	
 	public boolean envidar(Jugador jugador, int envite) {
 		hayEnvite = true;
+		robada = true;
 		apuestaAnterior = 1;
 		jugadorApuesta = jugador;
 		apuestaActual = envite;
