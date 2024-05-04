@@ -40,7 +40,7 @@
                            </font>
                        </Button>
                        <!-- Botón de Salir -->
-                       <Button fx:id="btnSalir" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="Salir">
+                       <Button fx:id="btnSalir" onAction="#btn_salir_clicked" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="Salir">
                            <font>
                                <Font size="14.0" />
                            </font>

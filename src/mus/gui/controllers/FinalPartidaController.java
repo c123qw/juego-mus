@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import mus.gui.Gui;
+import javafx.application.Platform;
 
 public class FinalPartidaController {
 	
@@ -28,7 +29,7 @@ public class FinalPartidaController {
 			Gui.reiniciarGame();
             // Cargar la segunda escena desde el archivo FXML
             // Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/equipos.fxml").toURI().toURL());
-            Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/mesa.fxml").toURI().toURL());
+            Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/equipos.fxml").toURI().toURL());
 
             // Crear una nueva escena con la segunda escena
             Scene newScene = new Scene(root);
@@ -42,5 +43,11 @@ public class FinalPartidaController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+	}
+	
+	@FXML
+	private void btn_salir_clicked() {
+        
+		Platform.exit();
 	}
 }
