@@ -23,16 +23,101 @@
 
 ## ESTRUCTURA DEL PROYECTO
 
+- **`Prueba_interfaz`**: Contiene el código fuente de prueba para elaborar la parte gráfica del proyecto.
+  
 - **`src/mus`**: Contiene el código fuente del proyecto.
-  - **`command/`**: Este módulo contiene los diferentes comandos que representan las diferentes acciones que puede realizar un jugador durante la partida.
-  - **`control/`**: Este modulo controla la implementación de la partida.
+
+  - **`control/`**: Este módulo controla la implementación de la partida.
+     - **`commands/`**: Este módulo contiene los diferentes comandos que representan las diferentes acciones que puede realizar un jugador durante la partida.
+        - **`Command.java`**: Clase abstracta para la creación de cada comando.
+        - **`CommandGenerator.java`**: Código que genera cada uno de los comandos.
+        - **`CortarCommand.java`**: Código que implementa la funcionalidad de cortar el mus para comenzar la partida.
+        - **`EnvidarCommand.java`**: Código que implementa la funcionalidad de hacer una apuesta.
+        - **`MusCommand.java`**: Código que implementa la funcionalidad de darse mus en la partida.
+        - **`NoParamsCommand.java`**: Código para comando de extensión de un término.
+        - **`OrdagoCommand.java`**: Código que implementa la funcionalidad de tirar un All-In.
+        - **`PasarCommand.java`**: Código que implementa la funcionalidad de pasar el turno.
+        - **`SubirCommand.java`**: Código que implementa la funcionalidad de subir la apuesta.
+        - **`TirarCartasCommand.java`**: Código que implementa la funcionalidad de tirar las cartas tras darse mus.
+        - **`VerCommand.java`**: Código que implementa la funcionalidad de ver la apuesta.
+     - **`Controller.java`**: Contiene el código que controla los comandos.
+       
   - **`exceptions/`**: Este módulo contiene las diferentes excepciones que pueden saltar durante la ejecución del juego.
-  - **`gameobjects/`**: Este módulo contiene los objetos imprescindibles para jugar al mus.
-  - **`logic/`**: Este módulo contiene tanto las minirondas en las que se divide cada ronda, como la ronda en si.
+     - **`gameObjectsExceptions/`**: Este módulo contiene las diferentes excepciones que pueden saltar durante la ejecución del juego relacionadas con los gameObjects de la parte lógica.
+        - **`AddCartaManoException.java`**: Contiene el código de las excepciones al añadir nuevas cartas a la mano.
+        - **`CreacionCartaException.java`**: Contiene el código de las excepciones al crear una cartas.
+        - **`GameObjectException.java`**: Contiene el código de las excepciones relacionados con los gameObjects.
+        - **`JugadorException.java`**: Contiene el código de las excepciones relacionadas con el jugador.
+        - **`ManoException.java`**: Contiene el código de las excepciones relacionadas con la mano.
+        - **`ManoVaciaException.java`**: Contiene el código de las excepciones al tener una mano sin cartas.
+        - **`NoExisteNumeroException.java`**: Contiene el código de las excepciones al no existir ese número.
+        - **`NoExistePaloException.java`**: Contiene el código de las excepciones al no existir ese palo.
+        - **`NoTienesCartaException.java`**: Contiene el código de las excepciones al no tener esa carta.
+        - **`RecibirCartaException.java`**: Contiene el código de las excepciones al recibir cartas.
+        - **`RemoveCartaManoException.java`**: Contiene el código de las excepciones al eliminar las cartas de la mano.
+        - **`TirarCartaException.java`**: Contiene el código de las excepciones al tirar cartas.
+     - **`CommandExecuteException.java`**: Contiene el código de las excepciones al ejecutar comandos.
+     - **`CommandParseException.java`**: Contiene el código de las excepciones al hacer el parse de los comandos.
+     - **`DarseMusException.java`**: Contiene el código de las excepciones al darse mus.
+     - **`MusGameException.java`**: Contiene el código de las excepciones relacionadas con la partida.
+     - **`OrdagoException.java`**: Contiene el código de las excepciones al tirar órdago.
+     - **`RepartirCartasException.java`**: Contiene el código de las excepciones al repartir las cartas.
+
+  - **`gui/`**: Este módulo contiene la parte gráfica del proyecto.
+     - **`controllers/`**: Contiene los distintos controladores de las escenas.
+     - **`escenas/`**: Contiene las diferentes escenas que compones la parte gráfica del juego.
+     - **`resources/`**: Contiene los archivos .jpg como las cartas o el fondo de las escenas.
+     - **`Gui.java`**: Contiene el código de la interfaz gráfica del juego.
+       
+  - **`logic/`**: Este módulo contiene tanto las minirondas en las que se divide cada ronda, como la ronda en sí.
+     - **`gameobjects/`**: Este módulo contiene los objetos imprescindibles para jugar al mus.
+        - **`Baraja.java`**: Contiene el código de la clase Baraja.
+        - **`Bot.java`**: Contiene el código de la clase Bot.
+        - **`Carta.java`**: Contiene el código de la clase Carta.
+        - **`Equipo.java`**: Contiene el código de la clase Equipo.
+        - **`Jugador.java`**: Contiene el código de la clase Jugador.
+        - **`Mano.java`**: Contiene el código de la clase Mano.
+        - **`PuntuadorMano.java`**: Contiene el código de la clase PuntuadorMano.
+     - **`Chica.java`**: Contiene el código de la fase de Chica de la partida.
+     - **`Game.java`**: Contiene el código de la lógica de la partida.
+     - **`GameControl.java`**: Interfaz para el control del juego.
+     - **`GameRondas.java`**: Interfaz para la lógica de las rondas.
+     - **`GameUser.java`**: Interfaz para las acciones del jugador.
+     - **`Grande.java`**: Contiene el código de la fase de Grande de la partida.
+     - **`Juego.java`**: Contiene el código de la fase de Juego de la partida.
+     - **`Mus.java`**: Contiene el código de la fase de Mus de la partida.
+     - **`Pares.java`**: Contiene el código de la fase de Pares de la partida.
+     - **`Punto.java`**: Contiene el código de la fase de Punto de la partida.
+     - **`Ronda.java`**: Contiene el código básico de la ronda.
+     - **`RondaCondicionada.java`**: Contiene el código a cerca de una ronda condicionada.
+     - **`RondaDeJuego.java`**: Contiene el código para disputar la ronda.
+     - **`RondaNoCondicionada.java`**: Contiene el código a cerca de una ronda no condicionada.
+       
   - **`test/`**: Este módulo contiene tests de la mayoria de funciones publicas del juego.
-  - **`view/`**: este módulo contiene la vista.
-  - **`Main`**
+     - **`BarajaTest.java`**: Contiene el código de los test de la clase Baraja.
+     - **`CartaTest.java`**: Contiene el código de los test de la clase Carta.
+     - **`ChicaTest.java`**: Contiene el código de los test de la fase de Chica de la partida.
+     - **`EquipoTest.java`**: Contiene el código de los test de la clase Equipo.
+     - **`EscenaFinalTest.java`**: Contiene el código de los test de la escena final.
+     - **`GrandeTest.java`**: Contiene el código de los test de la fase de Grande de la partida.
+     - **`InterfazTest.java`**: Contiene el código de los test de la interfaz.
+     - **`JuegoTest.java`**: Contiene el código de los test de la fase de Juego de la partida.
+     - **`JugadorTest.java`**: Contiene el código de los test de la clase Jugador.
+     - **`ManoTest.java`**: Contiene el código de los test de la clase Mano.
+     - **`MusTest.java`**: Contiene el código de los test de la fase de Mus de la partida.
+     - **`ParesTest.java`**: Contiene el código de los test de la fase de Pares de la partida.
+     - **`PuntoTest.java`**: Contiene el código de los test de la fase de Punto de la partida.
+     - **`RondaCondicionadaTest.java`**: Contiene el código de los test a cerca de una ronda condicionada.
+     - **`RondaTest.java`**: Contiene el código de los test de la ronda.
+    
+  - **`view/`**: Este módulo contiene la vista.
+     - **`Messages.java`**: Contiene los mensajes que se verán por pantalla.
+       
+  - **`Main.java`** : Contiene el código principal para la ejecución del código.
+    
 - **`.gitignore`**: Especifica los archivos y directorios que Git debe ignorar.
+  
+- **`README.md`**: Este archivo que proporciona una visión general del proyecto, su propósito y la estructura del repositorio.
 
 ## COLABORADORES
 
