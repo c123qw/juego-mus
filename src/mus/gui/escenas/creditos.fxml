@@ -35,6 +35,5 @@
                 <Font size="11.0" />
             </font>
         </Button>
-      <Hyperlink fx:id="enlace_reglas" layoutX="467.0" layoutY="5.0" text="Reglas oficiales" />
     </children>
 </AnchorPane>
