@@ -10,7 +10,7 @@ import mus.control.Controller;
 
 public class Gui extends Application {
 	
-	private Controller controller;
+	public static Controller controller;
 	public static Game game;
 
     @Override
@@ -32,6 +32,10 @@ public class Gui extends Application {
     
     public Game getGame() {
     	return game;
+    }
+    
+    public static void reiniciarGame() {
+    	game = new Game(controller);
     }
 
     public static void main(String[] args) {
