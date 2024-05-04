@@ -250,7 +250,7 @@ public class ControladorMesa {
 	
 	@FXML
 	public void mostrarLabelMus(int jug) {
-		label_mus.setText("Turno: " + game.getJugador(jug).getNombre());
+		label_mus.setText(game.getJugador(jug).getNombre());
 	}
 	
 	
@@ -311,6 +311,7 @@ public class ControladorMesa {
 		btn_envidar.setVisible(true);
 		btn_envidar_mas.setVisible(true);
 		btn_pasar.setVisible(true);
+		numero_envite.setVisible(true);
 		ronda_grande = new Grande((GameRondas)	game);
 		ronda_chica = new Chica((GameRondas)	game);
 		ronda_pares = new Pares((GameRondas)	game);
@@ -362,46 +363,32 @@ public class ControladorMesa {
 		antepenultimoBotonClickeado = penultimoBotonClickeado;
 		penultimoBotonClickeado = ultimoBotonClickeado;
 		ultimoBotonClickeado = btn_envidar_mas;
-		btn_envidar.setVisible(false);
-		btn_envidar_mas.setVisible(false);
-		btn_pasar.setVisible(false);
-		btn_ver.setVisible(false);
-		numero_envite.setVisible(true);
-		numero_envite.setOnKeyPressed(event -> {
-		    // Verifica si la tecla presionada es Enter
-		    if (event.getCode() == KeyCode.ENTER) {
-		        // Realiza la acci�n deseada
-		    	try {
-					jugarRonda();
-				} catch (OrdagoException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-		    	numero_envite.setText("");
-		    	numero_envite.setVisible(false);
-		    	//game.envidar(ronda, game.getJugadorAt(pos_actual), Integer.parseInt(numero_envite.getText()));
-		    	btn_ver.setVisible(true);
-				btn_envidar_mas.setVisible(true);
-				btn_pasar.setVisible(true);
-				if(pos_actual == mano_anterior) {
-					pos_actual++;
-					if(pos_actual == Game.NUM_JUGADORES)
-						pos_actual = 0;
-					mostrarLabelMus(pos_actual);
-				}
-				else if(Math.abs(pos_actual - mano_anterior) == 3) {
-					pos_actual = mano_anterior;
-					mostrarLabelMus(pos_actual);
-				}
-				else{
-					pos_actual--;
-					if(pos_actual == -1)
-						pos_actual = game.NUM_JUGADORES-1;
-					mostrarLabelMus(pos_actual);
-				}
-				
-		    }
-		});
+		btn_envidar.setVisible(false);		
+		jugarRonda();
+		System.out.println(numero_envite.getText());
+		numero_envite.setText("");
+		System.out.println(numero_envite.getText());
+
+	   	//game.envidar(ronda, game.getJugadorAt(pos_actual), Integer.parseInt(numero_envite.getText()));
+	   	btn_ver.setVisible(true);
+		btn_envidar_mas.setVisible(true);
+		btn_pasar.setVisible(true);
+		if(pos_actual == mano_anterior) {
+			pos_actual++;
+			if(pos_actual == Game.NUM_JUGADORES)
+				pos_actual = 0;
+			mostrarLabelMus(pos_actual);
+		}
+		else if(Math.abs(pos_actual - mano_anterior) == 3) {
+			pos_actual = mano_anterior;
+			mostrarLabelMus(pos_actual);
+		}
+		else{
+			pos_actual--;
+			if(pos_actual == -1)
+				pos_actual = game.NUM_JUGADORES-1;
+			mostrarLabelMus(pos_actual);
+		}
 		
 		if(!noPares())
 			tenerJuego();
@@ -572,7 +559,7 @@ public class ControladorMesa {
     	try {
             // Cargar la segunda escena desde el archivo FXML
             // Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/equipos.fxml").toURI().toURL());
-            Parent root = FXMLLoader.load(new File("mus/gui/escenas/equipos.fxml").toURI().toURL());
+            Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/equipos.fxml").toURI().toURL());
 
             // Crear una nueva escena con la segunda escena
             Scene newScene = new Scene(root);
@@ -745,6 +732,7 @@ public class ControladorMesa {
         	nueva_mano++;
         	System.out.println(pos_actual + " Pos_actual" + mano_anterior + " mano_anterior" + nueva_mano + " nueva_mano");
 			cont_ronda = 0;
+			numero_envite.setVisible(false);
 			actualizarPuntuaciones(g, c, p, jp);
 			Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
 				label_grande.setText(g);
@@ -776,6 +764,9 @@ public class ControladorMesa {
 				label_sin_juego_22.setVisible(false);
 				mostrarLabelMus(pos_actual);
 				label_ronda.setText(rondas[cont_ronda]);
+				if(game.hayGanador()) {
+					fin();
+				}
 			    
 			}));
 
@@ -862,9 +853,15 @@ public class ControladorMesa {
 				ronda_pares.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
 			else if(ultimoBotonClickeado == btn_ver)
 				ronda_pares.ver(game.getJugador(pos_actual));
-			else if (ultimoBotonClickeado == btn_envidar_mas)
-				ronda_pares.subir(game.getJugador(pos_actual), Integer.parseInt(numero_envite.getText()));
-
+			else if (ultimoBotonClickeado == btn_envidar_mas){
+				int e;
+				try {
+			        e = Integer.parseInt(numero_envite.getText());
+			    } catch (NumberFormatException ex) {
+			        e = 2;
+			    }
+				ronda_pares.subir(game.getJugador(pos_actual), e);
+			}
 		}
 	}
 	void jugarJuego() throws OrdagoException {
@@ -874,9 +871,15 @@ public class ControladorMesa {
 				ronda_juego.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
 			else if(ultimoBotonClickeado == btn_ver)
 				ronda_pares.ver(game.getJugador(pos_actual));
-			else if (ultimoBotonClickeado == btn_envidar_mas)
-				ronda_juego.subir(game.getJugador(pos_actual), Integer.parseInt(numero_envite.getText()));
-
+			else if (ultimoBotonClickeado == btn_envidar_mas){
+				int e;
+				try {
+			        e = Integer.parseInt(numero_envite.getText());
+			    } catch (NumberFormatException ex) {
+			        e = 2;
+			    }
+				ronda_juego.subir(game.getJugador(pos_actual), e);
+			}
 		}
 	}
 	void jugarGrande() throws OrdagoException {
@@ -886,8 +889,15 @@ public class ControladorMesa {
 				ronda_grande.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
 			else if(ultimoBotonClickeado == btn_ver)
 				ronda_grande.ver(game.getJugador(pos_actual));
-			else if (ultimoBotonClickeado == btn_envidar_mas)
-				ronda_grande.subir(game.getJugador(pos_actual), Integer.parseInt(numero_envite.getText()));
+			else if (ultimoBotonClickeado == btn_envidar_mas) {
+				int e;
+				try {
+			        e = Integer.parseInt(numero_envite.getText());
+			    } catch (NumberFormatException ex) {
+			        e = 2;
+			    }
+				ronda_grande.subir(game.getJugador(pos_actual), e);
+			}
 
 		}
 	}
@@ -898,9 +908,15 @@ public class ControladorMesa {
 				ronda_chica.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
 			else if(ultimoBotonClickeado == btn_ver)
 				ronda_chica.ver(game.getJugador(pos_actual));
-			else if (ultimoBotonClickeado == btn_envidar_mas)
-				ronda_chica.subir(game.getJugador(pos_actual), Integer.parseInt(numero_envite.getText()));
-
+			else if (ultimoBotonClickeado == btn_envidar_mas){
+				int e;
+				try {
+			        e = Integer.parseInt(numero_envite.getText());
+			    } catch (NumberFormatException ex) {
+			        e = 2;
+			    }
+				ronda_chica.subir(game.getJugador(pos_actual), e);
+			}
 		}
 	}
 	void jugarPunto() throws OrdagoException {
@@ -910,9 +926,15 @@ public class ControladorMesa {
 				ronda_punto.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
 			else if(ultimoBotonClickeado == btn_ver)
 				ronda_punto.ver(game.getJugador(pos_actual));
-			else if (ultimoBotonClickeado == btn_envidar_mas)
-				ronda_punto.subir(game.getJugador(pos_actual), Integer.parseInt(numero_envite.getText()));
-
+			else if (ultimoBotonClickeado == btn_envidar_mas){
+				int e;
+				try {
+			        e = Integer.parseInt(numero_envite.getText());
+			    } catch (NumberFormatException ex) {
+			        e = 2;
+			    }
+				ronda_punto.subir(game.getJugador(pos_actual), e);
+			}
 		}
 	}
 	void jugarRonda() throws OrdagoException {
@@ -950,6 +972,7 @@ public class ControladorMesa {
 		label_juego_punto.setText(puntosRonda(p1_inicial,p2_inicial, juego_punto));
 		mostrarPuntuacion();
 		
+		
 	}
 	private String puntosRonda(int p1_inicial, int p2_inicial, String l) {
         int puntosRonda1 = game.getPuntuacionEquipo1() - p1_inicial;
@@ -961,4 +984,23 @@ public class ControladorMesa {
         // Establecer el nuevo texto en el Label.
         return nuevoTexto;
     }
+	private void fin() {
+		try {
+            // Cargar la segunda escena desde el archivo FXML
+            // Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/equipos.fxml").toURI().toURL());
+            Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/final.fxml").toURI().toURL());
+
+            // Crear una nueva escena con la segunda escena
+            Scene newScene = new Scene(root);
+
+            // Obtener el Stage actual
+            Stage stage = (Stage) btn_cortar.getScene().getWindow();
+
+            // Establecer la nueva escena en el Stage
+            stage.setScene(newScene);
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+	}
 }

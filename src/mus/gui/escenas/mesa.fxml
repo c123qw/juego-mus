@@ -86,11 +86,10 @@
             </Button>
             <Label fx:id="label_mus" layoutX="3.0" prefHeight="27.0" prefWidth="146.0" text="Label" />
             <Button fx:id="btn_listo" layoutX="13.0" layoutY="14.0" mnemonicParsing="false" prefHeight="57.0" prefWidth="127.0" text="¡LISTO!" />
-            <Button fx:id="btn_envidar" layoutX="74.0" layoutY="9.0" mnemonicParsing="false" onAction="#btn_envidar_clicked" text="Envidar" />
+            <Button fx:id="btn_envidar_mas" layoutX="85.0" layoutY="9.0" mnemonicParsing="false" onAction="#btn_envidar_mas_clicked" text="Envidar+" />
             <Button fx:id="btn_pasar" layoutX="7.0" layoutY="48.0" mnemonicParsing="false" onAction="#btn_pasar_clicked" text="Pasar" />
-            <Button fx:id="btn_envidar_mas" layoutX="68.0" layoutY="48.0" mnemonicParsing="false" onAction="#btn_envidar_mas_clicked" prefHeight="27.0" prefWidth="79.0" text="Envidar+" />
-            <TextField fx:id="numero_envite" layoutX="57.0" layoutY="27.0" prefHeight="21.0" prefWidth="28.0" />
-            <Button fx:id="btn_ver" layoutX="92.0" layoutY="9.0" mnemonicParsing="false" onAction="#btn_ver_clicked" text="Ver" />
+            <Button fx:id="btn_envidar" layoutX="68.0" layoutY="48.0" mnemonicParsing="false" onAction="#btn_envidar_clicked" prefHeight="27.0" prefWidth="79.0" text="Envidar" />
+            <Button fx:id="btn_ver" layoutX="86.0" layoutY="49.0" mnemonicParsing="false" onAction="#btn_ver_clicked" prefHeight="31.0" prefWidth="52.0" text="Ver" />
             <Rectangle fx:id="cuadro_puntuaciones" arcHeight="5.0" arcWidth="5.0" fill="#72a16f" height="150.0" layoutX="-21.0" layoutY="-25.0" stroke="BLACK" strokeType="INSIDE" width="200.0" />
             <Label fx:id="label_punuacion_ronda" layoutX="32.0" layoutY="-19.0" text="Puntuaciones">
                <font>
@@ -117,6 +116,7 @@
                   <Font name="System Bold" size="15.0" />
                </font>
             </Label>
+            <TextField fx:id="numero_envite" layoutX="50.0" layoutY="8.0" prefHeight="20.0" prefWidth="30.0" />
          </children>
       </Pane>
       <CheckBox fx:id="c4" layoutX="472.0" layoutY="264.0" mnemonicParsing="false" />

@@ -100,6 +100,7 @@ public abstract class RondaDeJuego extends Ronda{
 	public boolean subir(Jugador jugador, int subida) {
 		igualadas = false;
 		robada = false;
+		hayEnvite = true;
 		jugadorApuesta = jugador;
 		apuestaAnterior = apuestaActual;
 		apuestaActual += subida;
