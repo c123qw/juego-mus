@@ -119,7 +119,7 @@ public class ControladorMesa {
 	@FXML
 	private CheckBox c4;
 	@FXML
-	private Button btnAtras;
+	private Button btnOpciones;
 	@FXML
 	private Button btn_mus;
 	@FXML
@@ -555,18 +555,17 @@ public class ControladorMesa {
 	
 
     @FXML
-    private void atrasButtonClicked() {
+    private void opcionesButtonClicked() {
     	try {
-    		Gui.reiniciarGame();
             // Cargar la segunda escena desde el archivo FXML
             // Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/equipos.fxml").toURI().toURL());
-            Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/equipos.fxml").toURI().toURL());
+            Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/opciones.fxml").toURI().toURL());
 
             // Crear una nueva escena con la segunda escena
             Scene newScene = new Scene(root);
 
             // Obtener el Stage actual
-            Stage stage = (Stage) btnAtras.getScene().getWindow();
+            Stage stage = (Stage) btnOpciones.getScene().getWindow();
 
             // Establecer la nueva escena en el Stage
             stage.setScene(newScene);
