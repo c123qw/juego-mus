@@ -39,4 +39,11 @@ public class ControladorOpciones {
             e.printStackTrace();
         }
 	}
+	
+	@FXML
+	private void btn_salir_clicked() {
+        
+		Platform.exit();
+	}
+	
 }
