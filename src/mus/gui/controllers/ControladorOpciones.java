@@ -19,6 +19,9 @@ public class ControladorOpciones {
 	private Button btnSalir;
 	
 	@FXML
+	private Button btnAtras;
+	
+	@FXML
 	private void btn_reiniciar_clicked() {
 		try {
 			Gui.reiniciarGame();
@@ -45,5 +48,26 @@ public class ControladorOpciones {
         
 		Platform.exit();
 	}
+	
+	@FXML
+    private void atrasButtonClicked() {
+    	try {
+            // Cargar la segunda escena desde el archivo FXML
+            //Parent root = FXMLLoader.load(new File("C:/Users/dalon/Desktop/UCM/2º/GPS/MUS_ElArmaSecreta/compartido/project-mus_gp-elarmasecreta/src/mus/gui/escenas/menu.fxml").toURI().toURL());
+    		Parent root = FXMLLoader.load(new File("src/mus/gui/escenas/mesa.fxml").toURI().toURL());
+
+            // Crear una nueva escena con la segunda escena
+            Scene newScene = new Scene(root);
+
+            // Obtener el Stage actual
+            Stage stage = (Stage) btnAtras.getScene().getWindow();
+
+            // Establecer la nueva escena en el Stage
+            stage.setScene(newScene);
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 	
 }
