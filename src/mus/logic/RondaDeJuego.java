@@ -130,13 +130,18 @@ public abstract class RondaDeJuego extends Ronda{
 		addPuntosEnPaso(mejor_equipo);
 	}
 
-	protected void addPuntosRobados() {
+	public void addPuntosRobados() {
 		game.addPuntos(jugadorApuesta.getEquipo(), apuestaAnterior);
 	}
 	
 	protected void addPuntosEnvite(Equipo equipo) {
 		if(!robada && hayEnvite)	game.addPuntos(equipo, apuestaActual);
 	}
+	
+	public boolean getRobada() {
+		return robada;
+	}
+	
 	
 	protected abstract void addPuntosEnPaso(Equipo equipo);
 	

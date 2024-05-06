@@ -228,7 +228,7 @@ public class Game implements GameControl, GameRondas, GameUser{
     
 	//  MÉTODOS AUXILIARES
 	public boolean hayGanador(){
-        return equipo1.getPuntuacion() > PUNTUACION_VICTORIA || equipo2.getPuntuacion() > PUNTUACION_VICTORIA;
+        return equipo1.getPuntuacion() >= PUNTUACION_VICTORIA || equipo2.getPuntuacion() >= PUNTUACION_VICTORIA;
     }
 		
 	private void cambiarMano() {

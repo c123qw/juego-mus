@@ -7,7 +7,7 @@ import mus.view.Messages;
 
 public abstract class RondaCondicionada extends RondaDeJuego {
 	private boolean seJuega;
-	public boolean seJuegaPunto;
+	private boolean seJuegaPunto;
 	private boolean seSuman;
 	
 	public RondaCondicionada(GameRondas game, String nombre){
@@ -69,6 +69,10 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 				puntos += puntosMano(jugador);
 		}
 		game.addPuntos(equipo, puntos);
+	}
+	
+	public boolean getSeJuegaPunto() {
+		return seJuegaPunto;
 	}
 	
 	protected abstract int puntosMano(Jugador jugador);

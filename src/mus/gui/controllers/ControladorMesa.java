@@ -402,8 +402,10 @@ public class ControladorMesa {
 		ultimoBotonClickeado = btn_pasar;
 		
 		jugarRonda();
-		if (((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (penultimoBotonClickeado.getId() == btn_envidar.getId())) || ((ultimoBotonClickeado.getId() == btn_pasar.getId()) && (penultimoBotonClickeado.getId() == btn_envidar_mas.getId()))) {
+		if (((ultimoBotonClickeado == btn_pasar) && (penultimoBotonClickeado == btn_envidar)) || ((ultimoBotonClickeado == btn_pasar) && (penultimoBotonClickeado == btn_envidar_mas))) {
 			pos_actual += 2;
+			if(pos_actual >= Game.NUM_JUGADORES)
+				pos_actual = pos_actual % Game.NUM_JUGADORES;
 	        mostrarLabelMus(pos_actual);
 
 		}
@@ -692,7 +694,7 @@ public class ControladorMesa {
 	
 					Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
 					    // Despu�s de 5 segundos, ejecuta aumentar_ronda()
-						seJuegaPunto = ronda_juego.seJuegaPunto;
+						seJuegaPunto = ronda_juego.getSeJuegaPunto();
 						aumentar_ronda();
 					    panel_mus.setVisible(true);
 					    label_sin_juego_11.setVisible(false);						
@@ -775,6 +777,9 @@ public class ControladorMesa {
         	
 		}
 		else {
+			if(game.hayGanador()) {
+				fin();
+			}
 			mostrarLabelMus(pos_actual);
 			label_ronda.setText(rondas[cont_ronda]);
 		}
@@ -862,6 +867,12 @@ public class ControladorMesa {
 			    }
 				ronda_pares.subir(game.getJugador(pos_actual), e);
 			}
+			else if(ultimoBotonClickeado == btn_pasar && penultimoBotonClickeado == btn_pasar) {
+				if(ronda_pares.getRobada())
+					ronda_pares.addPuntosRobados();
+				
+			}
+			mostrarPuntuacion();
 		}
 	}
 	void jugarJuego() throws OrdagoException {
@@ -870,7 +881,7 @@ public class ControladorMesa {
 			if(ultimoBotonClickeado == btn_envidar) 
 				ronda_juego.envidar(game.getJugador(pos_actual), ENVITE_POR_DEFECTO);
 			else if(ultimoBotonClickeado == btn_ver)
-				ronda_pares.ver(game.getJugador(pos_actual));
+				ronda_juego.ver(game.getJugador(pos_actual));
 			else if (ultimoBotonClickeado == btn_envidar_mas){
 				int e;
 				try {
@@ -880,6 +891,12 @@ public class ControladorMesa {
 			    }
 				ronda_juego.subir(game.getJugador(pos_actual), e);
 			}
+			else if(ultimoBotonClickeado == btn_pasar && penultimoBotonClickeado == btn_pasar) {
+				if(ronda_juego.getRobada())
+					ronda_juego.addPuntosRobados();
+				
+			}
+			mostrarPuntuacion();
 		}
 	}
 	void jugarGrande() throws OrdagoException {
@@ -898,6 +915,12 @@ public class ControladorMesa {
 			    }
 				ronda_grande.subir(game.getJugador(pos_actual), e);
 			}
+			else if(ultimoBotonClickeado == btn_pasar && penultimoBotonClickeado == btn_pasar) {
+				if(ronda_grande.getRobada())
+					ronda_grande.addPuntosRobados();
+				
+			}
+			mostrarPuntuacion();
 
 		}
 	}
@@ -917,6 +940,13 @@ public class ControladorMesa {
 			    }
 				ronda_chica.subir(game.getJugador(pos_actual), e);
 			}
+			else if(ultimoBotonClickeado == btn_pasar && penultimoBotonClickeado == btn_pasar) {
+				if(ronda_chica.getRobada())
+					ronda_chica.addPuntosRobados();
+				
+			}
+			mostrarPuntuacion();
+				
 		}
 	}
 	void jugarPunto() throws OrdagoException {
@@ -935,6 +965,12 @@ public class ControladorMesa {
 			    }
 				ronda_punto.subir(game.getJugador(pos_actual), e);
 			}
+			else if(ultimoBotonClickeado == btn_pasar && penultimoBotonClickeado == btn_pasar) {
+				if(ronda_punto.getRobada())
+					ronda_punto.addPuntosRobados();
+				
+			}
+			mostrarPuntuacion();
 		}
 	}
 	void jugarRonda() throws OrdagoException {
