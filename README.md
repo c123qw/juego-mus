@@ -98,7 +98,13 @@
      - **`CartaTest.java`**: Contiene el código de los test de la clase Carta.
      - **`ChicaTest.java`**: Contiene el código de los test de la fase de Chica de la partida.
      - **`EquipoTest.java`**: Contiene el código de los test de la clase Equipo.
+     - **`EscenaCortarTest.java`**: Contiene el código de los test de la escena de cortar en la mesa.
+     - **`EscenaCreditosTest.java`**: Contiene el código de los test de la escena de créditos.
+     - **`EscenaEquiposTest.java`**: Contiene el código de los test de la escena de equipos.
      - **`EscenaFinalTest.java`**: Contiene el código de los test de la escena final.
+     - **`EscenaMenuTest.java`**: Contiene el código de los test de la escena del menu.
+     - **`EscenaMesaTest.java`**: Contiene el código de los test de la escena de la mesa.
+     - **`EscenaMusTest.java`**: Contiene el código de los test de la escena de cortar en la mesa.
      - **`GrandeTest.java`**: Contiene el código de los test de la fase de Grande de la partida.
      - **`InterfazTest.java`**: Contiene el código de los test de la interfaz.
      - **`JuegoTest.java`**: Contiene el código de los test de la fase de Juego de la partida.
