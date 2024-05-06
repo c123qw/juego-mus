@@ -1,6 +1,6 @@
 package mus.test;
 
-import mus.gameobjects.*;
+import mus.logic.gameobjects.*;
 import mus.logic.Game;
 import mus.logic.Mus;
 

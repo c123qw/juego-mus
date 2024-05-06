@@ -2,7 +2,7 @@ package mus.test;
 
 import static org.junit.Assert.*;
 import org.junit.Test;
-import mus.gameobjects.*;
+import mus.logic.gameobjects.*;
 
 public class CartaTest {
 

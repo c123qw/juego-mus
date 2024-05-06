@@ -2,9 +2,9 @@ package mus.test;
 
 import static org.junit.Assert.assertEquals;
 
-import mus.gameobjects.Carta;
-import mus.gameobjects.Jugador;
-import mus.gameobjects.Mano;
+import mus.logic.gameobjects.Carta;
+import mus.logic.gameobjects.Jugador;
+import mus.logic.gameobjects.Mano;
 import mus.logic.Game;
 import mus.logic.Punto;
 import org.junit.Before;

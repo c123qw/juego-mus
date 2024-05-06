@@ -1,6 +1,6 @@
 package mus.test;
 
-import mus.gameobjects.Equipo;
+import mus.logic.gameobjects.Equipo;
 import mus.gameobjects.Jugador;
 import mus.gameobjects.Mano;
 import mus.logic.Game;

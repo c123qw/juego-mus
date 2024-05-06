@@ -4,9 +4,9 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import mus.gameobjects.Equipo;
-import mus.gameobjects.Jugador;
-import mus.gameobjects.Mano;
+import mus.logic.gameobjects.Equipo;
+import mus.logic.gameobjects.Jugador;
+import mus.logic.gameobjects.Mano;
 import mus.logic.Game;
 import mus.logic.Ronda;
 

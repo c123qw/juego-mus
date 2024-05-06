@@ -2,7 +2,7 @@ package mus.test;
 
 import mus.logic.Game;
 import mus.logic.RondaCondicionada;
-import mus.gameobjects.Jugador;
+import mus.logic.gameobjects.Jugador;
 import org.junit.Before;
 import org.junit.Test;
 

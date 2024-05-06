@@ -6,8 +6,8 @@ import static org.junit.Assert.assertTrue;
 
 import mus.logic.Game;
 import mus.logic.Pares;
-import mus.gameobjects.Jugador;
-import mus.gameobjects.Mano;
+import mus.logic.gameobjects.Jugador;
+import mus.logic.gameobjects.Mano;
 
 import org.junit.Before;
 import org.junit.Test;

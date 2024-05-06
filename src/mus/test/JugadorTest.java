@@ -1,6 +1,6 @@
 package mus.test;
 
-import mus.gameobjects.*;
+import mus.logic.gameobjects.*;
 
 import static org.junit.Assert.*;
 import org.junit.Before;
