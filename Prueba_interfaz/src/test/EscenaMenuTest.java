@@ -14,7 +14,7 @@ import static org.testfx.api.FxAssert.verifyThat;
 
 import static org.testfx.matcher.base.NodeMatchers.*;
 
-public class TestControladorInicio extends ApplicationTest {
+public class EscenaMenuTest {
 
     @Override
     public void start(Stage stage) throws Exception {
