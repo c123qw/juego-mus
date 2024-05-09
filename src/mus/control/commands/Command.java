@@ -1,18 +1,18 @@
 package mus.control.commands;
 
-import mus.exceptions.CommandParseException;
-import mus.exceptions.DarseMusException;
-import mus.exceptions.OrdagoException;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.layout.VBox;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.GameControl;
-import mus.logic.RondaDeJuego;
+import mus.logic.Ronda;
 
 public abstract class Command {
-	  protected abstract String getName();
+	  public abstract String getName();
 	  public abstract String getShortcut();
 
-	  public abstract Command parse(String[] commandWords) throws CommandParseException;
-	  public abstract boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador) throws OrdagoException, DarseMusException;
+	  public abstract Node parse(Parent root, VBox vbox, Command c, GameControl game, Ronda ronda, Jugador jugador);
+	  public abstract void execute(GameControl game, Ronda ronda, Jugador jugador);
 	  
 	  protected boolean matchCommandName(String name){
 		    return getShortcut().equalsIgnoreCase(name) || 
