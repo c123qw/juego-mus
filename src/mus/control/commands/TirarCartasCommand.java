@@ -2,22 +2,26 @@ package mus.control.commands;
 
 import java.util.ArrayList;
 
-import mus.exceptions.CommandParseException;
-import mus.exceptions.DarseMusException;
-import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.Node;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
+import mus.logic.gameobjects.Mano;
 import mus.logic.GameControl;
-import mus.logic.RondaDeJuego;
-import mus.view.Messages;
+import mus.logic.Ronda;
 
 public class TirarCartasCommand extends Command{
-	private int numCartas;
-	private ArrayList<Carta> cartas;
+		private int numCartas;
+	private ArrayList<CheckBox> checkboxes;
 	
 	@Override
-	protected String getName() {
-		return "Tirar";
+	public String getName() {
+		return "Tirar Cartas";
 	}
 
 	@Override
@@ -26,37 +30,37 @@ public class TirarCartasCommand extends Command{
 	}
 
 	@Override
-	public Command parse(String[] commandWords) throws CommandParseException {
-		try {
-		    if(matchCommandName(commandWords[0])){
-		    	if(commandWords.length == 1) 						throw new CommandParseException(String.format(Messages.MISSING_PARAM, getName()));
-		    	cartas = new ArrayList<>();
-		    	numCartas = Integer.parseInt(commandWords[1]);
-		    	
-		    	if(numCartas > 4)									throw new CommandParseException(String.format(Messages.MAX_4_CARTAS, numCartas));
-		    	else if(numCartas < 0)								throw new CommandParseException(String.format(Messages.NEG_NUM_CARTAS, numCartas));
-		    	else if(numCartas != 4) {
-		    		if(commandWords.length - 2 != numCartas * 2) 	throw new CommandParseException(String.format(Messages.NUMERO_CARTAS_INCORRECTO, numCartas));
-		    		else {
-		    			for(int i = 0; i < numCartas*2; i+=2) {
-				    		try {
-				    			cartas.add(new Carta(commandWords[3+i], commandWords[2+i]));
-				    		} catch(CreacionCartaException cce) {
-				    			throw new CommandParseException(Messages.WRONG_CARD, cce);
-				    		}
-				    	}
-		    		}
-		    	}
-		    	return this;
-		    }
-		    return null;
-		} catch (NumberFormatException e) {
-			throw new CommandParseException(String.format(Messages.EXPECTING_NUMBER, getName(), commandWords[1]));
+	public Node parse(Parent root, VBox vbox, Command c, GameControl game, Ronda ronda, Jugador jugador) {
+		Button button = new Button(c.getName());
+        button.setOnAction(event -> {
+            c.execute(game, ronda, jugador);
+            ((AnchorPane)root).getChildren().remove(vbox);
+        });
+        HBox hboxCheckBoxes = new HBox();
+        hboxCheckBoxes.setSpacing(30);
+        checkboxes = new ArrayList<>();
+		for(int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
+			CheckBox cb = new CheckBox();
+			hboxCheckBoxes .getChildren().add(cb);
+			checkboxes.add(cb);
 		}
+		hboxCheckBoxes.setRotate(-90 * (jugador.getNumJugador() % 2 == 0 ? 0 : jugador.getNumJugador()));
+		hboxCheckBoxes.setLayoutX(jugador.getNumJugador() % 2 == 0 ? 225 : jugador.getNumJugador() == 1 ? 410 : 40);
+		hboxCheckBoxes.setLayoutY(jugador.getNumJugador() % 2 == 1 ? 205 : jugador.getNumJugador() == 0 ? 260 : 160);
+		((AnchorPane) root).getChildren().add(hboxCheckBoxes);
+        return button;
 	}
 
 	@Override
-	public boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador) throws DarseMusException{
-		return game.darseMus(jugador, numCartas, cartas);
+	public void execute(GameControl game, Ronda ronda, Jugador jugador){
+		ArrayList<Carta> cartas = new ArrayList<>();
+		for (int i = 0; i < Mano.MAX_CARTAS_MANO; i++) {
+			CheckBox cb = checkboxes.get(i);
+			if(cb.isSelected())
+				cartas.add(jugador.getCarta(i));
+			((HBox) cb.getParent()).getChildren().remove(cb);
+		}
+		numCartas = cartas.size();
+		game.darseMus(ronda, jugador, numCartas, cartas);	
 	}
 }
