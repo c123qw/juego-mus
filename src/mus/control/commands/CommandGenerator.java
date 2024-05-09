@@ -1,4 +1,4 @@
-package mus.control.commands;
+/*package mus.control.commands;
 
 import mus.exceptions.*;
 import java.util.List;
@@ -23,4 +23,4 @@ public class CommandGenerator {
 		
 		return command;
 	}
-}
+}*/

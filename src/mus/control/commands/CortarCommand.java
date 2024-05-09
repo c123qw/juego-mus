@@ -2,11 +2,11 @@ package mus.control.commands;
 
 import mus.logic.gameobjects.Jugador;
 import mus.logic.GameControl;
-import mus.logic.RondaDeJuego;
+import mus.logic.Ronda;
 
 public class CortarCommand extends NoParamsCommand{
 	@Override
-	protected String getName() {
+	public String getName() {
 		return "Cortar";
 	}
 
@@ -16,7 +16,7 @@ public class CortarCommand extends NoParamsCommand{
 	}
 
 	@Override
-	public boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador){
-		return game.cortar();
+	public void execute(GameControl game, Ronda ronda, Jugador jugador){
+		game.cortar(ronda, jugador);
 	}
 }
