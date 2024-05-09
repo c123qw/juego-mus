@@ -1,49 +1,118 @@
 package mus.control;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
-
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import mus.control.commands.Command;
-import mus.control.commands.CommandGenerator;
-import mus.exceptions.CommandParseException;
-import mus.exceptions.DarseMusException;
-import mus.exceptions.OrdagoException;
 import mus.logic.Game;
 import mus.logic.GameControl;
-import mus.logic.RondaDeJuego;
+import mus.logic.Ronda;
+import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
+import mus.view.Drawer;
 
-public class Controller {
+public class Controller implements ControlerJuego, ControllerInterfaz{
 	private GameControl game;
-	private Scanner scanner;
+	private Drawer drawer;
 
-	public Controller() {
-		scanner = new Scanner(System.in);
-		game = (GameControl) new Game(this);
+	public Controller() {}
+	
+	//Métodos de la interfaz ControllerGame
+	public void jugarPartida() {
+		game.jugarPartida();
+	}
+
+	public void nuevaMano() {
+		drawer.nuevaMano();
 	}
 	
-	public void run() {
-		game.jugar();
+	public void pedirComando(Ronda ronda, Jugador jugador, String msg, List<Command> availableCommands) {
+		drawer.pedirComando(game, ronda, jugador, msg, availableCommands);
 	}
 	
-	public boolean pedirComando(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> availableCommands) throws OrdagoException {
+	public void updateCartas() {
+		drawer.updateCartas();
+	}
+	
+	public void updateMarcador() {
+		drawer.updateMarcador();
+	}
+	
+	public void mostrarCondicionada() {
+		drawer.mostrarCondicionada();
+	}
+	
+	public void borrarCondicionada() {
+		drawer.borrarCondicionada();
+	}
+	
+	public void showGanador(Equipo ganador) {
+		drawer.showGanador(ganador);
+	}
+	
+	public void updateRonda() {
+		drawer.updateRonda();
+	}
+	
+	public void showAction(Jugador jugador, String msg) {
+		drawer.showAction(jugador, msg);
+	}
+	
+	public void esperar() {
+		drawer.esperar();
+	}
+	
+	
+	//Métodos de la interfaz ControllerInterfaz
+	public ArrayList<Jugador> getJugadores() {
+		return game.getJugadores();
+	}
+	
+	public ArrayList<Equipo> getEquipos() {
+		return game.getEquipos();
+	}
+	
+	public Ronda getRondaActual() {
+		return game.getRondaActual();
+	}
+	
+	public void nuevaPartida(){
 		try{
-			String[] words = prompt(String.format(msg, jugador.getNombre()));
-			Command c = new CommandGenerator(availableCommands).parse(words);
-			return c.execute((GameControl) game, ronda, jugador);
-		} catch(CommandParseException cpe) {
-			System.out.println(cpe);
-			return pedirComando(ronda, jugador, msg, availableCommands);
-		} catch(DarseMusException tce) {
-			System.out.println(tce);
-			return pedirComando(ronda, jugador, msg, availableCommands);
+			updateScene((new FXMLLoader(getClass().getResource("/mus/gui/escenas/menu.fxml"))).load());
+		}catch(IOException ioe) {
+			ioe.printStackTrace();
 		}
 	}
+
 	
-	private String[] prompt(String msg){
-		System.out.println(msg);
-		String line = scanner.nextLine();
-		String[] words = line.toLowerCase().trim().split("\\s+");
-		return words;
+	//Métodos para GUI
+	public void setDrawer(Drawer drawer) {
+		this.drawer = drawer;
+	}
+	
+	public void run()  throws IOException {
+		showMenu();
+	}
+	
+	//Métodos para los controladores del menu
+	public void updateScene(Parent root) {
+		drawer.updateScene(root);
+	}
+	
+	public void initGame(Equipo e1, Equipo e2, Jugador j11, Jugador j12, Jugador j21, Jugador j22) throws IOException{
+		game = new Game(this, e1, e2, j11, j12, j21, j22);
+		updateScene((new FXMLLoader(getClass().getResource("/mus/gui/escenas/mesa.fxml"))).load());
+		updateNombres();
+	}
+	
+	//Métodos auxiliares privados
+	private void showMenu() throws IOException  {
+		updateScene(new FXMLLoader(getClass().getResource("../gui/escenas/menu.fxml")).load());
+	}
+
+	private void updateNombres() {
+		drawer.updateNombres();
 	}
 }
