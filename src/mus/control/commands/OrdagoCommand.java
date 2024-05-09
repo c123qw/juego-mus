@@ -1,13 +1,12 @@
 package mus.control.commands;
 
-import mus.exceptions.OrdagoException;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.GameControl;
-import mus.logic.RondaDeJuego;
+import mus.logic.Ronda;
 
 public class OrdagoCommand extends NoParamsCommand{
 	@Override
-	protected String getName() {
+	public String getName() {
 		return "Ordago";
 	}
 
@@ -17,7 +16,7 @@ public class OrdagoCommand extends NoParamsCommand{
 	}
 
 	@Override
-	public boolean execute(GameControl game, RondaDeJuego ronda, Jugador jugador) throws OrdagoException{
-		return game.ordago(ronda, jugador);
+	public void execute(GameControl game, Ronda ronda, Jugador jugador){
+		game.ordago(ronda, jugador);
 	}
 }
