@@ -1,14 +1,21 @@
 package mus.control.commands;
 
-import mus.exceptions.CommandParseException;
-import mus.view.Messages;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
+import mus.logic.GameControl;
+import mus.logic.Ronda;
+import mus.logic.gameobjects.Jugador;
 
 public abstract class NoParamsCommand extends Command {
 	@Override
-	public Command parse(String[] commandWords) throws CommandParseException{
-		if(matchCommandName(commandWords[0]))
-			if(commandWords.length > 1)		throw new CommandParseException(String.format(Messages.NO_PARAMS, getName(), commandWords[1]));
-			else 	return this;
-		return null;
-	}	
+	public Button parse(Parent root, VBox vbox, Command c, GameControl game, Ronda ronda, Jugador jugador) {
+		Button button = new Button(c.getName());
+        button.setOnAction(event -> {
+            c.execute(game, ronda, jugador);
+            ((AnchorPane)root).getChildren().remove(vbox);
+        });
+        return button;
+	}
 }
