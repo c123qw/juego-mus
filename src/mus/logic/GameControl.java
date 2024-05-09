@@ -1,23 +1,25 @@
 package mus.logic;
 
 import java.util.ArrayList;
-
-import mus.exceptions.DarseMusException;
-import mus.exceptions.OrdagoException;
 import mus.logic.gameobjects.Carta;
+import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
 
 public interface GameControl {
-	public void jugar();
+	public ArrayList<Equipo> getEquipos();
+	public ArrayList<Jugador> getJugadores();
+	public Ronda getRondaActual();
 	
-	public boolean mus();
-	public boolean cortar();
+	public void jugarPartida();
 	
-	public boolean darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws DarseMusException;
+	public void mus(Ronda ronda, Jugador jugador);
+	public void cortar(Ronda ronda, Jugador jugador);
 	
-	public boolean pasar();
-	public boolean envidar(RondaDeJuego ronda, Jugador jugador, int envite);
-	public boolean subir(RondaDeJuego ronda, Jugador jugador, int subida);
-	public boolean ver(RondaDeJuego ronda, Jugador jugador) throws OrdagoException;
-	public boolean ordago(RondaDeJuego ronda, Jugador jugador) throws OrdagoException;
+	public void darseMus(Ronda ronda, Jugador jugador, int numCartas, ArrayList<Carta> cartas);
+	
+	public void pasar(Ronda ronda, Jugador jugador);
+	public void envidar(Ronda ronda, Jugador jugador, int envite);
+	public void subir(Ronda ronda, Jugador jugador, int subida);
+	public void ver(Ronda ronda, Jugador jugador);
+	public void ordago(Ronda ronda, Jugador jugador);
 }

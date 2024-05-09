@@ -13,4 +13,8 @@ public class Chica extends RondaNoCondicionada{
 			return true;
 		return (new PuntuadorMano(m1)).puntuarChica() > (new PuntuadorMano(m2)).puntuarChica(); 
 	}
+	
+	protected Ronda getNextRonda() {
+		return new Pares(game);
+	}
 }

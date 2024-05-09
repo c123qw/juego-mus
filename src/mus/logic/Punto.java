@@ -17,12 +17,16 @@ public class Punto extends RondaNoCondicionada{
 	}
 	
 	@Override
-	public void addPuntosRobados() {
+	protected void addPuntosRobados() {
 		game.addPuntos(jugadorApuesta.getEquipo(), apuestaAnterior + Punto.MIEDO);
 	}
 	
 	@Override
 	protected void addPuntosEnvite(Equipo equipo) {
 		if(!robada && hayEnvite)	game.addPuntos(equipo, apuestaActual + Punto.MIEDO);
+	}
+	
+	protected Ronda getNextRonda() {
+		return null;
 	}
 }

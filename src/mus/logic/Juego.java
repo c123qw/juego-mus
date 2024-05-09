@@ -1,6 +1,5 @@
 package mus.logic;
 
-import mus.exceptions.OrdagoException;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.gameobjects.Mano;
 import mus.logic.gameobjects.PuntuadorMano;
@@ -27,11 +26,15 @@ public class Juego extends RondaCondicionada {
 		punto.sumarPuntos();
 	}
 	
-	protected void jugarPunto() throws OrdagoException{
-		punto.jugar();
+	protected void jugarPunto(){
+		game.jugarPunto(punto);
 	}
 	
 	protected  int puntosMano(Jugador jugador) {
 		return (new PuntuadorMano(jugador.getMano())).puntosJuego();
+	}
+	
+	protected Ronda getNextRonda() {
+		return null;
 	}
 }

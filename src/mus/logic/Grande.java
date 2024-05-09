@@ -13,4 +13,8 @@ public class Grande extends RondaNoCondicionada {
 			return true;
 		return (new PuntuadorMano(m1)).puntuarGrande() > (new PuntuadorMano(m2)).puntuarGrande(); 
 	}
+	
+	protected Ronda getNextRonda() {
+		return new Chica(game);
+	}
 }

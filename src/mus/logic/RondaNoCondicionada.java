@@ -1,6 +1,5 @@
 package mus.logic;
 
-import mus.exceptions.OrdagoException;
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
 
@@ -9,13 +8,11 @@ public abstract class RondaNoCondicionada extends RondaDeJuego{
 		super(game, nombre);
 	}
 	
-	public void jugar() throws OrdagoException {
-		//System.out.println(String.format(Messages.EMPIEZA_RONDA, nombre));
+	public void jugar(){
 		jugarRonda();
 	}
 	
 	public void sumarPuntos() {
-		System.out.println("\n" + nombre);
 		addPuntosJugados();
 	}
 	

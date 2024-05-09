@@ -21,9 +21,15 @@ public class Pares extends RondaCondicionada {
 	
 	protected void sumarPunto() {}
 	
-	protected void jugarPunto() {}
+	protected void jugarPunto() {
+		jugarSiguienteRonda(getNextRonda());
+	}
 	
 	protected  int puntosMano(Jugador jugador) {
 		return (new PuntuadorMano(jugador.getMano())).puntosPares();
+	}
+	
+	protected Ronda getNextRonda() {
+		return new Juego(game);
 	}
 }

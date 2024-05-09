@@ -9,7 +9,6 @@ import mus.control.commands.OrdagoCommand;
 import mus.control.commands.PasarCommand;
 import mus.control.commands.SubirCommand;
 import mus.control.commands.VerCommand;
-import mus.exceptions.OrdagoException;
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.gameobjects.Mano;
@@ -18,13 +17,12 @@ import mus.view.Messages;
 public abstract class RondaDeJuego extends Ronda{
 	public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
 	public static final List<Command> commandsRespuestaEnvite = Arrays.asList(new PasarCommand(), new VerCommand(), new SubirCommand(), new OrdagoCommand());
-	public static final List<Command> commandsRespuestaEnviteOrdago = Arrays.asList(new PasarCommand(), new VerCommand(), new OrdagoCommand());
+	public static final List<Command> commandsRespuestaEnviteOrdago = Arrays.asList(new PasarCommand(), new VerCommand());
 
 	protected Jugador jugadorApuesta;
 	protected int apuestaAnterior;
 	protected int apuestaActual;
 	protected boolean hayEnvite;
-	private boolean igualadas;
 	protected boolean robada;
 	private boolean hayOrdago;
 	
@@ -34,93 +32,90 @@ public abstract class RondaDeJuego extends Ronda{
 		apuestaAnterior = 0;
 		apuestaActual = 0;
 		hayEnvite = false;
-		igualadas = false;
 		robada = false;
 		hayOrdago = false;
 	}
 	
-	public void jugarRonda() throws OrdagoException {
-		if (enviteInicial()) {
-			respuestaEnvite();
-			if(robada)
+	protected void jugarRonda(){
+		jug_actual = 0;
+		enviteInicial(getJugadorAt(jug_actual));
+	}
+	
+	private void enviteInicial(Jugador jugador) {
+		if(tieneRonda(jugador))			game.enviteInicial(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial);
+		else {
+			if(!dioVuelta())			enviteInicial(getJugadorAt(jug_actual));
+			else						jugarSiguienteRonda(getNextRonda());
+		}
+	}
+	
+	private void respuestaEnvite(Jugador jugador) {
+		if(tieneRonda(jugador) && !sonPareja(jugador, jugadorApuesta)) {
+			if(!hayOrdago)	game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
+			else			game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE_ORDAGO, RondaDeJuego.commandsRespuestaEnviteOrdago);
+		}
+		else {
+			if(!dioVuelta())			respuestaEnvite(getJugadorAt(jug_actual));
+			else {
 				addPuntosRobados();
-		}
-	}
-	
-	private boolean enviteInicial() throws OrdagoException {
-		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-			Jugador jugador = getJugadorAt(i);
-			if(tieneRonda(jugador)) {
-				if(enviteInicial(jugador))
-					return true;
-			}
-		}
-		return false;
-	}
-	
-	private void respuestaEnvite() throws OrdagoException {
-		while(!igualadas && !robada) {
-			robada = true;
-			for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-				Jugador jugador = getJugadorAt(i);
-				if(tieneRonda(jugador) && !game.sonPareja(jugador, jugadorApuesta)) {
-					if(respuestaEnvite(jugador))
-						break;
-				}
+				jugarSiguienteRonda(getNextRonda());
 			}
 		}
 	}
 	
-	public boolean enviteInicial(Jugador jugador) throws OrdagoException{
-		return game.enviteInicial(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial);
+	public void pasar(Jugador jugador) {
+		if(hayEnvite) {
+			if (!dioVuelta())			respuestaEnvite(getJugadorAt(jug_actual));	
+			else {
+				addPuntosRobados();
+				jugarSiguienteRonda(getNextRonda());
+			}
+		}
+		else {
+			if (!dioVuelta())			enviteInicial(getJugadorAt(jug_actual));
+			else						jugarSiguienteRonda(getNextRonda());
+		}
 	}
 	
-	public boolean respuestaEnvite(Jugador jugador) throws OrdagoException {
-		if(!hayOrdago)	return game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
-		else			return game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE_ORDAGO, RondaDeJuego.commandsRespuestaEnviteOrdago);
-	}
-	
-	public boolean envidar(Jugador jugador, int envite) {
+	public void envidar(Jugador jugador, int envite) {
 		hayEnvite = true;
 		robada = true;
 		apuestaAnterior = 1;
 		jugadorApuesta = jugador;
 		apuestaActual = envite;
-		return true;
+		resetJugActual();
+		respuestaEnvite(getJugadorAt(jug_actual));
+		
 	}
 	
-	public boolean ver(Jugador jugador) throws OrdagoException{
-		igualadas = true;
-		robada = false;
-		apuestaAnterior = apuestaActual;
-		if(hayOrdago)	throw new OrdagoException(String.format(Messages.TIRA_ORDAGO, jugador.getNombre(), nombre));
-		return true;
-	}
-	
-	public boolean subir(Jugador jugador, int subida) {
-		igualadas = false;
-		robada = false;
-		hayEnvite = true;
+	public void subir(Jugador jugador, int subida) {
+		robada = true;
 		jugadorApuesta = jugador;
 		apuestaAnterior = apuestaActual;
 		apuestaActual += subida;
-		return true;
+		resetJugActual();
+		respuestaEnvite(getJugadorAt(jug_actual));
+		
 	}
 	
-	public boolean ordago(Jugador jugador) throws OrdagoException{
-		if(hayOrdago)	ver(jugador);
+	public void ordago(Jugador jugador) {
 		hayOrdago = true;
 		if(!hayEnvite)	envidar(jugador, 40);
 		else			subir(jugador, 40);
-		return true;
 	}
 	
-	public void addPuntosJugados(){
+	public void ver(Jugador jugador){
+		robada = false;
+		apuestaAnterior = apuestaActual;
+		if(!hayOrdago)	jugarSiguienteRonda(getNextRonda());
+		else			game.gestionarOrdago(this);
+	}
+	
+	protected void addPuntosJugados(){
 		Mano mejor_mano = null;
 		Equipo mejor_equipo = null;
 		for (int i = 0; i < Game.NUM_JUGADORES; i++) {
-			//Jugador jugador = getJugadorAt(i);
-			Jugador jugador = game.getJugador(i);
+			Jugador jugador = getJugadorAt(i);
 			if(greaterThan(jugador.getMano(), mejor_mano)) {
 				mejor_mano = jugador.getMano();
 				mejor_equipo = jugador.getEquipo();
@@ -130,18 +125,13 @@ public abstract class RondaDeJuego extends Ronda{
 		addPuntosEnPaso(mejor_equipo);
 	}
 
-	public void addPuntosRobados() {
+	protected void addPuntosRobados() {
 		game.addPuntos(jugadorApuesta.getEquipo(), apuestaAnterior);
 	}
 	
 	protected void addPuntosEnvite(Equipo equipo) {
 		if(!robada && hayEnvite)	game.addPuntos(equipo, apuestaActual);
 	}
-	
-	public boolean getRobada() {
-		return robada;
-	}
-	
 	
 	protected abstract void addPuntosEnPaso(Equipo equipo);
 	
