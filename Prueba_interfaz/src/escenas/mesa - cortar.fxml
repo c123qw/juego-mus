@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mus.gui.controllers.ControladorMesa">
+   <children>
+      <ImageView fitHeight="439.0" fitWidth="649.0" layoutX="-24.0" layoutY="52.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../resources/mesa_poker.jpg" />
+         </image>
+      </ImageView>
+      <Button fx:id="btnAtras" layoutX="7.0" layoutY="9.0" mnemonicParsing="false" onAction="#atrasButtonClicked" prefHeight="25.0" prefWidth="53.0" text="Atrás">
+         <font>
+            <Font size="11.0" />
+         </font>
+      </Button>
+      <ImageView fx:id="eq1_jug1_carta1" fitHeight="150.0" fitWidth="111.0" layoutX="100.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq1_jug1_carta2" fitHeight="150.0" fitWidth="111.0" layoutX="208.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq1_jug1_carta3" fitHeight="150.0" fitWidth="111.0" layoutX="320.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq1_jug1_carta4" fitHeight="150.0" fitWidth="111.0" layoutX="426.0" layoutY="294.0" pickOnBounds="true" preserveRatio="true" />
+      <Label fx:id="label_eq1_jug2" layoutX="273.0" layoutY="63.0" text="Label" textFill="#fcfcfc">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="label_eq2_jug2" layoutX="537.0" layoutY="145.0" text="Label" textFill="#fcfcfc">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="label_eq2_jug1" layoutX="6.0" layoutY="145.0" text="Label" textFill="#fcfcfc">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="label_eq1_jug1" layoutX="277.0" layoutY="251.0" text="Label" textFill="#fcfcfc">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="201.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../resources/marcador.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="puntuacion_eq1" layoutX="237.0" layoutY="4.0" text="Label" textFill="#fffdfd">
+         <font>
+            <Font size="22.0" />
+         </font></Label>
+      <Label fx:id="puntuacion_eq2" layoutX="345.0" layoutY="4.0" text="Label" textFill="#fffdfd">
+         <font>
+            <Font size="22.0" />
+         </font></Label>
+      <Label layoutX="116.0" layoutY="8.0" text="EQUIPO 1" textFill="#fffdfd" />
+      <Label layoutX="415.0" layoutY="8.0" text="EQUIPO 2" textFill="#fffdfd" />
+      <ImageView fx:id="eq1_jug2_carta1" fitHeight="71.0" fitWidth="52.0" layoutX="185.0" layoutY="92.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq1_jug2_carta2" fitHeight="71.0" fitWidth="52.0" layoutX="246.0" layoutY="92.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq1_jug2_carta3" fitHeight="71.0" fitWidth="52.0" layoutX="305.0" layoutY="92.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq1_jug2_carta4" fitHeight="71.0" fitWidth="52.0" layoutX="357.0" layoutY="92.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq2_jug1_carta1" fitHeight="71.0" fitWidth="52.0" layoutX="8.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq2_jug1_carta2" fitHeight="71.0" fitWidth="52.0" layoutX="62.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq2_jug1_carta3" fitHeight="71.0" fitWidth="52.0" layoutX="114.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq2_jug1_carta4" fitHeight="71.0" fitWidth="52.0" layoutX="169.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq2_jug2_carta4" fitHeight="71.0" fitWidth="52.0" layoutX="539.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq2_jug2_carta3" fitHeight="71.0" fitWidth="52.0" layoutX="494.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq2_jug2_carta2" fitHeight="71.0" fitWidth="52.0" layoutX="442.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="eq2_jug2_carta1" fitHeight="71.0" fitWidth="52.0" layoutX="383.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true" />
+      <Button fx:id="btn_empezar" layoutX="242.0" layoutY="186.0" mnemonicParsing="false" onAction="#btn_empezar_clicked" prefHeight="57.0" prefWidth="127.0" text="¡EMPEZAR!" />
+      <Pane fx:id="panel_mus" layoutX="227.0" layoutY="170.0" prefHeight="84.0" prefWidth="153.0" style="-fx-background-color: lightblue;">
+         <children>
+            <Button fx:id="bt_mus" layoutX="7.0" layoutY="35.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="65.0" text="MUS">
+               <font>
+                  <Font size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="btn_cortar" layoutX="81.0" layoutY="35.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="65.0" text="CORTAR">
+               <font>
+                  <Font size="12.0" />
+               </font>
+            </Button>
+            <Label fx:id="label_mus" layoutX="3.0" prefHeight="27.0" prefWidth="146.0" text="Label" />
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>

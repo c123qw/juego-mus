@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.effect.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mus.gui.controllers.ControladorInicio">
+   <children>
+      <ImageView fx:id="background_menu" fitHeight="387.0" fitWidth="626.0" layoutX="-26.0" layoutY="24.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../resources/cartas_backgr.PNG" />
+         </image>
+      </ImageView>
+      <Label layoutX="260.0" layoutY="148.0" text="MUS" textFill="#fcfcfc">
+         <font>
+            <Font name="Californian FB Bold" size="36.0" />
+         </font>
+      </Label>
+      <Label layoutX="223.0" layoutY="186.0" text="El Arma Secreta" textFill="#fcf7f7">
+         <font>
+            <Font name="Californian FB" size="24.0" />
+         </font>
+      </Label>
+      <Button fx:id="btnJugar" layoutX="238.0" layoutY="225.0" mnemonicParsing="false" onAction="#jugarButtonClicked" prefHeight="54.0" prefWidth="126.0" text="¡JUGAR!">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="18.0" />
+         </font>
+      </Button>
+      <Button fx:id="btnReglas" layoutX="217.0" layoutY="295.0" mnemonicParsing="false" onAction = "#reglasButtonClicked" prefHeight="39.0" prefWidth="168.0" text="Reglas del Juego">
+         <font>
+            <Font name="Arial" size="18.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>
