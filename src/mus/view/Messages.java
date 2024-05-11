@@ -7,15 +7,15 @@ public class Messages {
 	//GUI
 	public static final String GUI_MUS = "%s quieres darte mus?";
 	//  PROMPTS	
-	public static final String MUS = "%s quieres darte mus? ([M]us/[C]ortar)";
+	public static final String MUS = "%s quieres darte mus?";
 	
-	public static final String TIRAR_CARTAS = "%s, ¿que cartas quieres tirar? ([T]irar [NumCartas] [C1] [C2] [C3] [C4] (Formato cartas 4 oros -> 4 O))";
+	public static final String TIRAR_CARTAS = "%s, ¿que cartas quieres tirar?";
 	
-	public static final String ENVITE_INICIAL = "%s que quieres hacer?([P]asar/[E]nvidar [ENVITE]/[O]rdago";
+	public static final String ENVITE_INICIAL = "%s que quieres hacer?";
 	
-	public static final String RESPUESTA_ENVITE = "%s que quieres hacer?([P]asar/[V]er/[S]ubir/[O]rdago";
+	public static final String RESPUESTA_ENVITE = "%s que quieres hacer?";
 	
-	public static final String RESPUESTA_ENVITE_ORDAGO = "%s que quieres hacer?([P]asar/[V]er/[O]rdago";
+	public static final String RESPUESTA_ENVITE_ORDAGO = "%s que quieres hacer?(";
 	
 	// INFO PARTIDA
 	public static final String EMPIEZA_RONDA = "\n###############    COMIENZA LA RONDA DE %s    ###############";
