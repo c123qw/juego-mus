@@ -1,4 +1,4 @@
-package mus.exceptions;
+/*package mus.exceptions;
 
 public class OrdagoException extends CommandExecuteException {
 	private static final long serialVersionUID = 1L;
@@ -12,3 +12,4 @@ public class OrdagoException extends CommandExecuteException {
     super(message, cause);
     }
 }
+*/
