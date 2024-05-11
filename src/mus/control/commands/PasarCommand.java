@@ -20,4 +20,3 @@ public class PasarCommand extends NoParamsCommand{
 		game.pasar(ronda, jugador);
 	}
 }
-
