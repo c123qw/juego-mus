@@ -8,13 +8,13 @@ public class Chica extends RondaNoCondicionada{
 		super(game, "CHICA");
 	}
 	
-	protected boolean greaterThan(Mano m1, Mano m2) {
+	public boolean greaterThan(Mano m1, Mano m2) {
 		if(m2 == null)
 			return true;
 		return (new PuntuadorMano(m1)).puntuarChica() > (new PuntuadorMano(m2)).puntuarChica(); 
 	}
 	
-	protected Ronda getNextRonda() {
+	public Ronda getNextRonda() {
 		return new Pares(game);
 	}
 }

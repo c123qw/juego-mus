@@ -1,21 +1,22 @@
 package mus.test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-
-import mus.logic.Game;
-import mus.logic.Pares;
-import mus.logic.gameobjects.Jugador;
-import mus.logic.gameobjects.Mano;
-
+import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
+import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
+import mus.exceptions.gameObjectsExceptions.RecibirCartaException;
+import mus.logic.Game;
+import mus.logic.Juego;
+import mus.logic.Pares;
+import mus.logic.Ronda;
+import mus.logic.gameobjects.Carta;
+import mus.logic.gameobjects.Jugador;
+
 public class ParesTest {
 
-    private Game game;
     private Pares pares;
+    private Game game;
 
     @Before
     public void setUp() {
@@ -24,40 +25,39 @@ public class ParesTest {
     }
 
     @Test
-    public void testPuntuarPares() {
-        // Configurar el estado del juego y repartir las cartas
-        game.repartir();
-
-        // Obtener la mano de un jugador con pares
-        Jugador jugadorConPares = game.getJugadorAt(0);
-        Mano manoConPares = jugadorConPares.getMano();
-
-        // Verificar que la puntuación sea la esperada
-        assertEquals(2, pares.puntuar(manoConPares));
+    public void testTieneRonda() {
+        // Verificar que la ronda de Pares se activa para un jugador con pares
+        Jugador jugador = new Jugador(null, null, null);
+        assertTrue(pares.tieneRonda(jugador));
     }
 
     @Test
-    public void testTieneRondaConPares() {
-        // Configurar el estado del juego y repartir las cartas
-        game.repartir();
-
-        // Obtener la mano de un jugador con pares
-        Jugador jugadorConPares = game.getJugadorAt(0);
-
-        // Verificar que tiene la ronda con pares
-        assertTrue(pares.tieneRonda(jugadorConPares));
+    public void testGreaterThan() throws RecibirCartaException, CreacionCartaException {
+        // Verificar que una mano con pares mayor es considerada "mayor que" una mano con pares menor
+        Jugador jugador1 = new Jugador(null, null, null);
+        Jugador jugador2 = new Jugador(null, null, null);
+        jugador1.recibirCarta(new Carta("OROS", 1));
+        jugador1.recibirCarta(new Carta("COPAS", 1));
+        jugador2.recibirCarta(new Carta("ESPADAS", 1));
+        jugador2.recibirCarta(new Carta("BASTOS", 1));
+        assertTrue(pares.greaterThan(jugador1.getMano(), jugador2.getMano()));
     }
 
     @Test
-    public void testNoTieneRondaSinPares() {
-        // Configurar el estado del juego y repartir las cartas
-        game.repartir();
+    public void testPuntosMano() throws RecibirCartaException, CreacionCartaException {
+        // Verificar que se calculan correctamente los puntos de pares de una mano
+        Jugador jugador = new Jugador(null, null, null);
+        jugador.recibirCarta(new Carta("OROS", 1));
+        jugador.recibirCarta(new Carta("COPAS", 1));
+        assertEquals(40, pares.puntosMano(jugador));
+    }
 
-        // Obtener la mano de un jugador sin pares (por ejemplo, el segundo jugador)
-        Jugador jugadorSinPares = game.getJugadorAt(1);
 
-        // Verificar que no tiene la ronda con pares
-        assertFalse(pares.tieneRonda(jugadorSinPares));
+    @Test
+    public void testGetNextRonda() {
+        // Verificar que la siguiente ronda después de Pares es Juego
+        Ronda siguienteRonda = pares.getNextRonda();
+        assertTrue(siguienteRonda instanceof Juego);
     }
 
 }

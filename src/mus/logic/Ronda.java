@@ -34,7 +34,7 @@ public abstract class Ronda {
 		game.pasarARonda(ronda);
 	}
 	
-	protected boolean dioVuelta() {
+	public boolean dioVuelta() {
 		int jug_anterior = jug_actual;
 		cambiarJugador();
 		return (jug_actual == 0) && (jug_anterior == 3);

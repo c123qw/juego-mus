@@ -1,52 +1,71 @@
 package mus.test;
 
-import mus.logic.gameobjects.Equipo;
-import mus.gameobjects.Jugador;
-import mus.gameobjects.Mano;
-import mus.logic.Game;
-import mus.logic.Juego;
-
+import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
-import static org.junit.Assert.*;
+
+import mus.exceptions.gameObjectsExceptions.AddCartaManoException;
+import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
+import mus.exceptions.gameObjectsExceptions.RecibirCartaException;
+import mus.logic.Game;
+import mus.logic.Juego;
+import mus.logic.Ronda;
+import mus.logic.gameobjects.Carta;
+import mus.logic.gameobjects.Jugador;
+import mus.logic.gameobjects.Mano;
 
 public class JuegoTest {
 
-    private Game game;
     private Juego juego;
-    private Jugador jugador1;
-    private Jugador jugador2;
+    private Game game;
 
     @Before
     public void setUp() {
         game = new Game();
         juego = new Juego(game);
-        jugador1 = new Jugador(game, new Equipo("Equipo1"), "Jugador1");
-        jugador2 = new Jugador(game, new Equipo("Equipo2"), "Jugador2");
-    }
-
-    @Test
-    public void testJugarSinCondicionEspecial() {
-        assertTrue(juego.jugar());
-
-        // Verifica que se haya creado un punto o que se haya realizado la lógica específica del juego
-        assertTrue(juego.seJuega());
-        assertEquals(0, juego.puntuar(new Mano())); // Verifica la lógica de puntuación del juego
-    }
-
-    @Test
-    public void testJugarConCondicionEspecial() {
-        assertTrue(juego.jugar());
-
-        // Verifica que no se haya creado un punto
-        assertTrue(juego.seJuega());
-        assertEquals(0, juego.puntuar(new Mano())); // Verifica la lógica de puntuación del juego
     }
 
     @Test
     public void testTieneRonda() {
-        // Simula que el juego está en una ronda para el jugador1 y no para el jugador2
-        assertTrue(juego.tieneRonda(jugador1));
-        assertFalse(juego.tieneRonda(jugador2));
+        // Verificar que el juego tiene una ronda para un jugador con juego
+        Jugador jugador = new Jugador(null, null, null);
+        assertTrue(juego.tieneRonda(jugador));
     }
+
+    @Test
+    public void testGreaterThan() throws AddCartaManoException, CreacionCartaException {
+        // Verificar que una mano con juego mayor sea considerada "mayor que" otra mano con juego menor
+    	Mano manoMayor = new Mano();
+
+        // Asumiendo una mano específica para puntuar
+        manoMayor.add(new Carta("OROS", 1));
+        manoMayor.add(new Carta("COPAS", 10));
+        manoMayor.add(new Carta("ESPADAS", 12));
+        manoMayor.add(new Carta("BASTOS", 11));
+
+        Mano manoMenor = new Mano();
+        manoMayor.add(new Carta("OROS", 12));
+        manoMayor.add(new Carta("COPAS", 12));
+        manoMayor.add(new Carta("ESPADAS", 6));
+        manoMayor.add(new Carta("BASTOS", 7));
+        assertTrue(juego.greaterThan(manoMayor, manoMenor));
+    }
+
+
+    @Test
+    public void testPuntosMano() throws RecibirCartaException, CreacionCartaException {
+        // Verificar que se calculan correctamente los puntos de juego de una mano
+        Jugador jugador = new Jugador(null, null, null);
+        jugador.recibirCarta(new Carta("OROS", 1));
+        jugador.recibirCarta(new Carta("COPAS", 10));
+        assertEquals(30, juego.puntosMano(jugador));
+    }
+
+
+    @Test
+    public void testGetNextRonda() {
+        // Verificar que la siguiente ronda después de un juego es null
+        assertNull(juego.getNextRonda());
+    }
+
 }

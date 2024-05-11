@@ -1,8 +1,12 @@
 package mus.test;
 
 import mus.logic.gameobjects.*;
+import mus.exceptions.gameObjectsExceptions.AddCartaManoException;
+import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
 import mus.logic.Chica;
 import mus.logic.Game;
+import mus.logic.Pares;
+import mus.logic.Ronda;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -26,26 +30,44 @@ public class ChicaTest {
     }
 
     @Test
-    public void testPuntuar() {
+    public void greaterThanTest() throws AddCartaManoException, CreacionCartaException {
         Jugador jugador = new Jugador(game, new Equipo("Equipo1"), "Jugador1");
-        Mano mano = new Mano();
+        Mano manoMayor = new Mano();
+
+        // Asumiendo una mano específica para puntuar
+        manoMayor.add(new Carta("OROS", 1));
+        manoMayor.add(new Carta("COPAS", 10));
+        manoMayor.add(new Carta("ESPADAS", 12));
+        manoMayor.add(new Carta("BASTOS", 7));
+
+        Mano manoMenor = new Mano();
+        manoMayor.add(new Carta("OROS", 2));
+        manoMayor.add(new Carta("COPAS", 2));
+        manoMayor.add(new Carta("ESPADAS", 6));
+        manoMayor.add(new Carta("BASTOS", 7));
+
+        assertTrue(chica.greaterThan(manoMayor, manoMenor));
+    }
+
+    @Test
+    public void testGreaterThanNull() throws AddCartaManoException, CreacionCartaException {
+        // Verificar que una mano con grande sea considerada "mayor que" una mano nula
+    	Mano mano = new Mano();
 
         // Asumiendo una mano específica para puntuar
         mano.add(new Carta("OROS", 1));
-        mano.add(new Carta("OROS", 2));
-        mano.add(new Carta("OROS", 3));
-        mano.add(new Carta("OROS", 4));
-
-        jugador.recibirCarta(mano.getMano().get(0));
-        jugador.recibirCarta(mano.getMano().get(1));
-        jugador.recibirCarta(mano.getMano().get(2));
-        jugador.recibirCarta(mano.getMano().get(3));
-
-        int puntuacionEsperada = mano.puntuarChica();
-        int puntuacionObtenida = chica.puntuar(jugador.getMano());
-
-        assertEquals(puntuacionEsperada, puntuacionObtenida);
+        mano.add(new Carta("COPAS", 10));
+        mano.add(new Carta("ESPADAS", 12));
+        mano.add(new Carta("BASTOS", 7));
+        assertTrue(chica.greaterThan(mano, null));
     }
-
+    
+    @Test
+    public void testNextRonda() {
+        // Verificar que la siguiente ronda después de Grande sea Chica
+        Ronda siguienteRonda = chica.getNextRonda();
+        assertTrue(siguienteRonda instanceof Pares);
+    }
     
 }
+

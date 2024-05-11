@@ -102,20 +102,11 @@ public class Jugador {
    	}
 	
 	public boolean quiereMus(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
-		try{
-			return game.pedirComando(null, this, msg, comandosPosibles);
-		} catch (OrdagoException oe) {
-			System.out.println("HA HABIDO ORDAGO EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA" + oe);		//Esto no debería pasar nunca
-			return true;
-		}
+		return game.pedirComando(null, this, msg, comandosPosibles);
 	}
 	
 	public void tirarCartas(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
-		try{
-			game.pedirComando(null, this, msg, comandosPosibles);
-		} catch (OrdagoException oe) {
-			System.out.println("HA HABIDO ORDAGO EN MUS. RARETE LAS NALGAS DE SOFIA VERGARA" + oe);		//Esto no debería pasar nunca
-		}
+		game.pedirComando(null, this, msg, comandosPosibles);
 	}
 	
 	public boolean enviteInicial(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{

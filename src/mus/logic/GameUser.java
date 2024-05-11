@@ -8,7 +8,7 @@ import mus.logic.gameobjects.Jugador;
 
 public interface GameUser {
     public void anyadirMonton(Carta carta);
-    public void pedirComando(Ronda ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
+    public boolean pedirComando(Ronda ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
     
 
     public void cortar(Ronda ronda, Jugador jugador);

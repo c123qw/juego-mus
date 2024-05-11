@@ -8,6 +8,7 @@ import mus.control.commands.CortarCommand;
 import mus.control.commands.MusCommand;
 import mus.control.commands.TirarCartasCommand;
 import mus.exceptions.RepartirCartaException;
+import mus.exceptions.gameObjectsExceptions.TirarCartaException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.gameobjects.Mano;
@@ -29,7 +30,7 @@ public class Mus extends Ronda {
 	
 	public void sumarPuntos() {}
 	
-	protected Ronda getNextRonda() {
+	public Ronda getNextRonda() {
 		return new Grande(game);
 	}
 	
@@ -46,7 +47,7 @@ public class Mus extends Ronda {
 		jugarSiguienteRonda(getNextRonda());
 	}
 	
-	public void darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) {
+	public void darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws TirarCartaException {
 		jugador.darseMus(numCartas, cartas);
 		if (!dioVuelta())
 			darseMus(getJugadorAt(jug_actual));

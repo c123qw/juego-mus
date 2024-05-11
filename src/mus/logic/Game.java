@@ -255,7 +255,7 @@ public class Game implements GameControl, GameRondas, GameUser{
 		ronda_actual.jugar();
 	}
 	
-	private void repartir(){
+	public void repartir(){
     	tirarseCartas();
     	cambiarMano();
     	initBaraja();

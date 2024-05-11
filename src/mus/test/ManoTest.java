@@ -1,5 +1,8 @@
 package mus.test;
 
+import mus.exceptions.gameObjectsExceptions.AddCartaManoException;
+import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
+import mus.exceptions.gameObjectsExceptions.RemoveCartaManoException;
 import mus.logic.gameobjects.*;
 
 import static org.junit.Assert.*;
@@ -21,14 +24,14 @@ public class ManoTest {
     }
 
     @Test
-    public void testAdd() {
+    public void testAdd() throws CreacionCartaException, AddCartaManoException {
         Carta carta = new Carta("OROS", 7);
         mano.add(carta);
         assertEquals(1, mano.getNumCartas());
     }
 
     @Test
-    public void testRemove() {
+    public void testRemove() throws CreacionCartaException, AddCartaManoException, RemoveCartaManoException {
         Carta carta = new Carta("COPAS", 10);
         mano.add(carta);
         mano.remove(carta);
@@ -36,7 +39,7 @@ public class ManoTest {
     }
 
     @Test
-    public void testTienePares() {
+    public void testTienePares() throws CreacionCartaException, AddCartaManoException {
         Carta carta1 = new Carta("OROS", 7);
         Carta carta2 = new Carta("ESPADAS", 7);
         mano.add(carta1);
@@ -46,7 +49,7 @@ public class ManoTest {
 
 
     @Test
-    public void testToString() {
+    public void testToString() throws CreacionCartaException, AddCartaManoException {
         Carta carta1 = new Carta("BASTOS", 5);
         Carta carta2 = new Carta("COPAS", 8);
         mano.add(carta1);

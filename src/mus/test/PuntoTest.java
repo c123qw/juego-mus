@@ -1,19 +1,20 @@
 package mus.test;
 
-import static org.junit.Assert.assertEquals;
-
-import mus.logic.gameobjects.Carta;
-import mus.logic.gameobjects.Jugador;
-import mus.logic.gameobjects.Mano;
-import mus.logic.Game;
-import mus.logic.Punto;
+import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
+import mus.logic.Game;
+import mus.logic.Punto;
+import mus.logic.Ronda;
+import mus.logic.gameobjects.Carta;
+import mus.logic.gameobjects.Jugador;
+import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
+import mus.exceptions.gameObjectsExceptions.RecibirCartaException;
 
 public class PuntoTest {
 
-    private Game game;
     private Punto punto;
+    private Game game;
 
     @Before
     public void setUp() {
@@ -22,34 +23,23 @@ public class PuntoTest {
     }
 
     @Test
-    public void testPuntuarPunto() {
-        // Configurar el estado del juego y repartir las cartas
-        game.repartir();
-
-        // Obtener la mano de un jugador para puntuar puntos
-        Jugador jugadorConPunto = game.getJugadorAt(0);
-        Mano manoConPunto = jugadorConPunto.getMano();
-
-        // Configurar la mano para puntuar puntos
-        manoConPunto.add(new Carta("OROS", 7));
-        manoConPunto.add(new Carta("BASTOS", 5));
-        manoConPunto.add(new Carta("ESPADAS", 3));
-        manoConPunto.add(new Carta("COPAS", 2));
-
-        // Verificar que la puntuación sea la esperada
-        assertEquals(17, punto.puntuar(manoConPunto));
+    public void testGreaterThan() throws RecibirCartaException, CreacionCartaException {
+        // Verificar que una mano con puntos mayor es considerada "mayor que" una mano con puntos menor
+        Jugador jugador1 = new Jugador(null, null, null);
+        Jugador jugador2 = new Jugador(null, null, null);
+        jugador1.recibirCarta(new Carta("OROS", 1));
+        jugador1.recibirCarta(new Carta("COPAS", 1));
+        jugador2.recibirCarta(new Carta("ESPADAS", 1));
+        jugador2.recibirCarta(new Carta("BASTOS", 1));
+        assertTrue(punto.greaterThan(jugador1.getMano(), jugador2.getMano()));
     }
+
 
     @Test
-    public void testPuntuarPuntoSinCartas() {
-        // Configurar el estado del juego y repartir las cartas
-        game.repartir();
-
-        // Obtener la mano de un jugador sin cartas
-        Jugador jugadorSinCartas = game.getJugadorAt(1);
-        Mano manoSinCartas = jugadorSinCartas.getMano();
-
-        // Verificar que la puntuación sea 0 sin cartas
-        assertEquals(0, punto.puntuar(manoSinCartas));
+    public void testGetNextRonda() {
+        // Verificar que la siguiente ronda después de Punto es null
+        Ronda siguienteRonda = punto.getNextRonda();
+        assertNull(siguienteRonda);
     }
+
 }
