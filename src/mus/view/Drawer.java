@@ -1,7 +1,6 @@
 package mus.view;
 
 import java.util.List;
-
 import mus.control.ControllerInterfaz;
 import mus.control.commands.Command;
 import javafx.geometry.Pos;
@@ -50,11 +49,8 @@ public class Drawer {
 		this.stage.setTitle("Mus-ElArmaSecreta");
 		this.stage.setWidth(510);
 		this.stage.setHeight(536);
-		this.stage.setResizable(true);
-		System.out.println("INTENTANDO MOSTRAR EL ICONO");
-		
-        stage.getIcons().add(new Image("/mus/src/gui/resources/icon.png"));
-        System.out.println("ICONO MOSTRADO");
+		this.stage.setResizable(true);		
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/mus/gui/resources/icon.png")));
 		this.stage.show();
 	}
 	
@@ -233,7 +229,7 @@ public class Drawer {
 			String numero = String.valueOf(carta.getNumero());
 			String palo = String.valueOf(String.valueOf(carta.getPalo()).charAt(0));
 			ImageView carta_img = (ImageView) pane_cartas.lookup(String.format("#carta_%s%s", jugador.getNumJugador(), String.valueOf(i)));
-			carta_img.setImage(new Image(String.format("/mus/gui/resources/cartas/%s%s.jpg", numero, palo)));
+			carta_img.setImage(new Image(getClass().getResourceAsStream(String.format("/mus/gui/resources//cartas/%s%s.jpg", numero, palo))));
 		}
 	}
 	
