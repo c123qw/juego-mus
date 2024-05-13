@@ -3,22 +3,22 @@ package mus.logic;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
 import mus.control.commands.Command;
 import mus.control.commands.CortarCommand;
 import mus.control.commands.MusCommand;
 import mus.control.commands.TirarCartasCommand;
 import mus.exceptions.RepartirCartaException;
-import mus.exceptions.gameObjectsExceptions.TirarCartaException;
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Jugador;
 import mus.logic.gameobjects.Mano;
 import mus.view.Messages;
 
-public class Mus extends Ronda {
+public class RondaMus extends Ronda {
 	public static final List<Command> quiereMus = Arrays.asList(new MusCommand(), new CortarCommand());
 	public static final List<Command> tirarCartas = Arrays.asList(new TirarCartasCommand());
 	
-	public Mus(GameRondas game){
+	public RondaMus(GameRondas game){
 		super(game, "MUS");
 	}
 	
@@ -30,7 +30,7 @@ public class Mus extends Ronda {
 	
 	public void sumarPuntos() {}
 	
-	public Ronda getNextRonda() {
+	protected Ronda getNextRonda() {
 		return new Grande(game);
 	}
 	
@@ -47,23 +47,23 @@ public class Mus extends Ronda {
 		jugarSiguienteRonda(getNextRonda());
 	}
 	
-	public void darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) throws TirarCartaException {
+	public void darseMus(Jugador jugador, int numCartas, ArrayList<Carta> cartas) {
 		jugador.darseMus(numCartas, cartas);
 		if (!dioVuelta())
 			darseMus(getJugadorAt(jug_actual));
 		else {
 			repartirTrasMus();
-			jugarSiguienteRonda(new Mus(game));
+			jugarSiguienteRonda(new RondaMus(game));
 		}
 	}
 	
 	//Métodos auxiliares de los comandos
 	private void quiereMus(Jugador jugador){
-		game.quiereMus(this, jugador, Messages.MUS, Mus.quiereMus);
+		game.quiereMus(this, jugador, Messages.MUS, RondaMus.quiereMus);
 	}
 	
 	private void darseMus(Jugador jugador){
-		game.tirarCartas(this, jugador, Messages.TIRAR_CARTAS, Mus.tirarCartas);
+		game.tirarCartas(this, jugador, Messages.TIRAR_CARTAS, RondaMus.tirarCartas);
 	}
 	
 	//	
