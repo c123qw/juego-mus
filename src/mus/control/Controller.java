@@ -3,12 +3,17 @@ package mus.control;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+
+import mus.control.commands.Command;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import mus.control.commands.Command;
+import javafx.scene.layout.HBox;
 import mus.logic.Game;
 import mus.logic.GameControl;
 import mus.logic.Ronda;
+import mus.logic.RondaCondicionada;
+import mus.logic.gameActions.GameAction;
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
 import mus.view.Drawer;
@@ -20,10 +25,6 @@ public class Controller implements ControlerJuego, ControllerInterfaz{
 	public Controller() {}
 	
 	//Métodos de la interfaz ControllerGame
-	public void jugarPartida() {
-		game.jugarPartida();
-	}
-
 	public void nuevaMano() {
 		drawer.nuevaMano();
 	}
@@ -56,12 +57,19 @@ public class Controller implements ControlerJuego, ControllerInterfaz{
 		drawer.updateRonda();
 	}
 	
-	public void showAction(Jugador jugador, String msg) {
-		drawer.showAction(jugador, msg);
+	public void executeAction(GameAction action) {
+		drawer.executeAction(action);
 	}
 	
-	public void esperar() {
-		drawer.esperar();
+	public void seJuegaPunto(RondaCondicionada ronda) {
+		drawer.seJuegaPunto(ronda);
+	}
+	public void noSeJuegaCondicionada(RondaCondicionada ronda) {
+		drawer.noSeJuegaCondicionada(ronda);
+	}
+	
+	public void cambiarMano(int pos_mano) {
+		drawer.cambiarMano(pos_mano);
 	}
 	
 	
@@ -78,12 +86,25 @@ public class Controller implements ControlerJuego, ControllerInterfaz{
 		return game.getRondaActual();
 	}
 	
+	@FXML
 	public void nuevaPartida(){
 		try{
 			updateScene((new FXMLLoader(getClass().getResource("/mus/gui/escenas/menu.fxml"))).load());
 		}catch(IOException ioe) {
 			ioe.printStackTrace();
 		}
+	}
+	
+	public void jugarPartida() {
+		game.jugarPartida();
+	}
+	
+	public void jugarPunto(RondaCondicionada ronda) {
+		game.jugarPunto(ronda);
+	}
+	
+	public void jugarSiguienteRonda(Ronda ronda) {
+		game.jugarSiguienteRonda(ronda);
 	}
 
 	
@@ -107,9 +128,13 @@ public class Controller implements ControlerJuego, ControllerInterfaz{
 		updateNombres();
 	}
 	
+	public void add(HBox hboxCheckBoxes) {
+		drawer.add(hboxCheckBoxes);
+	}
+	
 	//Métodos auxiliares privados
 	private void showMenu() throws IOException  {
-		updateScene(new FXMLLoader(getClass().getResource("../gui/escenas/menu.fxml")).load());
+		updateScene(new FXMLLoader(getClass().getResource("/mus/gui/escenas/menu.fxml")).load());
 	}
 
 	private void updateNombres() {
