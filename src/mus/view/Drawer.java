@@ -229,7 +229,7 @@ public class Drawer {
 			String numero = String.valueOf(carta.getNumero());
 			String palo = String.valueOf(String.valueOf(carta.getPalo()).charAt(0));
 			ImageView carta_img = (ImageView) pane_cartas.lookup(String.format("#carta_%s%s", jugador.getNumJugador(), String.valueOf(i)));
-			carta_img.setImage(new Image(getClass().getResourceAsStream(String.format("/mus/gui/resources//cartas/%s%s.jpg", numero, palo))));
+			carta_img.setImage(new Image(getClass().getResourceAsStream(String.format("/mus/gui/resources/cartas/%s%s.jpg", numero, palo))));
 		}
 	}
 	
