@@ -2,8 +2,6 @@ package mus.logic;
 
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
-import javafx.animation.PauseTransition;
-import javafx.util.Duration;
 
 public abstract class RondaCondicionada extends RondaDeJuego {
 	private boolean seJuega;
@@ -23,23 +21,9 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 	
 	public void jugar(){
 		seJuega();
-		if(seJuega) 		jugarRonda();
-		else if(seJuegaPunto) {
-			PauseTransition pause = new PauseTransition(Duration.seconds(5));
-	        pause.setOnFinished(event -> {
-	    		borrarCondicionada();
-	    		jugarPunto();
-	        });
-	        pause.play();
-		}
-		else {
-			PauseTransition pause = new PauseTransition(Duration.seconds(5));
-	        pause.setOnFinished(event -> {
-	    		borrarCondicionada();
-	    		jugarSiguienteRonda(getNextRonda());
-	        });
-	        pause.play();
-		}
+		if(seJuega) 				jugarRonda();
+		else if(seJuegaPunto)		seJuegaPunto();
+		else						noSeJuegaCondicionada();
 	}
 	
 	public void sumarPuntos() {
@@ -87,8 +71,12 @@ public abstract class RondaCondicionada extends RondaDeJuego {
 		game.mostrarCondicionada();
 	}
 	
-	private void borrarCondicionada() {
-		game.borrarCondicionada();
+	private void seJuegaPunto() {
+		game.seJuegaPunto(this);
+	}
+	
+	private void noSeJuegaCondicionada() {
+		game.noSeJuegaCondicionada(this);
 	}
 	
 	protected abstract int puntosMano(Jugador jugador);

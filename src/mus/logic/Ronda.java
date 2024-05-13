@@ -29,12 +29,12 @@ public abstract class Ronda {
 		return game.sonPareja(j1, j2);
 	}
 	
-	protected void jugarSiguienteRonda(Ronda ronda) {
+	public void jugarSiguienteRonda(Ronda ronda) {
 		game.borrarCondicionada();
 		game.pasarARonda(ronda);
 	}
 	
-	public boolean dioVuelta() {
+	protected boolean dioVuelta() {
 		int jug_anterior = jug_actual;
 		cambiarJugador();
 		return (jug_actual == 0) && (jug_anterior == 3);

@@ -37,44 +37,11 @@ public abstract class RondaDeJuego extends Ronda{
 	}
 	
 	protected void jugarRonda(){
-		jug_actual = 0;
 		enviteInicial(getJugadorAt(jug_actual));
 	}
 	
-	private void enviteInicial(Jugador jugador) {
-		if(tieneRonda(jugador))			game.enviteInicial(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial);
-		else {
-			if(!dioVuelta())			enviteInicial(getJugadorAt(jug_actual));
-			else						jugarSiguienteRonda(getNextRonda());
-		}
-	}
-	
-	private void respuestaEnvite(Jugador jugador) {
-		if(tieneRonda(jugador) && !sonPareja(jugador, jugadorApuesta)) {
-			if(!hayOrdago)	game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
-			else			game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE_ORDAGO, RondaDeJuego.commandsRespuestaEnviteOrdago);
-		}
-		else {
-			if(!dioVuelta())			respuestaEnvite(getJugadorAt(jug_actual));
-			else {
-				addPuntosRobados();
-				jugarSiguienteRonda(getNextRonda());
-			}
-		}
-	}
-	
 	public void pasar(Jugador jugador) {
-		if(hayEnvite) {
-			if (!dioVuelta())			respuestaEnvite(getJugadorAt(jug_actual));	
-			else {
-				addPuntosRobados();
-				jugarSiguienteRonda(getNextRonda());
-			}
-		}
-		else {
-			if (!dioVuelta())			enviteInicial(getJugadorAt(jug_actual));
-			else						jugarSiguienteRonda(getNextRonda());
-		}
+		siguienteJugador();
 	}
 	
 	public void envidar(Jugador jugador, int envite) {
@@ -83,8 +50,7 @@ public abstract class RondaDeJuego extends Ronda{
 		apuestaAnterior = 1;
 		jugadorApuesta = jugador;
 		apuestaActual = envite;
-		resetJugActual();
-		respuestaEnvite(getJugadorAt(jug_actual));
+		respuestaEnvite();
 		
 	}
 	
@@ -93,8 +59,7 @@ public abstract class RondaDeJuego extends Ronda{
 		jugadorApuesta = jugador;
 		apuestaAnterior = apuestaActual;
 		apuestaActual += subida;
-		resetJugActual();
-		respuestaEnvite(getJugadorAt(jug_actual));
+		respuestaEnvite();
 		
 	}
 	
@@ -138,4 +103,34 @@ public abstract class RondaDeJuego extends Ronda{
 	protected abstract boolean tieneRonda(Jugador jugador);
 	
 	protected abstract boolean greaterThan(Mano m1, Mano m2);
+	
+	
+	private void enviteInicial(Jugador jugador) {
+		if(tieneRonda(jugador))			game.enviteInicial(this, jugador, Messages.ENVITE_INICIAL, RondaDeJuego.commandsEnviteInicial);
+		else							siguienteJugador();
+	}
+	
+	private void respuestaEnvite(Jugador jugador) {
+		if(tieneRonda(jugador) && !sonPareja(jugador, jugadorApuesta)) {
+			if(!hayOrdago)	game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE, RondaDeJuego.commandsRespuestaEnvite);
+			else			game.respuestaEnvite(this, jugador, Messages.RESPUESTA_ENVITE_ORDAGO, RondaDeJuego.commandsRespuestaEnviteOrdago);
+		}
+		else				siguienteJugador();
+	}
+	
+	private void siguienteJugador() {
+		if(!dioVuelta()) {
+			if(!hayEnvite)		enviteInicial(getJugadorAt(jug_actual));
+			else				respuestaEnvite(getJugadorAt(jug_actual));
+		}
+		else {
+			if(hayEnvite)		addPuntosRobados();
+			jugarSiguienteRonda(getNextRonda());
+		}
+	}
+	
+	private void respuestaEnvite() {
+		resetJugActual();
+		respuestaEnvite(getJugadorAt(jug_actual));
+	}
 }
