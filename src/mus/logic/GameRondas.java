@@ -1,6 +1,7 @@
 package mus.logic;
 
 import java.util.List;
+
 import mus.control.commands.Command;
 import mus.exceptions.RepartirCartaException;
 import mus.logic.gameobjects.Equipo;
@@ -19,8 +20,8 @@ public interface GameRondas {
 	
 	public void addPuntos(Equipo equipo, int puntos);
 	
-	public void quiereMus(Mus ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
-	public void tirarCartas(Mus ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
+	public void quiereMus(RondaMus ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
+	public void tirarCartas(RondaMus ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
 	public void enviteInicial(RondaDeJuego ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
 	public void respuestaEnvite(RondaDeJuego  ronda, Jugador jugador, String msg, List<Command> comandosPosibles);
 	
@@ -30,4 +31,6 @@ public interface GameRondas {
 	public void gestionarOrdago(RondaDeJuego ronda);
 	
 	public void jugarPunto(Punto punto);
+	public void seJuegaPunto(RondaCondicionada ronda);
+	public void noSeJuegaCondicionada(RondaCondicionada ronda);
 }
