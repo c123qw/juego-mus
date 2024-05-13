@@ -10,7 +10,7 @@ public class Punto extends RondaNoCondicionada{
 		super(game, "PUNTO");
 	}
 	
-	public boolean greaterThan(Mano m1, Mano m2) {
+	protected boolean greaterThan(Mano m1, Mano m2) {
 		if(m2 == null)
 			return true;
 		return new PuntuadorMano(m1).puntuarPunto() > new PuntuadorMano(m2).puntuarPunto();
@@ -26,7 +26,7 @@ public class Punto extends RondaNoCondicionada{
 		if(!robada && hayEnvite)	game.addPuntos(equipo, apuestaActual + Punto.MIEDO);
 	}
 	
-	public Ronda getNextRonda() {
+	protected Ronda getNextRonda() {
 		return null;
 	}
 }
