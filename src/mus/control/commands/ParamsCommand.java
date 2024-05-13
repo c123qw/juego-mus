@@ -1,15 +1,14 @@
 package mus.control.commands;
 
+import javafx.geometry.Pos;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
+import mus.logic.GameControl;
+import mus.logic.Ronda;
+import mus.logic.gameobjects.Jugador;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
-import mus.logic.gameobjects.Jugador;
-import mus.logic.GameControl;
-import mus.logic.Ronda;
 
 public abstract class ParamsCommand extends Command{
 	protected int por_defecto;
@@ -20,16 +19,22 @@ public abstract class ParamsCommand extends Command{
 	}
 
 	@Override
-	public Node parse(Parent root, VBox vbox, Command c, GameControl game, Ronda ronda, Jugador jugador) {
-		VBox envidarCommand = new VBox();
-		envidarCommand.setSpacing(20);
+	public Node parse(Command c, GameControl game, Ronda ronda, Jugador jugador) {
+		HBox envidarCommand = new HBox();
+		envidarCommand.setAlignment(Pos.CENTER);
+		envidarCommand.setSpacing(10);
 		Button button = new Button(c.getName());
+		button.setPrefWidth(30);
+		button.setPrefHeight(15);
+		button.setStyle("-fx-font-size: 5px;");
 		envidarCommand.getChildren().add(button);
         button.setOnAction(event -> {
             c.execute(game, ronda, jugador);
-            ((AnchorPane)root).getChildren().remove(vbox);
         });
         envite = new TextField();
+        envite.setPrefWidth(15);
+        envite.setPrefHeight(15);
+        envite.setStyle("-fx-font-size: 5px;");
         envite.setPromptText(String.valueOf(por_defecto));
         envite.setPrefWidth(30);
         envidarCommand.getChildren().add(envite );

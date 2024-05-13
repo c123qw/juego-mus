@@ -1,8 +1,8 @@
 package mus.control.commands;
 
-import mus.logic.gameobjects.Jugador;
 import mus.logic.GameControl;
 import mus.logic.Ronda;
+import mus.logic.gameobjects.Jugador;
 
 public class MusCommand extends NoParamsCommand{
 	@Override
