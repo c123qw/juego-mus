@@ -1,15 +1,18 @@
 package mus.gui.controllers;
 
 import java.io.IOException;
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
+
 import mus.control.Controller;
 import mus.gui.Gui;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 
 public class ControladorInicio {
 	@FXML
 	private Button btnJugar;
+	@FXML
+	private Button btnCrearOnLineMatch;
 	@FXML
 	private Button btnReglas;
 	
