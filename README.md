@@ -20,6 +20,10 @@
 
   El lenguaje de programación en el que se elaborará el proyecto será Java, por lo que para poder ejecutarlo y modificarlo se recomienda utilizar la aplicación de Eclipse (Java). Asimismo, para la implementación de la parte gráfica del proyecto, será necesario el uso del paquete de JavaFX.
 
+  Una vez asegurado que, tanto la última versión de Eclipse como el paquete de JavaFX estén instalados, se procederá a la configuración del proyecto. Para ello, se descargará la carpeta src de este repositorio, la cual contiene todo el código necesario para ejecutar el juego del Mus.
+  
+  Tras esto, únicamente habrá que configurar como main de nuestro código el que está relacionado con la interfaz gráfica, ya que existe otro main el cual abarca el juego en la consola. Ya escogido el main apropiado en el apartado de run configurations, sólo habrá que ejecutar el código con el comando de run y se imprimirá por pantalla el menú principal del juego. A partir de aquí, te tocará envidar y puede que mucho...
+
 
 ## ESTRUCTURA DEL PROYECTO
 
