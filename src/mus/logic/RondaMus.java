@@ -30,7 +30,7 @@ public class RondaMus extends Ronda {
 	
 	public void sumarPuntos() {}
 	
-	protected Ronda getNextRonda() {
+	public Ronda getNextRonda() {
 		return new Grande(game);
 	}
 	

@@ -27,15 +27,15 @@ public class ParesTest {
     @Test
     public void testTieneRonda() {
         // Verificar que la ronda de Pares se activa para un jugador con pares
-        Jugador jugador = new Jugador(null, null, null);
+        Jugador jugador = new Jugador(null, null, 0, null);
         assertTrue(pares.tieneRonda(jugador));
     }
 
     @Test
     public void testGreaterThan() throws RecibirCartaException, CreacionCartaException {
         // Verificar que una mano con pares mayor es considerada "mayor que" una mano con pares menor
-        Jugador jugador1 = new Jugador(null, null, null);
-        Jugador jugador2 = new Jugador(null, null, null);
+        Jugador jugador1 = new Jugador(null, null, 0, null);
+        Jugador jugador2 = new Jugador(null, null, 0, null);
         jugador1.recibirCarta(new Carta("OROS", 1));
         jugador1.recibirCarta(new Carta("COPAS", 1));
         jugador2.recibirCarta(new Carta("ESPADAS", 1));
@@ -46,7 +46,7 @@ public class ParesTest {
     @Test
     public void testPuntosMano() throws RecibirCartaException, CreacionCartaException {
         // Verificar que se calculan correctamente los puntos de pares de una mano
-        Jugador jugador = new Jugador(null, null, null);
+        Jugador jugador = new Jugador(null, null, 0, null);
         jugador.recibirCarta(new Carta("OROS", 1));
         jugador.recibirCarta(new Carta("COPAS", 1));
         assertEquals(40, pares.puntosMano(jugador));

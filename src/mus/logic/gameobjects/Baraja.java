@@ -67,11 +67,11 @@ public class Baraja {
 	
 	
 	// METODOS AUXILIARES PRIVADOS
-	private boolean hayCartas() {
+	public boolean hayCartas() {
 		return baraja.size() > 0;
 	}
 	
-    private Carta primeraCarta() {
+    public Carta primeraCarta() {
 	    return baraja.get(0);
 	}
 	

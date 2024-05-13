@@ -3,6 +3,7 @@ package mus.test;
 import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
+import javafx.scene.image.Image;
 
 import mus.exceptions.gameObjectsExceptions.CreacionCartaException;
 import mus.exceptions.gameObjectsExceptions.RecibirCartaException;
@@ -19,12 +20,13 @@ public class JugadorTest {
     private Jugador jugador;
     private Game game;
     private Equipo equipo;
+    private Image image;
 
     @Before
     public void setUp() {
         game = new Game();
-        equipo = new Equipo("Equipo 1");
-        jugador = new Jugador(game, equipo, "Jugador 1");
+        equipo = new Equipo("Equipo 1", 2);
+        jugador = new Jugador(game, equipo, "Jugador 1", 4, image);
     }
 
     @Test

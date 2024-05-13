@@ -7,6 +7,7 @@ import mus.logic.Chica;
 import mus.logic.Game;
 import mus.logic.Grande;
 import mus.logic.Ronda;
+import javafx.scene.image.Image;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -17,6 +18,7 @@ public class GrandeTest {
 
     private Game game;
     private Grande grande;
+    private Image image;
 
     @Before
     public void setUp() {
@@ -31,7 +33,7 @@ public class GrandeTest {
 
     @Test
     public void greaterThanTest() throws AddCartaManoException, CreacionCartaException {
-        Jugador jugador = new Jugador(game, new Equipo("Equipo1"), "Jugador1");
+        Jugador jugador = new Jugador(game, new Equipo("Equipo1", 2), "Jugador1", 4, image);
         Mano manoMayor = new Mano();
 
         // Asumiendo una mano específica para puntuar
