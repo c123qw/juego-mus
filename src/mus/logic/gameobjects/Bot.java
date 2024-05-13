@@ -1,29 +1,32 @@
 package mus.logic.gameobjects;
 
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Random;
 
 import mus.control.commands.Command;
-import mus.exceptions.DarseMusException;
-import mus.exceptions.OrdagoException;
-import mus.logic.GameUser;
+import javafx.scene.image.Image;
 import mus.logic.RondaDeJuego;
+import mus.logic.RondaMus;
 
 public class Bot extends Jugador {
-	//public static final List<Command> commandsEnviteInicial = Arrays.asList(new PasarCommand(), new EnvidarCommand(), new OrdagoCommand());
-	//public static final List<Command> commandsRespuestaEnvite = Arrays.asList(new PasarCommand(), new VerCommand(), new SubirCommand(), new OrdagoCommand());
-	//public static final List<Command> commandsRespuestaEnviteOrdago = Arrays.asList(new PasarCommand(), new VerCommand(), new OrdagoCommand());
-	private int exigencia_cortar;	//Mucha exigencia corta poco
-	private int farolero;
-	private int negrero;	//Porcentaje de probabilidad de darse mus negro
-	private int pGrande;
-	private int pChica;
-	private int pPares;
-	private int pJuego;
-	private int pPunto;
+	private double exigencia_cortar;
+	private double exigencia_envidar;
+	private double farolero;
+	private double negrero;
+	private double pGrande;
+	private double pChica;
+	private double pPares;
+	private double pJuego;
+	private double pPunto;
 	private PuntuadorMano pm;
-	public Bot(GameUser game, Equipo equipo, String nombre, int farolero, int negrero, int pGrande, int pChica, int pPares, int pJuego, int pPunto) {
-		super(game, equipo, nombre);
+	
+	public Bot(Equipo equipo, String nombre, int num_jugador, Image image,
+			double exigencia_cortar, double exigencia_envidar, double farolero, double negrero,
+			double pGrande, double pChica, double pPares, double pJuego, double pPunto) {
+		super(equipo, nombre, num_jugador, image);
+		this.exigencia_cortar = exigencia_cortar;
+		this.exigencia_envidar = exigencia_envidar;
 		this.farolero = farolero;
 		this.negrero = negrero;
 		this.pGrande = pGrande;
@@ -31,69 +34,206 @@ public class Bot extends Jugador {
 		this.pPares = pPares;
 		this.pJuego = pJuego;
 		this.pPunto = pPunto;
+	}
+	
+	@Override
+	public void quiereMus(RondaMus ronda, String msg, List<Command> comandosPosibles){
 		pm = new PuntuadorMano(mano);
-	}
-	
-	@Override
-	public boolean quiereMus(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
-		System.out.println(msg);
-		int puntuacion = pGrande * (pm.puntuarGrande()/493) + 
-				pChica * (pm.puntuarChica()/493) + 
-				pPares * (pm.puntuarPares()/52) + 
-				pJuego * (pm.puntuarJuego()/11) + 
-				pPunto * (pm.puntuarPunto()/30);
+		double puntuacion = calcularPuntuacionMano();
 		
-		
-		
-		if(puntuacion > exigencia_cortar && new Random(System.currentTimeMillis()).nextDouble() > negrero)
-			return game.cortar();
+		if ( (manoParaCortar(puntuacion) || voyDeFarol()) && (!meDoyMusNegro()))
+			game.cortar(ronda, this);
 		else
-			return game.mus();
+			game.mus(ronda, this);
 	}
 	
 	@Override
-	public void tirarCartas(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
-		System.out.println(msg);
-		try{
-			game.darseMus(this, 4, null);
-		}catch(DarseMusException dme) {
-			System.out.println("Exception del bot al darse Mus. Esto no puede pasar");
+	public void tirarCartas(RondaMus ronda, String msg, List<Command> comandosPosibles){
+		ArrayList<Carta> cartas = new ArrayList<>();
+		int contadorCartas = 0;
+		if(pm.cercaDeUna()) {
+			if(pm.getTipoPares() == 1) {
+				if(pm.getSuma() == 28 ) {
+					cartas.add(mano.getCarta(2));
+					cartas.add(mano.getCarta(3));
+					contadorCartas = 2;
+				}
+				
+				else if(pm.getSuma() == 25 || pm.getSuma() == 26 || pm.getSuma() == 27 || pm.getSuma() == 29) {
+					cartas.add(mano.getCarta(2));
+					contadorCartas = 1;
+				}
+				
+				else if(pm.getSuma() == 30) {
+					if(mano.getCarta(2).getValor() == 5) {
+						cartas.add(mano.getCarta(2));
+						cartas.add(mano.getCarta(3));
+						contadorCartas = 2;
+					}
+					else {
+						cartas.add(mano.getCarta(2));
+						contadorCartas = 1;
+					}
+				}
+			}
 		}
-	}
-	
-	@Override
-	public boolean enviteInicial(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{
-		System.out.println(msg);
-		if (ronda.getNombre().equals("GRANDE"))
-			if(pm.puntuarGrande() / 493 > 0.5) {
-				return game.envidar(ronda, this, 2);
+		else if(pm.cercaDeDuplex()) {
+			if(pm.getTipoPares() == 2) {
+				for (Carta c : mano.getCartas()) {
+					if (c.getEscalaValor() != pm.getNumPares()[0]) {
+						cartas.add(c);
+						contadorCartas++;
+					}
+				}
 			}
 			else {
-				return game.pasar();
+				if(pm.getNumPares()[0] >= 6) {
+					for (Carta c : mano.getCartas()) {
+						if (c.getValor() < 10) {
+							cartas.add(c);
+							contadorCartas++;
+						}
+					}
+					if(contadorCartas == 0) {
+						cartas.add(mano.getCarta(3));
+						contadorCartas++;
+					}
+				}
+				else {
+					for (Carta c : mano.getCartas()) {
+						if (c.getEscalaValor() != pm.getNumPares()[0]) {
+							cartas.add(c);
+							contadorCartas++;
+						}
+					}
+					if(contadorCartas == 0) {
+						cartas.add(mano.getCarta(0));
+						contadorCartas++;
+					}
+				}
 			}
-		else if (ronda.getNombre().equals("CHICA"))
-			if(pm.puntuarChica() / 493 > 0.5) return game.envidar(ronda, this, 2);
-		else if (ronda.getNombre().equals("PARES"))
-			if(pm.puntuarPares() / 52 > 0.5) return game.envidar(ronda, this, 2);
-		else if (ronda.getNombre().equals("JUEGO"))
-			if(pm.puntuarJuego() / 11 > 0.5) return game.envidar(ronda, this, 2);
+		}
+		else {
+			for (Carta c : mano.getCartas()) {
+				if (c.getEscalaValor() != 8) {
+					cartas.add(c);
+					contadorCartas++;
+				}
+			}
+		}
+		game.darseMus(ronda, this, contadorCartas, cartas);
+	}
+	
+	
+	@Override
+	public void enviteInicial(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
+		pm = new PuntuadorMano(mano);
+		if (ronda.getNombre().equals("GRANDE"))
+			if(puedoEnvidar(puntosGrande()) || voyDeFarol())	game.envidar(ronda, this, 2);
+			else												game.pasar(ronda, this);
 		
-		if(pm.puntuarPunto() / 30 > 0.5) return game.envidar(ronda, this, 2);
-		return true; //PUNTO
+		else if (ronda.getNombre().equals("CHICA"))
+			if(puedoEnvidar(puntosChica()) || voyDeFarol())		game.envidar(ronda, this, 2);
+			else												game.pasar(ronda, this);
+		
+		else if (ronda.getNombre().equals("PARES"))
+			if(puedoEnvidar(puntosPares()) || voyDeFarol())		game.envidar(ronda, this, 2);
+			else												game.pasar(ronda, this);
+		
+		else if (ronda.getNombre().equals("JUEGO"))
+			if(puedoEnvidar(puntosJuego()) || voyDeFarol())		game.envidar(ronda, this, 2);
+			else												game.pasar(ronda, this);
+		
+		
+		else if (ronda.getNombre().equals("PUNTO"))
+			if(puedoEnvidar(puntosPunto()) || voyDeFarol())		game.envidar(ronda, this, 2);
+			else												game.pasar(ronda, this);
+		
 		
 	}
 	
 	@Override
-	public boolean respuestaEnvite(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{
-		System.out.println(msg);
+	public void respuestaEnvite(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
+		pm = new PuntuadorMano(mano);
 		if (ronda.getNombre().equals("GRANDE"))
-			return true;
+			if(puedoEnvidar(puntosGrande()) || voyDeFarol()) {
+				game.ver(ronda, this);
+			}
+			else
+				game.pasar(ronda, this);
+		
 		else if (ronda.getNombre().equals("CHICA"))
-			return true;
+			if(puedoEnvidar(puntosChica()) || voyDeFarol()) {
+				game.ver(ronda, this);
+			}
+			else
+				game.pasar(ronda, this);
+		
 		else if (ronda.getNombre().equals("PARES"))
-			return true;
+			if(puedoEnvidar(puntosPares()) || voyDeFarol()) {
+				game.ver(ronda, this);
+			}
+			else
+				game.pasar(ronda, this);
+		
 		else if (ronda.getNombre().equals("JUEGO"))
-			return true;
-		return true;	//PUNTO
+			if(puedoEnvidar(puntosJuego()) || voyDeFarol()) {
+				game.ver(ronda, this);
+			}
+			else
+				game.pasar(ronda, this);
+		
+		
+		else if (ronda.getNombre().equals("PUNTO"))
+			if(puedoEnvidar(puntosPunto()) || voyDeFarol()) {
+				game.ver(ronda, this);
+			}
+			else
+				game.pasar(ronda, this);
+	}
+	
+	private double calcularPuntuacionMano() {
+		if (tieneJuego())			return pGrande * puntosGrande() + pChica * puntosChica() + pPares * puntosPares() + (pJuego + pPunto) * puntosJuego();
+		else						return pGrande * puntosGrande() + pChica * puntosChica() + pPares * puntosPares() + pJuego * puntosJuego() + pPunto * puntosPunto();
+	}
+	
+	private boolean voyDeFarol() {
+		return getRandom() < farolero;
+	}
+	
+	private boolean meDoyMusNegro() {
+		return getRandom() < negrero;
+	}
+	
+	private boolean puedoEnvidar(int puntos) {
+		return puntos > exigencia_envidar;
+	}
+	
+	private int puntosGrande() {
+		return pm.puntuarGrande()/493;
+	}
+	
+	private int puntosChica() {
+		return pm.puntuarChica()/493;
+	}
+	
+	private int puntosPares() {
+		return pm.puntuarPares()/52;
+	}
+	
+	private int puntosJuego() {
+		return pm.puntuarJuego()/11;
+	}
+	
+	private int puntosPunto() {
+		return pm.puntuarPunto()/30;
+	}
+	
+	private boolean manoParaCortar(double puntuacionMano) {
+		return (puntuacionMano > exigencia_cortar) || pm.tieneLaUna() || pm.tieneBuenosPares();
+	}
+	
+	private double getRandom() {
+		return new Random(System.currentTimeMillis()).nextDouble();
 	}
 }

@@ -105,7 +105,8 @@ public class Mano {
 		StringBuilder m = new StringBuilder();
 		for (Carta c : mano)
 			m.append(c).append("-");
-		m.deleteCharAt(m.length() - 1);
+		if (m.length() > 0)
+			m.deleteCharAt(m.length() - 1);
 		return m.toString();
 	}
 

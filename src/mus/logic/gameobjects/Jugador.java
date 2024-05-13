@@ -4,12 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import mus.control.commands.Command;
-import mus.exceptions.OrdagoException;
 import mus.exceptions.gameObjectsExceptions.ManoException;
 import mus.exceptions.gameObjectsExceptions.RecibirCartaException;
 import mus.exceptions.gameObjectsExceptions.TirarCartaException;
+import javafx.scene.image.Image;
 import mus.logic.GameUser;
 import mus.logic.RondaDeJuego;
+import mus.logic.RondaMus;
 import mus.view.Messages;
 
 public class Jugador {
@@ -17,25 +18,45 @@ public class Jugador {
 	protected Mano mano;
 	private Equipo equipo;
 	private String nombre;
-	
+	private int num_jugador;
+	private Image image;
 	
 	//  CONSTRUCTOR
-	public Jugador(GameUser game, Equipo equipo, String nombre) {
-		this.game = game;
-		this.mano = new Mano();
+	public Jugador(Equipo equipo, String nombre, int num_jugador, Image image) {
 		this.equipo = equipo;
+		this.mano = new Mano();
 		this.nombre = nombre;
+		this.num_jugador = num_jugador;
+		this.image = image;
 	}
-
 	
+	public Jugador(GameUser game, Equipo equipo, String nombre, int num_jugador, Image image) {
+		try {
+			this.game = game;
+			this.mano = new Mano();
+			this.equipo = equipo;
+			this.nombre = nombre;
+			this.image = image;
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+	}
 	
+	public void setGame(GameUser game) {
+		this.game = game;
+	}
+		
 	//MÉTODOS PÚBLICOS
+	public Image getImage() {
+		return image;
+	}
+	
+	public int getNumJugador() {
+		return num_jugador;
+	}
 	public String getNombre() {
 		return nombre;
-	}
-	
-	public void setNombre(String nombre) {
-		this.nombre = nombre;
 	}
 	
 	public Equipo getEquipo() {
@@ -54,19 +75,24 @@ public class Jugador {
 		return mano;
 	}
 	
+	public Carta getCarta(int i) {
+		return mano.getCarta(i);
+	}
+	
 	public int getNumCartas() {
 		return mano.getNumCartas();
 	}
 	
-	public boolean darseMus(int numCartas, ArrayList<Carta> cartas)  throws TirarCartaException{
+	public boolean darseMus(int numCartas, ArrayList<Carta> cartas){
 		if(numCartas == 4)		tirarseTodas();
-		Mano aux = new Mano(mano);
-		try {
-			for (Carta c : cartas)
-				tirarCarta(c);
-		} catch(TirarCartaException tce) {
-			mano = aux;
-			throw tce;
+		else {
+			Mano aux = new Mano(mano);
+			try {
+				for (Carta c : cartas)
+					tirarCarta(c);
+			} catch(TirarCartaException tce) {
+				mano = aux;
+			}
 		}
 		return true;
 	}
@@ -101,20 +127,20 @@ public class Jugador {
    		return mano.tieneJuego();
    	}
 	
-	public boolean quiereMus(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
-		return game.pedirComando(null, this, msg, comandosPosibles);
+	public void quiereMus(RondaMus ronda, String msg, List<Command> comandosPosibles){
+		game.pedirComando(ronda, this, msg, comandosPosibles);
 	}
 	
-	public void tirarCartas(RondaDeJuego ronda, String msg, List<Command> comandosPosibles){
-		game.pedirComando(null, this, msg, comandosPosibles);
+	public void tirarCartas(RondaMus ronda, String msg, List<Command> comandosPosibles){
+		game.pedirComando(ronda, this, msg, comandosPosibles);
 	}
 	
-	public boolean enviteInicial(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{
-		return game.pedirComando(ronda, this, msg, comandosPosibles);
+	public void enviteInicial(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) {
+		game.pedirComando(ronda, this, msg, comandosPosibles);
 	}
 	
-	public boolean respuestaEnvite(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) throws OrdagoException{
-		return game.pedirComando(ronda, this, msg, comandosPosibles);
+	public void respuestaEnvite(RondaDeJuego ronda, String msg, List<Command> comandosPosibles) {
+		game.pedirComando(ronda, this, msg, comandosPosibles);
 	}
 	
 	public String toString() {

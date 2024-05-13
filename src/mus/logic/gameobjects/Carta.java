@@ -55,6 +55,10 @@ public class Carta {
 		return numero;
 	}
 	
+	public Palo getPalo() {
+		return palo;
+	}
+	
 	public int getValor() {
 		return valor;
 	}
