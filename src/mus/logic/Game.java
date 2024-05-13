@@ -2,10 +2,12 @@ package mus.logic;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import mus.control.ControlerJuego;
 import mus.control.commands.Command;
 import mus.exceptions.RepartirCartaException;
 import mus.exceptions.gameObjectsExceptions.JugadorException;
+import mus.logic.gameActions.*;
 import mus.logic.gameobjects.*;
 import mus.view.Messages;
 
@@ -28,7 +30,7 @@ public class Game implements GameControl, GameRondas, GameUser{
     public Game() {
         baraja = new Baraja();
         pos_mano = 3;
-        ronda_actual = new Mus((GameRondas) this);
+        ronda_actual = new RondaMus((GameRondas) this);
     }
     
     public Game(ControlerJuego controller, Equipo e1, Equipo e2, Jugador j11, Jugador j12, Jugador j21, Jugador j22) {
@@ -61,44 +63,44 @@ public class Game implements GameControl, GameRondas, GameUser{
 	}
     
 	public void mus(Ronda ronda, Jugador jugador) {
-		((Mus) ronda).mus(jugador);
-		controller.showAction(jugador, String.format("%s: SOY MUS", jugador.getNombre().toUpperCase()));
+		executeAction(new MusAction(ronda, jugador));
 	}
 	
 	public void cortar(Ronda ronda, Jugador jugador) {
-		((Mus) ronda).cortar(jugador);
-		controller.showAction(jugador, String.format("%s: CORTO", jugador.getNombre().toUpperCase()));
+		executeAction(new CortarAction(ronda, jugador));
 	}
 	
 	public void darseMus(Ronda ronda, Jugador jugador, int numCartas, ArrayList<Carta> cartas){
-		((Mus) ronda).darseMus(jugador, numCartas, cartas);
-		controller.showAction(jugador, String.format("%s: ME TIRO %s CARTAS", jugador.getNombre().toUpperCase(), numCartas));
+		executeAction(new DarseMusAction(ronda, jugador, numCartas, cartas));
 	}
 	
 	public void pasar(Ronda ronda, Jugador jugador) {
-		((RondaDeJuego) ronda).pasar(jugador);
-		controller.showAction(jugador, String.format("%s: PASO", jugador.getNombre().toUpperCase()));
+		executeAction(new PasarAction(ronda, jugador));
 	}
 	
 	public void envidar(Ronda ronda, Jugador jugador, int envite) {
-		((RondaDeJuego) ronda).envidar(jugador, envite);
-		controller.showAction(jugador, String.format("%s: ENVIDO", jugador.getNombre().toUpperCase()));
+		executeAction(new EnvidarAction(ronda, jugador, envite));
 	}
 	
 	public void subir(Ronda ronda, Jugador jugador, int subida) {
-		((RondaDeJuego) ronda).subir(jugador, subida);
-		controller.showAction(jugador,  String.format("%s: SUBO %s", jugador.getNombre().toUpperCase(), subida));
+		executeAction(new SubirAction(ronda, jugador, subida));
 	}
 	
 	public void ver(Ronda ronda, Jugador jugador) {
-		((RondaDeJuego) ronda).ver(jugador);
-		controller.showAction(jugador, String.format("%s: VEO", jugador.getNombre().toUpperCase()));
+		executeAction(new VerAction(ronda, jugador));
 	}
 	
 	public void ordago(Ronda ronda, Jugador jugador){
-		((RondaDeJuego) ronda).ordago(jugador);
-		controller.showAction(jugador, String.format("%s: ORDAGO", jugador.getNombre().toUpperCase()));
-	}	
+		executeAction(new OrdagoAction(ronda, jugador));
+	}
+	
+	public void jugarPunto(RondaCondicionada ronda) {
+		ronda.jugarPunto();
+	}
+	
+	public void jugarSiguienteRonda(Ronda ronda) {
+		ronda.jugarSiguienteRonda(ronda.getNextRonda());
+	}
 	
 	
     // 	MÉTODOS DE LA INTERFAZ GameRondas	   
@@ -138,11 +140,11 @@ public class Game implements GameControl, GameRondas, GameUser{
 		equipo.addPuntos(puntos);
 	}
 	
-	public void quiereMus(Mus ronda, Jugador jugador, String msg, List<Command> comandosPosibles){
+	public void quiereMus(RondaMus ronda, Jugador jugador, String msg, List<Command> comandosPosibles){
 		jugador.quiereMus(ronda, msg, comandosPosibles);
 	}
 	
-	public void tirarCartas(Mus ronda, Jugador jugador, String msg, List<Command> comandosPosibles){
+	public void tirarCartas(RondaMus ronda, Jugador jugador, String msg, List<Command> comandosPosibles){
 		jugador.tirarCartas(ronda, msg, comandosPosibles);
 	}
 	
@@ -195,6 +197,14 @@ public class Game implements GameControl, GameRondas, GameUser{
 		controller.updateRonda();
 		ronda_actual.jugar();
 	}
+	
+	public void seJuegaPunto(RondaCondicionada ronda) {
+		controller.seJuegaPunto(ronda);
+	}
+	
+	public void noSeJuegaCondicionada(RondaCondicionada ronda) {
+		controller.noSeJuegaCondicionada(ronda);
+	}
         
     
 	//  MÉTODOS DE LA INTERFAZ GameUser   	
@@ -204,10 +214,6 @@ public class Game implements GameControl, GameRondas, GameUser{
     
     public void pedirComando(Ronda ronda, Jugador jugador, String msg, List<Command> comandosPosibles){
     	controller.pedirComando(ronda, jugador, msg, comandosPosibles);
-    }
-    
-    public void esperar() {
-    	controller.esperar();
     }
     
     
@@ -255,7 +261,7 @@ public class Game implements GameControl, GameRondas, GameUser{
 		ronda_actual.jugar();
 	}
 	
-	public void repartir(){
+	private void repartir(){
     	tirarseCartas();
     	cambiarMano();
     	initBaraja();
@@ -271,6 +277,7 @@ public class Game implements GameControl, GameRondas, GameUser{
 		
 	private void cambiarMano() {
 		pos_mano = (pos_mano + 1) % NUM_JUGADORES;
+		controller.cambiarMano(pos_mano);
 	}
     
     private void tirarseCartas(){
@@ -315,7 +322,11 @@ public class Game implements GameControl, GameRondas, GameUser{
 	
 	private void nuevaMano() {
 		rondas = new ArrayList<>();
-		ronda_actual = new Mus((GameRondas)this);
+		ronda_actual = new RondaMus((GameRondas)this);
 		controller.nuevaMano();
+	}
+	
+	private void executeAction(GameAction action) {
+		controller.executeAction(action);
 	}
 }

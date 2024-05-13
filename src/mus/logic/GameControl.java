@@ -1,6 +1,7 @@
 package mus.logic;
 
 import java.util.ArrayList;
+
 import mus.logic.gameobjects.Carta;
 import mus.logic.gameobjects.Equipo;
 import mus.logic.gameobjects.Jugador;
@@ -22,4 +23,7 @@ public interface GameControl {
 	public void subir(Ronda ronda, Jugador jugador, int subida);
 	public void ver(Ronda ronda, Jugador jugador);
 	public void ordago(Ronda ronda, Jugador jugador);
+	
+	public void jugarPunto(RondaCondicionada ronda);
+	public void jugarSiguienteRonda(Ronda ronda);
 }

@@ -18,6 +18,17 @@ public class PuntuadorMano {
 		numPares = mano.getNumPares();
 	}
 	
+	public int getSuma() {
+		return suma;
+	}
+	
+	public int getTipoPares() {
+		return tipoPares;
+	}
+	
+	public int[] getNumPares() {
+		return numPares;
+	}
 	
 	//MÉTODOS PÚBLICOS
 	public int puntuarGrande() {
@@ -52,7 +63,7 @@ public class PuntuadorMano {
 	}
 	
 	public int puntuarPunto(){
-		return suma;
+		return suma <= 30 ? suma : 0;
 	}
 	
 	public int puntosJuego() {
@@ -63,6 +74,22 @@ public class PuntuadorMano {
 	
 	public int puntosPares() {
 		return tipoPares;
+	}
+	
+	public boolean tieneLaUna() {
+		return suma == 31;
+	}
+	
+	public boolean tieneBuenosPares() {
+		return puntuarPares() >= 12; 
+	}
+	
+	public boolean cercaDeUna() {
+		return (suma >= 25 && cartas.get(0).getValor() == 10 && cartas.get(1).getValor() == 10);
+	}
+	
+	public boolean cercaDeDuplex() {
+		return (tipoPares == 2) || (tipoPares == 1 && (numPares[0] == 1 || numPares[0] == 8));
 	}
 	
 	
