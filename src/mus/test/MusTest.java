@@ -36,7 +36,7 @@ public class MusTest {
     @Test
     public void testMus() {
         // Verificar que se juega correctamente la acción de Mus
-        Jugador jugador = new Jugador(null, null, null);
+        Jugador jugador = new Jugador(null, null,0, null);
         rondaMus.mus(jugador);
         assertTrue(rondaMus.dioVuelta());
     }
@@ -51,7 +51,7 @@ public class MusTest {
     @Test
     public void testDarseMus() throws TirarCartaException {
         // Verificar que se juega correctamente la acción de Darse Mus
-        Jugador jugador = new Jugador(null, null, null);
+        Jugador jugador = new Jugador(null, null, 0,null);
         rondaMus.darseMus(jugador, 4, new ArrayList<Carta>());
         assertFalse(rondaMus.dioVuelta());
     }

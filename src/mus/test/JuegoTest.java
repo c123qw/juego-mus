@@ -28,7 +28,7 @@ public class JuegoTest {
     @Test
     public void testTieneRonda() {
         // Verificar que el juego tiene una ronda para un jugador con juego
-        Jugador jugador = new Jugador(null, null, null);
+        Jugador jugador = new Jugador(null, null, 0, null);
         assertTrue(juego.tieneRonda(jugador));
     }
 
@@ -55,7 +55,7 @@ public class JuegoTest {
     @Test
     public void testPuntosMano() throws RecibirCartaException, CreacionCartaException {
         // Verificar que se calculan correctamente los puntos de juego de una mano
-        Jugador jugador = new Jugador(null, null, null);
+        Jugador jugador = new Jugador(null, null,0, null);
         jugador.recibirCarta(new Carta("OROS", 1));
         jugador.recibirCarta(new Carta("COPAS", 10));
         assertEquals(30, juego.puntosMano(jugador));

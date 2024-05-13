@@ -25,8 +25,8 @@ public class PuntoTest {
     @Test
     public void testGreaterThan() throws RecibirCartaException, CreacionCartaException {
         // Verificar que una mano con puntos mayor es considerada "mayor que" una mano con puntos menor
-        Jugador jugador1 = new Jugador(null, null, null);
-        Jugador jugador2 = new Jugador(null, null, null);
+        Jugador jugador1 = new Jugador(null, null, 0, null);
+        Jugador jugador2 = new Jugador(null, null, 0, null);
         jugador1.recibirCarta(new Carta("OROS", 1));
         jugador1.recibirCarta(new Carta("COPAS", 1));
         jugador2.recibirCarta(new Carta("ESPADAS", 1));

@@ -12,7 +12,7 @@ public class EquipoTest {
 
     @Before
     public void setUp() {
-        equipo = new Equipo("Las Nalgas de Sofia Vergara");
+        equipo = new Equipo("Las Nalgas de Sofia Vergara", 2);
     }
 
     @Test
