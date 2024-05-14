@@ -15,13 +15,7 @@
             <Image url="@../resources/fondo2.jpg" />
          </image>
       </ImageView>
-      <Button fx:id="btnListoEquipos" layoutX="199.0" layoutY="387.0" mnemonicParsing="false" onAction="#listoButtonClicked" prefHeight="56.0" prefWidth="113.0" text="¡LISTO!" AnchorPane.bottomAnchor="50.0" />
-      <Button fx:id="btnAtras" layoutX="29.0" layoutY="452.0" mnemonicParsing="false" onAction="#atrasButtonClicked" prefHeight="28.0" prefWidth="59.0" text="Atrás" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0">
-         <font>
-            <Font size="11.0" />
-         </font>
-      </Button>
-      <AnchorPane fx:id="pane_eq1" prefHeight="430.0" prefWidth="255.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <AnchorPane fx:id="pane_eq1" prefHeight="430.0" prefWidth="255.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="30.0">
          <children>
             <Label prefHeight="17.0" prefWidth="53.0" text="EQUIPO 1" textFill="#f5f0f0" AnchorPane.leftAnchor="101.0" AnchorPane.rightAnchor="101.0" AnchorPane.topAnchor="35.0" />
             <AnchorPane fx:id="pane_eq1_j1" prefHeight="190.0" prefWidth="255.0" AnchorPane.topAnchor="50.0">
@@ -38,7 +32,7 @@
             </AnchorPane>
          </children>
       </AnchorPane>
-      <AnchorPane fx:id="pane_eq2" layoutX="10.0" layoutY="10.0" prefHeight="430.0" prefWidth="255.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <AnchorPane fx:id="pane_eq2" layoutX="10.0" layoutY="10.0" prefHeight="430.0" prefWidth="255.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="30.0">
          <children>
             <Label prefHeight="17.0" prefWidth="53.0" text="EQUIPO 2" textFill="#f5f0f0" AnchorPane.leftAnchor="101.0" AnchorPane.rightAnchor="101.0" AnchorPane.topAnchor="35.0" />
             <AnchorPane fx:id="pane_eq2_j1" prefHeight="190.0" prefWidth="255.0" AnchorPane.topAnchor="50.0">
@@ -55,5 +49,11 @@
             </AnchorPane>
          </children>
       </AnchorPane>
+      <Button fx:id="btnAtras" layoutX="14.0" layoutY="458.0" mnemonicParsing="false" onAction="#atrasButtonClicked" prefHeight="25.0" prefWidth="59.0" text="Atrás" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="14.0">
+         <font>
+            <Font size="11.0" />
+         </font>
+      </Button>
+      <Button fx:id="btnListoEquipos" layoutX="199.0" layoutY="433.0" mnemonicParsing="false" onAction="#listoButtonClicked" prefHeight="50.0" prefWidth="113.0" text="¡LISTO!" AnchorPane.bottomAnchor="25.0" />
    </children>
 </AnchorPane>
