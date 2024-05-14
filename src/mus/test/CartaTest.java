@@ -16,7 +16,7 @@ public class CartaTest {
     @Test(expected = CreacionCartaException.class)
     public void testConstructorInvalido() throws CreacionCartaException {
         // Comprobamos que se lance una excepción al crear una carta con un palo inválido
-        Carta carta = new Carta("PALO_INVALIDO", 1);
+        new Carta("PALO_INVALIDO", 1);
     }
 
     @Test
