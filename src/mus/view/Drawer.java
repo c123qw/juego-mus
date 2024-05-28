@@ -133,7 +133,7 @@ public class Drawer {
 		updateLabelText(action_txt, action.getMsg());
 		viñeta.setVisible(true);
 		((AnchorPane) getCommandSpace()).setVisible(false);
-		Timeline timeline1 = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+		Timeline timeline1 = new Timeline(new KeyFrame(Duration.seconds(2), event -> {
 			if (root.lookup("#cartas_mus") != null) {
 				HBox cartas_mus = (HBox) root.lookup("#cartas_mus");
 				((AnchorPane) root).getChildren().remove(cartas_mus);
